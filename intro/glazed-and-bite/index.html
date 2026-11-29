@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글레이즈드 앤 바이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: 달콤한데 살짝 위험한 로맨스 코미디 소개 페이지
+   IDEA   새벽 도넛 가게의 분홍 메뉴판 + 스티커를 붙인 형사의 사건 파일
+   PICTURE 스티커 테두리를 두른 표지와 인물 컷, 손으로 붙인 듯 살짝 기운 사진들
+   COLOUR 글레이즈 분홍 바탕, 베리 잉크, 와인 레드 포인트, 크림 화이트 카드 / 밤엔 새벽 가게의 짙은 자주
+   TYPE   Jua(둥근 간판 글씨) + Noto Sans KR
+   LAYOUT 첫 화면: 로고·소개 왼쪽, 표지 오른쪽 / 폰: 로고, 표지, 소개 순으로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#f8d9dd,#22141b);--bg2:light-dark(#fbe8eb,#2c1a23);--card:light-dark(#fffaf8,#35212b);--ink:light-dark(#3a1824,#fbe7ec);--soft:light-dark(#7a4a5a,#d9b3bf);--wine:light-dark(#9b1f45,#ff8fb0);--pink:light-dark(#e9789a,#ff9fbd);--line:light-dark(#efc1cb,#4a2c39)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);color:var(--wine)}
+h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.sticker{background:var(--card);border:8px solid #fff;border-radius:6px;box-shadow:0 10px 24px light-dark(rgba(120,30,60,.18),rgba(0,0,0,.45))}
+:root[data-theme=dark] .sticker{border-color:#f6e6ea}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.logo{width:min(100%,560px);margin-bottom:22px}
+.hook{font-size:clamp(17px,1.8vw,20px);color:var(--ink);max-width:30em}
+.hook b{color:var(--wine)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.tags li{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--wine);color:#fff;text-decoration:none;font-family:Jua,sans-serif;font-size:20px;box-shadow:0 6px 0 light-dark(#6d1230,#7a2440)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.open{font-size:15px;color:var(--soft)}
+.cover{transform:rotate(2deg);max-width:520px;justify-self:center}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.story .pic{transform:rotate(-2.5deg)}
+.story p+p{margin-top:16px}
+.story .text p{font-size:17px}
+.quote{font-family:Jua,sans-serif;font-size:clamp(22px,2.6vw,28px);color:var(--wine);margin-top:22px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:28px}
+.sec-head p{color:var(--soft)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.main .a{transform:rotate(-2deg)}
+.main .b{transform:rotate(2.5deg);margin-top:40px}
+.profile h3{font-size:clamp(30px,3.6vw,40px)}
+.profile .en{color:var(--soft);font-size:15px;margin:4px 0 16px}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 18px;font-size:15px}
+.facts dt{color:var(--wine);font-weight:700}
+.facts dd{margin:0}
+.line{background:var(--card);border-radius:14px;padding:14px 18px;border:1.5px dashed var(--pink);font-size:15px}
+.line b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:var(--wine);display:block;margin-bottom:2px}
+.subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.sub figure{margin:0}
+.sub .ph{aspect-ratio:3/4;overflow:hidden}
+.sub .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.sub:nth-child(odd) .ph{transform:rotate(-1.5deg)}
+.sub:nth-child(even) .ph{transform:rotate(1.5deg)}
+.sub figcaption{margin-top:18px}
+.sub h3{font-size:22px}
+.sub .role{font-size:13px;color:var(--wine);font-weight:700;margin:2px 0 6px}
+.sub p{font-size:15px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stat{background:var(--card);border-radius:18px;padding:20px 22px;border:1.5px solid var(--line)}
+.stat h3{font-size:22px;display:flex;justify-content:space-between;gap:10px}
+.stat h3 small{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--soft);white-space:nowrap}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:14px 0 8px;background:var(--bg2)}
+.bar span{flex:1}
+.steps{display:flex;justify-content:space-between;gap:4px;font-size:13px;color:var(--soft)}
+.stat p{font-size:15px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.feat{background:var(--card);border-radius:18px;padding:20px 22px;border:1.5px solid var(--line)}
+.feat svg{width:40px;height:40px;color:var(--wine);margin-bottom:10px}
+.feat h3{font-size:21px;margin-bottom:6px}
+.feat p{font-size:15px;color:var(--soft)}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:0 0 16px 48px;font-size:16px}
+.guide li::before{content:counter(g);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-family:Jua,sans-serif;font-size:18px;display:grid;place-items:center}
+.cmd{background:var(--card);border-radius:18px;padding:20px 22px;border:1.5px solid var(--line)}
+.cmd dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:12px 0 0;font-size:15px}
+.cmd dt{font-family:Jua,sans-serif;font-size:18px;color:var(--wine)}
+.cmd dd{margin:0}
+.end{text-align:center}
+.end .logo{margin:0 auto 18px;width:min(100%,420px)}
+.end p{color:var(--soft)}
+.end .cta{justify-content:center;margin-top:22px}
+footer{padding:24px max(5vw,16px) 36px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1.5px solid var(--line)}
+footer a{color:var(--wine)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.profile{grid-column:1/-1}.subs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero,.story,.guide,.stats{grid-template-columns:minmax(0,1fr)}.hero .cover{order:-1;max-width:420px}.hero{text-align:left}.story .pic{max-width:420px;justify-self:center}.main .b{margin-top:16px}.sticker{border-width:6px}}
+@media(prefers-reduced-motion:no-preference){.cover{animation:sway 6s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-1deg) translateY(-4px)}}}
+</style>
+</head>
+<body>
+
+<section class="band grid-bg">
+<div class="wrap hero">
+<div>
+<img class="logo" src="img/logo.webp" alt="Glazed &amp; Bite">
+<p class="hook">사람 피라면 질색하던 뱀파이어가 유일하게 탐한 건, 새벽마다 창가 자리에 앉던 무뚝뚝한 형사의 피였다. 기억은 분명히 지웠는데, <b>아무것도 느끼지 못한다던 남자가 나를 볼 때마다 숨을 삼킨다.</b></p>
+<ul class="tags">
+<li>현대 판타지</li><li>로맨틱 코미디</li><li>미스터리</li><li>뱀파이어</li><li>19금 순애</li><li>HL · BL</li><li>투킷 단독</li>
+</ul>
+<div class="cta">
+<a class="btn" href="https://tookit.ai/character/u/4f4ce213-61c4-4227-b55b-bc04601b29b7/profile">투킷에서 플레이</a>
+<span class="open">12월 1일 공개</span>
+</div>
+</div>
+<img class="cover sticker" src="img/cover.webp" alt="도넛을 문 오언 밀턴 표지">
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap story">
+<img class="pic sticker" src="img/owen-winter.webp" alt="눈 내리는 크리스마스 밤, 제복 차림의 오언">
+<div class="text">
+<h2>크리스마스이브, 맨해튼</h2>
+<p style="margin-top:18px">경찰서 앞 24시 도넛 가게 「홀리 글레이즈」. 당신은 사람 피를 못 마셔 뱀파이어 사회에서 '결함품'이라 불리는 야간 알바생입니다. 그런 당신이 처음으로 송곳니가 욱신거린 건, 창가 자리에서 잠든 형사의 목덜미에서 솔티드 캐러멜 향이 번져 나온 순간이었습니다.</p>
+<p>몇 번을 물고 최면으로 기억을 지웠으니 그는 아무것도 모를 것입니다. 그런데 요즘 그 형사가 이상합니다. 다크서클은 짙어지고, 자꾸 목을 긁고, 도넛을 한 입 베어 물다 멈칫합니다.</p>
+<p>화이트 크리스마스를 앞둔 이브, 맨해튼에 연쇄 흡혈마가 나타나고, 사건을 맡은 형사가 수첩을 들고 당신 앞에 섭니다.</p>
+<p class="quote">“…오늘 도넛, 왜 이렇게 달지.”</p>
+</div>
+</div>
+</section>
+
+<section class="band grid-bg">
+<div class="wrap">
+<div class="sec-head"><h2>공략 대상</h2><p>메인 공략은 오언 한 명입니다.</p></div>
+<div class="main">
+<img class="a sticker" src="img/owen-office.webp" alt="강력계 사무실에서 팔짱을 낀 오언">
+<img class="b sticker" src="img/owen-winter.webp" alt="겨울 제복 차림의 오언">
+<div class="profile">
+<h3>오언 밀턴</h3>
+<p class="en">Owen Milton</p>
+<dl class="facts">
+<dt>나이</dt><dd>32세 · 190cm</dd>
+<dt>직업</dt><dd>NYPD 강력계 형사, 연쇄 흡혈마 사건 담당</dd>
+<dt>외형</dt><dd>금발, 초록 눈, 처진 눈매와 지워지지 않는 다크서클</dd>
+<dt>성격</dt><dd>과묵하고 무덤덤해서 별명이 '로봇'</dd>
+<dt>말투</dt><dd>당신에게는 존댓말. 당황하면 반말이 튀어나옵니다</dd>
+<dt>취향</dt><dd>매일 새벽 플레인 도넛과 블랙커피. 단 걸 좋아하는 걸 본인만 모릅니다</dd>
+</dl>
+<div class="line"><b>아무것도 못 느끼던 남자</b>통각도 미각도 둔했던 그가, 당신에게 물린 뒤로 당신 앞에서만 감각이 깨어나기 시작합니다.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<div class="sec-head"><h2>주변 인물</h2><p>조연은 연애 대상이 아닙니다.</p></div>
+<div class="subs">
+<article class="sub"><figure><div class="ph sticker"><img src="img/elio.webp" alt="강아지를 쓰다듬는 엘리오"></div><figcaption><h3>엘리오</h3><p class="role">당신의 유일한 뱀파이어 친구</p><p>24시 동물병원 야간 수의사. 다정하고, 늘 혈액팩을 챙겨 줍니다.</p></figcaption></figure></article>
+<article class="sub"><figure><div class="ph sticker"><img src="img/danny.webp" alt="팔짱을 끼고 웃는 대니"></div><figcaption><h3>대니 레예스</h3><p class="role">오언의 파트너 형사</p><p>오언의 동네 형이자 짓궂은 싱글대디. 크룰러를 좋아합니다.</p></figcaption></figure></article>
+<article class="sub"><figure><div class="ph sticker"><img src="img/maddie.webp" alt="헤드폰을 건 매디"></div><figcaption><h3>매디 오코너</h3><p class="role">홀리 글레이즈 알바 동료</p><p>구독자 37명짜리 트루크라임 팟캐스트 진행자. 당신과 오언을 대놓고 밀어줍니다.</p></figcaption></figure></article>
+<article class="sub"><figure><div class="ph sticker"><img src="img/gallagher.webp" alt="팔짱을 낀 갤러거 팀장"></div><figcaption><h3>루스 갤러거</h3><p class="role">강력계 팀장</p><p>언론 압박 속에서 오언과 대니를 닦달합니다. “Milton. My office. Now.”</p></figcaption></figure></article>
+</div>
+</div>
+</section>
+
+<section class="band grid-bg">
+<div class="wrap">
+<div class="sec-head"><h2>이렇게 흘러갑니다</h2><p>단서를 모아 진범을 잡으면 엔딩. 엔딩 뒤에도 이어서 플레이할 수 있습니다.</p></div>
+<div class="stats" id="stats"></div>
+<div class="cards">
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>매디의 팟캐스트</h3><p>「3AM 케이스 파일」 썸네일과 댓글창이 뜹니다. 직접 댓글을 달 수도 있고, 수상한 익명 계정이 답글을 남기기도 합니다.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><h3>타블로이드 신문</h3><p>새 사건이 터지면 「THE NIGHT SHIFT」 1면이 나옵니다. 운세와 구인광고까지 수상하게 웃깁니다.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><h3>문자</h3><p>오언이나 주변 인물과 문자를 주고받으면 휴대폰 메시지 화면으로 보여 줍니다.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap guide">
+<div>
+<h2 style="margin-bottom:22px">플레이 가이드</h2>
+<ol>
+<li>시작 설정은 「흡혈마 출현」입니다. 크리스마스이브 밤, 오언이 탐문하러 가게를 찾아오면서 시작합니다.</li>
+<li>당신은 뱀파이어이고, 홀리 글레이즈 야간 근무자이며, 오언의 피만 달게 느낍니다. 체향은 라즈베리입니다. 나머지는 페르소나에 자유롭게 적어 주세요.</li>
+<li>성별은 자유입니다. 페르소나 성별에 맞춰 HL·BL 이미지가 나옵니다.</li>
+<li>추천 페르소나 양식은 작품 댓글에 있습니다.</li>
+</ol>
+</div>
+<div class="cmd">
+<h3>명령어</h3>
+<dl>
+<dt>/팟캐스트</dt><dd>매디의 팟캐스트를 바로 듣습니다.</dd>
+<dt>/댓글 내용</dt><dd>팟캐스트에 내 댓글을 달고 반응을 봅니다.</dd>
+<dt>/요약</dt><dd>유저노트에 붙여 넣을 진행 요약을 출력합니다.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="band grid-bg end">
+<img class="logo" src="img/logo.webp" alt="Glazed &amp; Bite">
+<p>기억은 지웠는데, 몸이 기억한다.</p>
+<div class="cta"><a class="btn" href="https://tookit.ai/character/u/4f4ce213-61c4-4227-b55b-bc04601b29b7/profile">투킷에서 플레이</a></div>
+</section>
+
+<footer>
+<span>글레이즈드 앤 바이트 · 띠니</span>
+<span><a href="https://ddn923.github.io/ddini/">작품 목록</a> · <a href="https://x.com/ddini923">X</a></span>
+</footer>
+
+<script>
+{
+const S=[
+ {n:'🩸 갈증',who:'당신',d:'낮을수록 목이 마릅니다. 오언을 물면 크게 회복되고, 갈증이 깊을수록 라즈베리 향이 진해집니다.',c:['#f6c8d3','#ee9db3','#e06d8e','#c2416a','#8e1b3a'],s:['한계','갈망','허기','간질','촉촉']},
+ {n:'❤️‍🔥 예민도',who:'오언',d:'물릴수록 오르기만 합니다. 높아질수록 감각이 깨어나고, 당신의 최면도 풀립니다.',c:['#f9dbe2','#f3b4c4','#ea86a2','#d4567c','#a1244b'],s:['무감','간지럼','열감','갈망','각성']},
+ {n:'💤 피로',who:'오언',d:'오언의 다크서클입니다. 너무 자주 물면 쓰러집니다.',c:['#f4e3e8','#e6c6d0','#cfa1b0','#a8768a','#7a4a5a'],s:['멀쩡','피곤','퀭함','좀비','탈진']},
+ {n:'🔎 의심',who:'오언 → 당신',d:'단서와 향, 기억 조각으로 오릅니다. 확신에 이르면 오언은 체포 대신 무너집니다.',c:['#fbe4ea','#f3bfcc','#e7889f','#b8395c'],s:['모기','이상함','의심','확신']}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+document.getElementById('stats').innerHTML=S.map(x=>`<div class="stat"><h3>${esc(x.n)}<small>${esc(x.who)}</small></h3><div class="bar">${x.c.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="steps">${x.s.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(x.d)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
