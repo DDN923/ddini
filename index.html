@@ -297,6 +297,7 @@
 // body를 쓰면 누를 때 소식 전문 팝업이 뜨고(작품 바로가기 버튼 포함), 안 쓰면 작품 상세가 바로 열림
 // 예) { date: "2026.11.20", work: "모두가 나를 싫어한다", text: "v3.0 업데이트", body: "상점 추가\n판정 블록 추가" }
 const NEWS = [
+  { date: "2026.12.01", work: "글레이즈드 앤 바이트", text: "신작 「글레이즈드 앤 바이트」 공개" },
   { date: "2026.11.17", work: "이제는 네 차례야", text: "T Series 「이제는 네 차례야」 공개" },
   { date: "2026.11.16", work: "", text: "AI 캐릭터 채팅 소개 사이트 오픈!" },
 ];
@@ -329,7 +330,7 @@ const ORIGINAL = [
     },
   }),
   W("과부하 황족들의 인간 진정제가 되었다", ["로맨스 판타지","HL","BL","GL"], { cover: "covers/overload.webp" }),
-  W("글레이즈드 앤 바이트", ["현대 판타지","미스터리·스릴러","로맨틱 코미디","HL","BL"], { soon: true, plat: ["투킷"], cover: "covers/glazed-and-bite.webp", links: { intro: "https://ddn923.github.io/ddini/intro/glazed-and-bite/", 투킷: "", 베이비챗: "" } }),
+  W("글레이즈드 앤 바이트", ["현대 판타지","미스터리·스릴러","로맨틱 코미디","HL","BL"], { date: "2026.12.01", plat: ["투킷"], cover: "covers/glazed-and-bite.webp", links: { intro: "https://ddn923.github.io/ddini/intro/glazed-and-bite/", 투킷: "https://tookit.ai/character/u/4f4ce213-61c4-4227-b55b-bc04601b29b7/profile", 베이비챗: "" } }),
 ];
 
 const T = (title, orig, cover = "") => W(title, [], { orig, cover });
