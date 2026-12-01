@@ -15,7 +15,7 @@
    TYPE   Playfair Display(영문 타이틀) + Noto Serif KR(제목) + Noto Sans KR(본문)
    MOTION 배경에 작은 도넛이 천천히 떠다님. 움직임 줄이기 설정이면 멈춤 */
 :root{color-scheme:light dark;
---bg:light-dark(#eef3fa,#0f1626);--bg2:light-dark(#e3ebf6,#141d31);--card:light-dark(#ffffff,#1a2440);
+--bg:light-dark(#eef3fa,#0f1626);--bg2:light-dark(rgba(63,109,179,.06),rgba(255,255,255,.035));--card:light-dark(#ffffff,#1a2440);
 --ink:light-dark(#15213b,#e8eefa);--soft:light-dark(#55627d,#a9b6cf);--navy:light-dark(#173a5e,#9cc0ef);
 --accent:light-dark(#3f6db3,#8fb4ec);--berry:light-dark(#b0244a,#ff8aa8);--line:light-dark(#d3deee,#253252);--grid:light-dark(rgba(63,109,179,.09),rgba(143,180,236,.07))}
 :root[data-theme=light]{color-scheme:light}
@@ -30,23 +30,33 @@ h3{font-size:20px}
 p{margin:0}
 a{color:var(--accent)}
 .wrap{max-width:1160px;margin:0 auto}
-.band{position:relative;padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.band{position:relative;z-index:1;padding:clamp(56px,8vw,112px) max(5vw,18px)}
 .alt{background:var(--bg2)}
 .grid{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 .eyebrow{display:block;font:500 12px/1 "Noto Sans KR",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .photo{background:var(--card);padding:10px;border-radius:4px;box-shadow:0 1px 0 var(--line),0 18px 40px light-dark(rgba(23,58,94,.14),rgba(0,0,0,.45))}
 .photo img{border-radius:2px}
 
-/* 떠다니는 도넛 */
-.donuts{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.donuts svg{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);opacity:.95;filter:drop-shadow(0 6px 8px light-dark(rgba(23,58,94,.18),rgba(0,0,0,.4)))}
-@media(prefers-reduced-motion:no-preference){
-.donuts svg{animation:float var(--d,14s) ease-in-out var(--w,0s) infinite alternate}
-@keyframes float{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(10px,-18px) rotate(90deg)}100%{transform:translate(-8px,10px) rotate(200deg)}}
-.cover-wrap{animation:bob 7s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-}
-.band>.wrap{position:relative;z-index:1}
+
+/* 페이지 전체를 떠다니는 도넛과 박쥐 */
+.floaters{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fl{position:absolute;left:0;top:var(--y);width:var(--s);animation:across var(--d) linear var(--w,0s) infinite}
+.fl.rev{animation-name:back}
+.fl svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px light-dark(rgba(23,58,94,.16),rgba(0,0,0,.45)))}
+.fl.donut svg{animation:roll var(--b,7s) ease-in-out infinite alternate}
+.fl.bat .flip{transform:scaleX(var(--f,1))}
+.fl.bat svg{animation:hover var(--b,3.4s) ease-in-out infinite alternate}
+.wing{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+.wing.l{transform-origin:100% 40%}
+.wing.r{transform-origin:0 40%;animation-name:flapR}
+@keyframes across{from{transform:translateX(-14vw)}to{transform:translateX(114vw)}}
+@keyframes back{from{transform:translateX(114vw)}to{transform:translateX(-14vw)}}
+@keyframes roll{from{transform:translateY(-4vh) rotate(0deg)}to{transform:translateY(4vh) rotate(var(--r,220deg))}}
+@keyframes hover{from{transform:translateY(-5vh) rotate(-6deg)}to{transform:translateY(5vh) rotate(6deg)}}
+@keyframes flap{from{transform:rotate(22deg) scaleY(.8)}to{transform:rotate(-12deg)}}
+@keyframes flapR{from{transform:rotate(-22deg) scaleY(.8)}to{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.floaters{display:none}}
+@media(prefers-reduced-motion:no-preference){.cover-wrap{animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 
 /* 첫 화면 */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
@@ -128,10 +138,10 @@ a{color:var(--accent)}
 .end .title{font-size:clamp(44px,6vw,72px)}
 .end p{margin-top:18px;color:var(--soft);font-family:"Noto Serif KR",serif;font-size:18px}
 .end .cta{justify-content:center;margin-top:30px}
-footer{padding:26px max(5vw,18px) 38px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+footer{position:relative;z-index:1;padding:26px max(5vw,18px) 38px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
 
 @media(max-width:960px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.profile{grid-column:1/-1}.subs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:680px){.hero,.story,.guide,.stats{grid-template-columns:minmax(0,1fr)}.cover-wrap{order:-1;max-width:420px}.story .photo{max-width:420px;justify-self:center}.main .b{margin-top:0}.donuts svg:nth-child(n+5){display:none}}
+@media(max-width:680px){.hero,.story,.guide,.stats{grid-template-columns:minmax(0,1fr)}.cover-wrap{order:-1;max-width:420px}.story .photo{max-width:420px;justify-self:center}.main .b{margin-top:0}.fl:nth-child(n+8){display:none}}
 </style>
 </head>
 <body>
@@ -147,16 +157,19 @@ footer{padding:26px max(5vw,18px) 38px;font-size:13px;color:var(--soft);display:
 </symbol>
 </defs>
 </svg>
+<div class="floaters" aria-hidden="true">
+<div class="fl donut" style="--s:46px;--y:12vh;--d:38s;--w:-4s"><svg viewBox="0 0 100 100"><use href="#dn"/></svg></div>
+<div class="fl bat" style="--s:58px;--y:24vh;--d:26s;--w:-12s"><div class="flip"><svg viewBox="0 0 120 84"><path class="wing l" fill="#4f629c" d="M48 42C38 22 18 18 3 26c9 4 11 10 7 17c8-2 13 2 13 9c8-6 16-4 21 2z"/><path class="wing r" fill="#4f629c" d="M72 42c10-20 30-24 45-16c-9 4-11 10-7 17c-8-2-13 2-13 9c-8-6-16-4-21 2z"/><path fill="#2f3d6b" d="M45 34l-3-17l12 10zM75 34l3-17l-12 10z"/><circle cx="60" cy="46" r="20" fill="#2f3d6b"/><circle cx="52.5" cy="43" r="5.2" fill="#fff"/><circle cx="67.5" cy="43" r="5.2" fill="#fff"/><circle cx="53.4" cy="44" r="2.6" fill="#15213b"/><circle cx="68.4" cy="44" r="2.6" fill="#15213b"/><circle cx="54.3" cy="42.8" r=".9" fill="#fff"/><circle cx="69.3" cy="42.8" r=".9" fill="#fff"/><ellipse cx="47.5" cy="51.5" rx="3.6" ry="2.1" fill="#f39ab3"/><ellipse cx="72.5" cy="51.5" rx="3.6" ry="2.1" fill="#f39ab3"/><path d="M56 52q4 3.6 8 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M61.2 53.4l1.3 3.2l1.3-3.2z" fill="#fff"/></svg></div></div>
+<div class="fl donut rev" style="--s:34px;--y:38vh;--d:44s;--w:-20s;--g:#cfe0f7;--r:-260deg"><svg viewBox="0 0 100 100"><use href="#dn"/></svg></div>
+<div class="fl donut" style="--s:40px;--y:62vh;--d:34s;--w:-28s;--g:#f7c6d4"><svg viewBox="0 0 100 100"><use href="#dn"/></svg></div>
+<div class="fl bat rev" style="--s:46px;--y:72vh;--d:30s;--w:-6s;--f:-1"><div class="flip"><svg viewBox="0 0 120 84"><path class="wing l" fill="#4f629c" d="M48 42C38 22 18 18 3 26c9 4 11 10 7 17c8-2 13 2 13 9c8-6 16-4 21 2z"/><path class="wing r" fill="#4f629c" d="M72 42c10-20 30-24 45-16c-9 4-11 10-7 17c-8-2-13 2-13 9c-8-6-16-4-21 2z"/><path fill="#2f3d6b" d="M45 34l-3-17l12 10zM75 34l3-17l-12 10z"/><circle cx="60" cy="46" r="20" fill="#2f3d6b"/><circle cx="52.5" cy="43" r="5.2" fill="#fff"/><circle cx="67.5" cy="43" r="5.2" fill="#fff"/><circle cx="53.4" cy="44" r="2.6" fill="#15213b"/><circle cx="68.4" cy="44" r="2.6" fill="#15213b"/><circle cx="54.3" cy="42.8" r=".9" fill="#fff"/><circle cx="69.3" cy="42.8" r=".9" fill="#fff"/><ellipse cx="47.5" cy="51.5" rx="3.6" ry="2.1" fill="#f39ab3"/><ellipse cx="72.5" cy="51.5" rx="3.6" ry="2.1" fill="#f39ab3"/><path d="M56 52q4 3.6 8 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M61.2 53.4l1.3 3.2l1.3-3.2z" fill="#fff"/></svg></div></div>
+<div class="fl donut rev" style="--s:28px;--y:84vh;--d:40s;--w:-14s"><svg viewBox="0 0 100 100"><use href="#dn"/></svg></div>
+<div class="fl donut" style="--s:30px;--y:50vh;--d:48s;--w:-36s;--g:#cfe0f7"><svg viewBox="0 0 100 100"><use href="#dn"/></svg></div>
+<div class="fl bat" style="--s:40px;--y:6vh;--d:34s;--w:-22s"><div class="flip"><svg viewBox="0 0 120 84"><path class="wing l" fill="#4f629c" d="M48 42C38 22 18 18 3 26c9 4 11 10 7 17c8-2 13 2 13 9c8-6 16-4 21 2z"/><path class="wing r" fill="#4f629c" d="M72 42c10-20 30-24 45-16c-9 4-11 10-7 17c-8-2-13 2-13 9c-8-6-16-4-21 2z"/><path fill="#2f3d6b" d="M45 34l-3-17l12 10zM75 34l3-17l-12 10z"/><circle cx="60" cy="46" r="20" fill="#2f3d6b"/><circle cx="52.5" cy="43" r="5.2" fill="#fff"/><circle cx="67.5" cy="43" r="5.2" fill="#fff"/><circle cx="53.4" cy="44" r="2.6" fill="#15213b"/><circle cx="68.4" cy="44" r="2.6" fill="#15213b"/><circle cx="54.3" cy="42.8" r=".9" fill="#fff"/><circle cx="69.3" cy="42.8" r=".9" fill="#fff"/><ellipse cx="47.5" cy="51.5" rx="3.6" ry="2.1" fill="#f39ab3"/><ellipse cx="72.5" cy="51.5" rx="3.6" ry="2.1" fill="#f39ab3"/><path d="M56 52q4 3.6 8 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M61.2 53.4l1.3 3.2l1.3-3.2z" fill="#fff"/></svg></div></div>
+<div class="fl donut rev" style="--s:36px;--y:28vh;--d:52s;--w:-40s;--g:#f7c6d4"><svg viewBox="0 0 100 100"><use href="#dn"/></svg></div>
+</div>
 
 <section class="band grid">
-<div class="donuts" aria-hidden="true">
-<svg style="--s:54px;--x:4%;--y:12%;--d:15s"><use href="#dn"/></svg>
-<svg style="--s:34px;--x:44%;--y:6%;--d:12s;--w:-3s;--g:#cfe0f7"><use href="#dn"/></svg>
-<svg style="--s:42px;--x:92%;--y:18%;--d:17s;--w:-6s;--g:#f7c6d4"><use href="#dn"/></svg>
-<svg style="--s:28px;--x:52%;--y:86%;--d:11s;--w:-2s"><use href="#dn"/></svg>
-<svg style="--s:46px;--x:2%;--y:80%;--d:16s;--w:-8s;--g:#cfe0f7"><use href="#dn"/></svg>
-<svg style="--s:30px;--x:88%;--y:88%;--d:13s;--w:-5s;--g:#f7c6d4"><use href="#dn"/></svg>
-</div>
 <div class="wrap hero">
 <div>
 <span class="eyebrow">Tookit Original · 19+</span>
@@ -268,12 +281,6 @@ footer{padding:26px max(5vw,18px) 38px;font-size:13px;color:var(--soft);display:
 </section>
 
 <section class="band grid end">
-<div class="donuts" aria-hidden="true">
-<svg style="--s:44px;--x:10%;--y:20%;--d:14s;--g:#f7c6d4"><use href="#dn"/></svg>
-<svg style="--s:32px;--x:84%;--y:26%;--d:12s;--w:-4s"><use href="#dn"/></svg>
-<svg style="--s:38px;--x:76%;--y:72%;--d:16s;--w:-7s;--g:#cfe0f7"><use href="#dn"/></svg>
-<svg style="--s:26px;--x:18%;--y:74%;--d:11s;--w:-2s"><use href="#dn"/></svg>
-</div>
 <div class="wrap">
 <p class="title">Glazed<span class="amp">&amp;</span>Bite</p>
 <p>기억은 지웠는데, 몸이 기억한다.</p>
