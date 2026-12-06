@@ -159,6 +159,9 @@
   .char .ava{aspect-ratio:1/1;background:var(--cover);overflow:hidden}
   .char > div:last-child{padding:10px 12px 12px}
   .char .ava img{width:100%;height:100%;object-fit:cover}
+  .char:only-child{grid-column:1/-1}
+  .char:only-child:has(.ava){flex-direction:row}
+  .char:only-child .ava{width:calc(50% - 6px);flex:none}
   .char b{font-size:15px}
   .char p{font-size:13px;color:var(--muted);margin-top:2px;word-break:keep-all}
   .guide{list-style:none;counter-reset:g;display:grid;gap:8px}
