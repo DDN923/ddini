@@ -55,6 +55,8 @@
   @media(max-width:639px){.news li{flex-direction:column;gap:2px}}
   .n-t b{font-weight:700;margin-right:6px}
   .n-none{font-size:13px;color:var(--muted);padding:6px 0}
+  .n-more{display:block;width:100%;margin-top:4px;padding:9px 0 3px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+  .n-more:hover{color:var(--accent-ink)}
 
   /* 검색·필터 */
   .tools{position:sticky;top:8px;z-index:5;margin-top:12px;background:color-mix(in srgb,var(--surface) 45%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:14px 18px;border:1px solid var(--line);border-radius:16px}
@@ -231,7 +233,7 @@
     <nav class="sns" id="sns"></nav>
   </header>
 
-  <div class="news" id="news"><div class="news-h">NEWS</div><ul id="newsList"></ul></div>
+  <div class="news" id="news"><div class="news-h">NEWS</div><ul id="newsList"></ul><button class="n-more" id="newsMore" type="button" hidden></button></div>
 
   <div class="tools">
     <div class="segrow">
@@ -297,7 +299,7 @@
    guide  : 플레이 가이드 ["한 줄", "한 줄"]
    links  : intro(캐릭터 소개 페이지) / 투킷 / 베이비챗
 ============================================================ */
-// 최근 소식: 날짜 최신 3개만 보임. work에 작품명을 쓰면 누를 때 그 작품 상세가 열림
+// 최근 소식: 날짜 최신 3개가 보이고, 나머지는 「더보기」를 누르면 펼쳐짐. work에 작품명을 쓰면 누를 때 그 작품 상세가 열림
 // body를 쓰면 누를 때 소식 전문 팝업이 뜨고(작품 바로가기 버튼 포함), 안 쓰면 작품 상세가 바로 열림
 // 예) { date: "2026.11.20", work: "모두가 나를 싫어한다", text: "v3.0 업데이트", body: "상점 추가\n판정 블록 추가" }
 const NEWS = [
@@ -1042,14 +1044,24 @@ try { const s = localStorage.getItem("ttini-theme"); if (s) setTheme(s); } catch
 
 /* ---------- 최근 소식 ---------- */
 const findWork = t => [...ORIGINAL, ...TSERIES].find(w => w.title === t);
+const NEWS_TOP = 3;
+let newsAll = false;
 function drawNews(){
-  const top = [...NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const sorted = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+  const top = newsAll ? sorted : sorted.slice(0, NEWS_TOP);
+  const more = $("newsMore");
+  more.hidden = sorted.length <= NEWS_TOP;
+  more.textContent = newsAll ? "접기 ▴" : `더보기 (${sorted.length - NEWS_TOP}) ▾`;
   $("newsList").innerHTML = top.length
     ? top.map((n, i) => `<li class="link" data-n="${NEWS.indexOf(n)}">
         <span class="n-d">${esc(n.date)}</span>
         <span class="n-t">${esc(n.text)}</span></li>`).join("")
     : `<li class="n-none">아직 소식이 없어요</li>`;
 }
+$("newsMore").addEventListener("click", () => {
+  newsAll = !newsAll; drawNews();
+  if (!newsAll) $("news").scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
 const closeN = () => $("newsModal").classList.remove("open");
 $("nClose").addEventListener("click", closeN);
 $("newsModal").addEventListener("click", e => { if (e.target.id === "newsModal") closeN(); });
