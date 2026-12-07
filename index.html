@@ -57,6 +57,17 @@
   .n-none{font-size:13px;color:var(--muted);padding:6px 0}
   .n-more{display:block;width:100%;margin-top:4px;padding:9px 0 3px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
   .n-more:hover{color:var(--accent-ink)}
+  .n-all{display:block;text-align:center;padding:9px 0 3px;font-size:13px;color:var(--accent-ink);border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;font-family:inherit}
+  /* 전체 소식 페이지 */
+  .npage{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;background:var(--bg);overscroll-behavior:contain}
+  .npage.open{display:block}
+  .npage-in{max-width:640px;margin:0 auto;padding:18px 20px calc(40px + env(safe-area-inset-bottom))}
+  .npage-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 0;background:var(--bg)}
+  .npage-top button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-ink);font-size:18px;line-height:1}
+  .npage-top h2{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;letter-spacing:.06em;color:var(--accent-ink)}
+  .npage-top span{font-size:13px;color:var(--muted)}
+  .npage .news{margin-top:8px}
+  .npage .n-t{-webkit-line-clamp:unset}
 
   /* 검색·필터 */
   .tools{position:sticky;top:8px;z-index:5;margin-top:12px;background:color-mix(in srgb,var(--surface) 45%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:14px 18px;border:1px solid var(--line);border-radius:16px}
@@ -233,7 +244,7 @@
     <nav class="sns" id="sns"></nav>
   </header>
 
-  <div class="news" id="news"><div class="news-h">NEWS</div><ul id="newsList"></ul><button class="n-more" id="newsMore" type="button" hidden></button></div>
+  <div class="news" id="news"><div class="news-h">NEWS</div><ul id="newsList"></ul><button class="n-more" id="newsMore" type="button" hidden></button><button class="n-all" id="newsAllBtn" type="button" hidden>전체 소식 보기 ›</button></div>
 
   <div class="tools">
     <div class="segrow">
@@ -263,6 +274,12 @@
 </div>
 
 <div class="jump" aria-label="페이지 이동"><button id="toTop" aria-label="맨 위로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="toBottom" aria-label="맨 아래로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
+<div class="npage" id="newsPage" role="dialog" aria-modal="true" aria-label="전체 소식">
+  <div class="npage-in">
+    <div class="npage-top"><button id="npBack" type="button" aria-label="뒤로">‹</button><h2>NEWS</h2><span id="npCount"></span></div>
+    <div class="news"><ul id="newsPageList"></ul></div>
+  </div>
+</div>
 <div class="sheet" id="sheet">
   <div class="panel" role="dialog" aria-modal="true" id="panel"></div>
 </div>
@@ -299,7 +316,7 @@
    guide  : 플레이 가이드 ["한 줄", "한 줄"]
    links  : intro(캐릭터 소개 페이지) / 투킷 / 베이비챗
 ============================================================ */
-// 최근 소식: 날짜 최신 3개가 보이고, 나머지는 「더보기」를 누르면 펼쳐짐. work에 작품명을 쓰면 누를 때 그 작품 상세가 열림
+// 최근 소식: 날짜 최신 3개가 보이고, 「더보기」를 누르면 7개까지 펼쳐짐. 7개가 넘으면 「전체 소식 보기」 페이지에서 전부 보임. work에 작품명을 쓰면 누를 때 그 작품 상세가 열림
 // body를 쓰면 누를 때 소식 전문 팝업이 뜨고(작품 바로가기 버튼 포함), 안 쓰면 작품 상세가 바로 열림
 // 예) { date: "2026.11.20", work: "모두가 나를 싫어한다", text: "v3.0 업데이트", body: "상점 추가\n판정 블록 추가" }
 const NEWS = [
@@ -1023,7 +1040,9 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   const c = e.target.closest && e.target.closest(".card");
   if (c && e.key === "Enter") openDetail(ALL[c.dataset.k][c.dataset.i]);
-  if (e.key === "Escape") $("modal").classList.contains("open") ? closeM() : closeDetail();
+  if (e.key === "Escape") $("modal").classList.contains("open") ? closeM()
+    : $("newsModal").classList.contains("open") ? closeN()
+    : $("newsPage").classList.contains("open") ? closeNewsPage() : closeDetail();
 });
 $("sheet").addEventListener("click", e => {
   if (e.target.id === "sheet" || e.target.id === "pX") return closeDetail();
@@ -1044,28 +1063,50 @@ try { const s = localStorage.getItem("ttini-theme"); if (s) setTheme(s); } catch
 
 /* ---------- 최근 소식 ---------- */
 const findWork = t => [...ORIGINAL, ...TSERIES].find(w => w.title === t);
-const NEWS_TOP = 3;
+const NEWS_TOP = 3;   // 평소 보이는 개수
+const NEWS_MORE = 7;  // 더보기로 펼쳤을 때 최대 개수 (넘치면 「전체 소식 보기」 페이지로)
 let newsAll = false;
+const newsSorted = () => [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+const newsItems = list => list.map(n => `<li class="link" data-n="${NEWS.indexOf(n)}">
+        <span class="n-d">${esc(n.date)}</span>
+        <span class="n-t">${esc(n.text)}</span></li>`).join("");
 function drawNews(){
-  const sorted = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
-  const top = newsAll ? sorted : sorted.slice(0, NEWS_TOP);
+  const sorted = newsSorted();
+  const top = sorted.slice(0, newsAll ? NEWS_MORE : NEWS_TOP);
   const more = $("newsMore");
   more.hidden = sorted.length <= NEWS_TOP;
-  more.textContent = newsAll ? "접기 ▴" : `더보기 (${sorted.length - NEWS_TOP}) ▾`;
-  $("newsList").innerHTML = top.length
-    ? top.map((n, i) => `<li class="link" data-n="${NEWS.indexOf(n)}">
-        <span class="n-d">${esc(n.date)}</span>
-        <span class="n-t">${esc(n.text)}</span></li>`).join("")
-    : `<li class="n-none">아직 소식이 없어요</li>`;
+  more.textContent = newsAll ? "접기 ▴" : `더보기 (${Math.min(sorted.length, NEWS_MORE) - NEWS_TOP}) ▾`;
+  $("newsAllBtn").hidden = !(newsAll && sorted.length > NEWS_MORE);
+  $("newsList").innerHTML = top.length ? newsItems(top) : `<li class="n-none">아직 소식이 없어요</li>`;
 }
 $("newsMore").addEventListener("click", () => {
   newsAll = !newsAll; drawNews();
   if (!newsAll) $("news").scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
+/* 전체 소식 페이지: 주소 끝이 #news면 열림 (폰 뒤로가기로 닫힘) */
+function syncNewsPage(){
+  const open = location.hash === "#news";
+  if (open) {
+    const sorted = newsSorted();
+    $("newsPageList").innerHTML = newsItems(sorted);
+    $("npCount").textContent = `${sorted.length}개`;
+    $("newsPage").scrollTop = 0;
+  }
+  $("newsPage").classList.toggle("open", open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+let npPushed = false;
+$("newsAllBtn").addEventListener("click", () => { npPushed = true; location.hash = "news"; });
+function closeNewsPage(){
+  if (npPushed) { npPushed = false; history.back(); }
+  else { history.replaceState(null, "", location.pathname + location.search); syncNewsPage(); }
+}
+$("npBack").addEventListener("click", closeNewsPage);
+window.addEventListener("hashchange", syncNewsPage);
 const closeN = () => $("newsModal").classList.remove("open");
 $("nClose").addEventListener("click", closeN);
 $("newsModal").addEventListener("click", e => { if (e.target.id === "newsModal") closeN(); });
-$("newsList").addEventListener("click", e => {
+const openNewsPost = e => {
   const li = e.target.closest("li.link"); if (!li) return;
   const n = NEWS[li.dataset.n], w = findWork(n.work);
   $("nDate").textContent = n.date + (n.work ? " · " + n.work : "");
@@ -1073,9 +1114,19 @@ $("newsList").addEventListener("click", e => {
   $("nBody").textContent = n.body || "";
   $("nBody").style.display = n.body ? "" : "none";
   $("nGo").style.display = w ? "" : "none";
-  $("nGo").onclick = () => { closeN(); openDetail(w); };
+  $("nGo").onclick = () => {
+    closeN();
+    if ($("newsPage").classList.contains("open")) {
+      npPushed = false;
+      history.replaceState(null, "", location.pathname + location.search);
+      syncNewsPage();
+    }
+    openDetail(w);
+  };
   $("newsModal").classList.add("open");
-});
+};
+$("newsList").addEventListener("click", openNewsPost);
+$("newsPageList").addEventListener("click", openNewsPost);
 
 /* ---------- 효과: 반짝임 + 누를 때 퐁 ---------- */
 (() => {
@@ -1106,7 +1157,7 @@ $("newsList").addEventListener("click", e => {
   }, { passive: true });
 })();
 
-drawNews(); drawChips(); draw();
+drawNews(); syncNewsPage(); drawChips(); draw();
 </script>
 </body>
 </html>
