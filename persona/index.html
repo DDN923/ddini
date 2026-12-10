@@ -58,9 +58,9 @@
   .sh .more{font-size:13px;color:var(--accent-ink);white-space:nowrap}
 
   /* 작품 목록 */
-  .works{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+  .works{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
   .works.all{flex-wrap:wrap;overflow:visible}
-  .work{flex:none;width:92px;text-align:center;scroll-snap-align:start;position:relative}
+  .work{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;scroll-snap-align:start;position:relative}
   .work .cv{display:block;width:92px;height:92px;border-radius:16px;overflow:hidden;background:var(--cover);border:2px solid transparent;transition:.2s}
   .work img{width:100%;height:100%;object-fit:cover;display:block}
   .work b{display:block;font-size:12px;font-weight:500;line-height:1.4;margin-top:6px;word-break:keep-all;color:var(--muted)}
