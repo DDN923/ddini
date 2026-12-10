@@ -3,109 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페르소나 만들기 | DDN's Archive</title>
+<title>Persona Atelier | DDN's Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root[data-theme="ivory"]{
-    --bg:#FFFFFF; --surface:#FFFFFF; --text:#26292C; --muted:#7F8589;
-    --line:#E3EEF5; --accent:#A6D2EE; --accent-ink:#4688B4; --accent-soft:#E6F3FB; --cover:#F2F8FC; --on-accent:#1E3442; --navy:#1E3554;
-    --warn:#D98A2B; --over:#D2554F;
+    --bg:#F8FBFD; --surface:#FFFFFF; --text:#26292C; --muted:#5E666B;
+    --line:#DCE9F2; --accent:#A6D2EE; --accent-ink:#3B6F92; --accent-soft:#E6F3FB; --cover:#EEF5FA; --on-accent:#1E3442; --navy:#1E3554;
+    --warn:#B8701C; --over:#C2443E; --tint:166,210,238;
   }
   :root[data-theme="dark"]{
-    --bg:#121013; --surface:#1B181C; --text:#EFE8E4; --muted:#9A8F93;
-    --line:#2E282F; --accent:#D9A3A3; --accent-soft:#2F2327; --cover:#231F24; --on-accent:#121013; --accent-ink:#D9A3A3; --navy:#C47F86;
-    --warn:#E0A55A; --over:#E07B76;
+    --bg:#121013; --surface:#231F24; --text:#EFE8E4; --muted:#A99EA2;
+    --line:#352E36; --accent:#D9A3A3; --accent-ink:#E0AFAF; --accent-soft:#2F2327; --cover:#1B181C; --on-accent:#121013; --navy:#C47F86;
+    --warn:#E0A55A; --over:#E07B76; --tint:217,163,163;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--bg);transition:background .3s}
-  body{color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+  body{color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px}
   a{color:inherit;text-decoration:none}
   button,input,select,textarea{font:inherit;color:inherit}
   button{background:none;border:0;cursor:pointer}
-  button:active{transform:scale(.96)}
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  button:active{transform:scale(.97)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+
+  /* 상단 */
   .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
   .back{font-size:14px;color:var(--muted)}
   .back:hover{color:var(--accent-ink)}
-  .theme{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border:1px solid var(--line);border-radius:50%}
-  .hero{text-align:center;padding:28px 0 30px;border-bottom:1px solid var(--line)}
-  .hero .eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--accent-ink)}
-  .hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,6vw,34px);margin:4px 0 6px}
+  .theme{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
+  .hero{text-align:center;padding:22px 0 26px}
+  .hero .en{font-size:20px;color:var(--accent-ink)}
+  .hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,6vw,36px);margin:2px 0 6px}
   .hero p{color:var(--muted);font-size:14px;word-break:keep-all}
-  section{padding:26px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:13px;letter-spacing:.14em;color:var(--accent-ink);font-weight:700;margin-bottom:14px}
-  h2 span{color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
-  .works{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
-  .work{flex:none;width:104px;text-align:center;scroll-snap-align:start}
-  .work .cv{display:block;width:104px;height:104px;border-radius:14px;overflow:hidden;background:var(--cover);border:2px solid transparent;transition:.2s}
+  .steps{display:flex;justify-content:center;gap:6px;margin-top:20px;font-size:12px}
+  .steps li{list-style:none;display:flex;align-items:center;gap:6px;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:.25s}
+  .steps li b{font-family:"Cormorant Garamond",serif;font-size:14px}
+  .steps li.on{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+  .steps li.done{color:var(--accent-ink)}
+  .steps li.done b:before{content:"✓ "}
+
+  /* 구역 제목 */
+  .sec{margin-top:30px}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .sh .en{display:block;font-size:15px;color:var(--accent-ink)}
+  .sh h2{font-family:"Noto Serif KR",serif;font-size:19px;line-height:1.3}
+  .sh .more{font-size:13px;color:var(--accent-ink);white-space:nowrap}
+
+  /* 작품 목록 */
+  .works{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+  .works.all{flex-wrap:wrap;overflow:visible}
+  .work{flex:none;width:92px;text-align:center;scroll-snap-align:start;position:relative}
+  .work .cv{display:block;width:92px;height:92px;border-radius:16px;overflow:hidden;background:var(--cover);border:2px solid transparent;transition:.2s}
   .work img{width:100%;height:100%;object-fit:cover;display:block}
   .work b{display:block;font-size:12px;font-weight:500;line-height:1.4;margin-top:6px;word-break:keep-all;color:var(--muted)}
-  .work[aria-pressed="true"] .cv{border-color:var(--accent-ink)}
+  .work .tag{position:absolute;top:6px;left:6px;font-size:10px;font-weight:700;background:var(--navy);color:var(--bg);border-radius:999px;padding:1px 7px}
+  .work[aria-pressed="true"] .cv{border-color:var(--accent-ink);box-shadow:0 4px 14px rgba(var(--tint),.45)}
   .work[aria-pressed="true"] b{color:var(--text);font-weight:700}
-  .box{background:var(--accent-soft);border-radius:14px;padding:16px 18px;font-size:14px}
-  .box ul{list-style:none}
-  .box li{padding-left:14px;position:relative;word-break:keep-all}
-  .box li:before{content:"·";position:absolute;left:2px;color:var(--accent-ink);font-weight:700}
-  .box .lab{font-size:12px;color:var(--accent-ink);font-weight:700;margin-bottom:6px}
-  .notes{margin-top:12px;color:var(--muted);font-size:13px}
-  .notes li{list-style:none;word-break:keep-all}
+
+  /* 선택 작품 배너 */
+  .banner{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;border-radius:20px;padding:18px;margin-top:8px;
+    background:linear-gradient(135deg,rgba(var(--c,var(--tint)),.30),rgba(var(--c,var(--tint)),.06) 70%),var(--surface);border:1px solid var(--line)}
+  .banner img{width:120px;height:120px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .banner .en{font-size:14px;color:var(--accent-ink)}
+  .banner h3{font-family:"Noto Serif KR",serif;font-size:21px;line-height:1.35;margin:2px 0 8px;word-break:keep-all}
+  .banner ul{list-style:none;font-size:13.5px}
+  .banner li{padding-left:13px;position:relative;word-break:keep-all}
+  .banner li:before{content:"·";position:absolute;left:2px;font-weight:700;color:var(--accent-ink)}
+  .banner .fx{font-size:12px;font-weight:700;color:var(--accent-ink);margin-bottom:2px}
+  .notes{margin-top:12px;color:var(--muted);font-size:13px;list-style:none}
+  .notes li{word-break:keep-all}
   .notes li:before{content:"ⓘ ";color:var(--accent-ink)}
-  .presets{display:flex;flex-wrap:wrap;gap:8px}
-  .presets button{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--surface)}
-  .presets button:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .presets .clear{color:var(--muted)}
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ext{text-align:center;padding:30px 0 10px}
+  .ext p{color:var(--muted);font-size:14px;margin-bottom:16px;word-break:keep-all}
+
+  /* 추천 페르소나 카드 */
+  .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .pc{text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);padding:14px;transition:.2s;display:flex;flex-direction:column;gap:6px}
+  .pc:hover{border-color:var(--accent)}
+  .pc .ini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;background:var(--accent-soft);color:var(--accent-ink)}
+  .pc b{font-size:15px}
+  .pc small{font-size:12px;color:var(--muted)}
+  .pc .kw{display:flex;flex-wrap:wrap;gap:4px}
+  .pc .kw span{font-size:11px;background:var(--cover);border-radius:999px;padding:2px 8px;color:var(--muted)}
+  .pc.on{border-color:var(--accent-ink);box-shadow:0 0 0 3px rgba(var(--tint),.35);animation:pop .3s ease}
+  .pc.self .ini{background:var(--surface);border:1.5px dashed var(--accent);font-family:"Noto Sans KR";font-size:20px}
+  @keyframes pop{50%{transform:scale(1.03)}}
+
+  /* 입력 */
+  .grp{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:16px 18px;font-weight:700;font-size:15px}
+  .grp>summary::-webkit-details-marker{display:none}
+  .grp>summary .en{font-size:14px;color:var(--accent-ink);font-weight:500}
+  .grp>summary .opt{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
+  .grp>summary:after{content:"⌄";color:var(--muted);margin-left:6px;transition:.2s}
+  .grp[open]>summary:after{transform:rotate(180deg)}
+  .grp .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 18px 18px}
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field.wide{grid-column:1/-1}
   .field label{font-size:13px;font-weight:500}
-  .field label em{font-style:normal;color:var(--accent-ink);margin-left:4px;font-size:12px}
-  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;font-size:14px;min-height:44px}
-  .field textarea{resize:vertical;min-height:84px;line-height:1.6}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-ink)}
-  .field ::placeholder{color:var(--muted);opacity:.75}
-  .sub{grid-column:1/-1;font-size:12px;color:var(--accent-ink);font-weight:700;letter-spacing:.08em;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
-  .cmd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .cmd label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;flex:1 1 220px}
+  .field label em{font-style:normal;color:var(--accent-ink);margin-left:4px;font-size:12px;font-weight:700}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 13px;font-size:16px;min-height:46px;transition:border-color .2s,box-shadow .2s}
+  .field textarea{resize:vertical;min-height:88px;line-height:1.6}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--tint),.35)}
+  .field ::placeholder{color:var(--muted);opacity:.8}
+  .field.miss input,.field.miss textarea{border-color:var(--over);box-shadow:0 0 0 3px rgba(194,68,62,.15)}
+  .cmd{display:grid;gap:8px}
+  .cmd label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;cursor:pointer;background:var(--surface)}
+  .cmd label:has(input:checked){border-color:var(--accent-ink);background:var(--accent-soft)}
   .cmd input{accent-color:var(--accent-ink)}
   .cmd code{font-weight:700;color:var(--accent-ink)}
-  pre{white-space:pre-wrap;word-break:break-all;font:14px/1.75 "Noto Sans KR",sans-serif;background:var(--cover);border-radius:14px;padding:16px 18px;min-height:120px}
-  pre.empty{color:var(--muted)}
-  .ext{text-align:center;padding:36px 0}
-  .ext p{color:var(--muted);font-size:14px;margin-bottom:16px;word-break:keep-all}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
+
+  /* 인물 기록 카드 */
+  .record{position:relative;border-radius:20px;padding:22px 22px 18px;background:var(--surface);border:1px solid var(--line);
+    background-image:linear-gradient(180deg,rgba(var(--c,var(--tint)),.18),transparent 120px)}
+  .record:before{content:"";position:absolute;inset:8px;border:1px dashed var(--line);border-radius:14px;pointer-events:none}
+  .record .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--muted)}
+  .record .head .en{font-size:15px;color:var(--accent-ink)}
+  .record .who{font-family:"Noto Serif KR",serif;font-size:24px;margin:12px 0 2px;word-break:keep-all}
+  .record .who.none{color:var(--muted)}
+  .record .meta{font-size:13px;color:var(--muted)}
+  .record dl{margin-top:14px;border-top:1px solid var(--line)}
+  .record dl div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .record dt{color:var(--accent-ink);font-weight:500;word-break:keep-all}
+  .record dd{word-break:break-all;white-space:pre-wrap}
+  .record .empty{color:var(--muted);font-size:13px;margin-top:12px}
+  .raw{margin-top:10px}
+  .raw summary{font-size:13px;color:var(--muted);cursor:pointer}
+  .raw pre{white-space:pre-wrap;word-break:break-all;font:13px/1.7 "Noto Sans KR",sans-serif;background:var(--cover);border-radius:12px;padding:12px 14px;margin-top:8px}
+
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:12px 20px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface);transition:background .2s,border-color .2s}
   .btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.main:hover{filter:brightness(.97)}
   .btn.navy{background:var(--navy);border-color:var(--navy);color:var(--bg)}
   .btn[disabled]{opacity:.45;cursor:default}
-  .privacy{color:var(--muted);font-size:12px;text-align:center;padding:22px 0}
-  .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:5}
+  .btn.spark:after{content:"✦";position:absolute;top:-6px;right:-4px;color:var(--accent-ink);animation:spark .7s ease forwards}
+  @keyframes spark{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.2) rotate(20deg)}100%{opacity:0;transform:translateY(-10px) scale(.8)}}
+  .privacy{color:var(--muted);font-size:12px;text-align:center;padding:26px 0 6px;word-break:keep-all}
+
+  /* 하단 바 */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:5}
   .bar .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-  .count{flex:1;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .count b{color:var(--text)}
-  .count.warn b{color:var(--warn)}
-  .count.over b{color:var(--over)}
-  .count small{display:block;font-size:11px;line-height:1.3}
-  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:var(--bg);font-size:13px;padding:9px 16px;border-radius:999px;z-index:6;white-space:nowrap}
+  .count{flex:1;min-width:0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .count b{color:var(--text);font-size:14px}
+  .gauge{height:5px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden;max-width:220px}
+  .gauge i{display:block;height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .3s,background .3s}
+  .count.warn i{background:var(--warn)} .count.warn b{color:var(--warn)}
+  .count.over i{background:var(--over)} .count.over b{color:var(--over)}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--navy);color:var(--bg);font-size:13px;padding:9px 16px;border-radius:999px;z-index:6;max-width:calc(100% - 40px);text-align:center}
+
+  .fade{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   [hidden]{display:none!important}
-  @media(max-width:560px){.fields{grid-template-columns:1fr}.bar .btn{padding:11px 14px}}
+
+  /* PC: 왼쪽 입력, 오른쪽 미리보기 고정 */
+  .layout{display:block}
+  @media(min-width:960px){
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+    .side{position:sticky;top:20px;max-height:calc(100vh - 110px);overflow:auto;padding-bottom:10px}
+    .side .sec:first-child{margin-top:30px}
+  }
+  @media(max-width:560px){
+    .grp .fields{grid-template-columns:1fr}
+    .banner{grid-template-columns:92px 1fr;gap:14px;padding:14px;align-items:start}
+    .banner img{width:92px;height:92px}
+    .banner h3{font-size:18px}
+    .steps li{padding:5px 9px}
+    .bar .btn{padding:11px 14px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../">‹ 띠니 홈</a>
+    <a class="back" href="../">‹ DDN's Archive</a>
     <button class="theme" id="themeBtn" aria-label="다크 모드로 전환">☾</button>
   </div>
   <header class="hero">
-    <div class="eyebrow">Persona Builder</div>
-    <h1>페르소나 만들기</h1>
-    <p>작품을 고르고 칸을 채운 뒤 복사해서 투킷 페르소나에 붙여 넣으세요.</p>
+    <div class="en">Persona Atelier</div>
+    <h1>이야기 속 나를 만들다</h1>
+    <p>작품을 고르고 당신만의 주인공을 만든 뒤, 복사해서 투킷 페르소나에 붙여 넣으세요.</p>
+    <ol class="steps" id="steps"><li data-s="1"><b>01</b>작품 선택</li><li data-s="2"><b>02</b>인물 만들기</li><li data-s="3"><b>03</b>완성</li></ol>
   </header>
 
-  <section>
-    <h2>01 작품 고르기</h2>
+  <section class="sec">
+    <div class="sh"><div><span class="en">01 · Select Story</span><h2>어떤 이야기로 들어갈까요?</h2></div><button class="more" id="allBtn">전체 보기</button></div>
     <div class="works" id="works" role="group" aria-label="작품 목록"></div>
+    <div id="bannerWrap"></div>
   </section>
 
   <div id="ext" class="ext" hidden>
@@ -113,38 +199,38 @@
     <a class="btn navy" id="extGo" target="_blank" rel="noopener">전용 빌더로 이동 ↗</a>
   </div>
 
-  <div id="builder">
-    <section id="secFixed" hidden>
-      <h2>02 고정 설정<span>바꿀 수 없습니다</span></h2>
-      <div class="box" id="fixed"></div>
-      <ul class="notes" id="notes"></ul>
-    </section>
-    <section id="secPresets" hidden>
-      <h2>추천 페르소나</h2>
-      <div class="presets" id="presets"></div>
-    </section>
-    <section>
-      <h2>작성하기<span>비워 둔 칸은 복사되지 않습니다</span></h2>
-      <div class="fields" id="fields"></div>
-    </section>
-    <section id="secCmd" hidden>
-      <h2>첫 턴 명령어<span>페르소나가 아니라 첫 채팅에 입력합니다</span></h2>
-      <div class="cmd" id="cmd"></div>
-      <div style="margin-top:12px"><button class="btn" id="copyCmd">명령어 복사</button></div>
-    </section>
-    <section>
-      <h2>미리보기</h2>
-      <pre id="out" aria-live="polite"></pre>
-    </section>
+  <div class="layout" id="builder">
+    <div class="main">
+      <section class="sec" id="secPresets">
+        <div class="sh"><div><span class="en">02 · Create Persona</span><h2>어떤 인물로 시작할까요?</h2></div></div>
+        <div class="presets" id="presets"></div>
+      </section>
+      <section class="sec">
+        <div id="groups"></div>
+      </section>
+      <section class="sec" id="secCmd" hidden>
+        <div class="sh"><div><span class="en">First Turn</span><h2>첫 턴 명령어</h2></div></div>
+        <p class="notes" style="margin:-6px 0 12px"><span>페르소나가 아니라 첫 채팅에 입력합니다.</span></p>
+        <div class="cmd" id="cmd"></div>
+        <div style="margin-top:12px"><button class="btn" id="copyCmd">명령어 복사</button></div>
+      </section>
+    </div>
+    <aside class="side">
+      <section class="sec">
+        <div class="sh"><div><span class="en">03 · Your Persona</span><h2>완성된 인물 기록</h2></div></div>
+        <div class="record" id="record"></div>
+        <details class="raw"><summary>복사될 텍스트 보기</summary><pre id="out"></pre></details>
+      </section>
+    </aside>
   </div>
-  <p class="privacy">입력한 내용은 이 브라우저에서만 처리되며 저장하거나 전송하지 않습니다.</p>
+  <p class="privacy">입력한 내용은 이 브라우저에서만 처리되며 저장하거나 전송하지 않습니다. 페이지를 닫으면 사라집니다.</p>
 </div>
 
 <div class="bar" id="bar">
   <div class="wrap">
-    <div class="count" id="count"></div>
+    <div class="count" id="count"><div><b>0</b> / 1,000자</div><div class="gauge"><i></i></div></div>
     <a class="btn" id="play" target="_blank" rel="noopener">투킷 ↗</a>
-    <button class="btn main" id="copy">복사하기</button>
+    <button class="btn main" id="copy">페르소나 복사</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -154,7 +240,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* 공통 칸 */
+/* 공통 칸 + 묶음 */
 const FIELDS = {
   name:        { label: "이름", hint: "예: 한소연" },
   gender:      { label: "성별", type: "select", options: ["여성", "남성", "기타"] },
@@ -166,107 +252,170 @@ const FIELDS = {
   secret:      { label: "비밀", type: "area", hint: "직접 밝히기 전까지 상대는 모릅니다" },
   likes:       { label: "특기·취향" },
 };
+const GROUPS = [
+  { id: "basic", ko: "기본 정보", en: "Profile", keys: ["name", "gender", "age", "birthday"], open: true },
+  { id: "look", ko: "외형과 성격", en: "Appearance", keys: ["look", "personality"], open: true },
+  { id: "story", ko: "과거와 비밀", en: "Story", keys: ["past", "secret", "likes"], optional: true },
+  { id: "own", ko: "이 작품 전용 설정", en: "Story Setting", own: true, open: true },
+];
 const DEFAULT = ["name", "gender", "age", "look", "personality", "past", "secret", "likes"];
-const KEEP = ["name", "gender", "age", "birthday", "look", "personality"]; // 작품을 바꿔도 남는 칸
+const KEEP = ["name", "gender", "age", "birthday", "look", "personality"]; // 작품을 바꿔도 따라가는 칸
 const WIDE = ["look", "personality", "past", "secret", "likes"];
 
 const forms = PERSONA_FORMS;
-let cur = null, values = {}, cmdValue = "";
+const drafts = {};          // 작품별 작성 내용 (이 페이지에서만 보존)
+let cur = null, values = {}, cmdValue = "", picked = null, copied = false, missWarned = false;
 
 function spec(f){
-  if (typeof f === "string") return {
-    key: f, ...FIELDS[f],
-    label: (cur.labels || {})[f] || FIELDS[f].label,
-    hint: (cur.hints || {})[f] ?? FIELDS[f].hint,
-  };
-  return f;
+  if (typeof f === "string") return { key: f, ...FIELDS[f], label: (cur.labels || {})[f] || FIELDS[f].label, hint: (cur.hints || {})[f] ?? FIELDS[f].hint };
+  return { ...f, own: true };
 }
 const specs = () => (cur.fields || DEFAULT).map(spec);
 
+/* 작품 목록 */
 $("works").innerHTML = forms.map((w, i) =>
-  `<button class="work" data-i="${i}" aria-pressed="false"><span class="cv">${w.cover ? `<img src="../covers/${esc(w.cover)}" alt="" loading="lazy">` : ""}</span><b>${esc(w.title)}</b></button>`
+  `<button class="work" data-i="${i}" aria-pressed="false">${w.external ? `<span class="tag">전용</span>` : ""}<span class="cv">${w.cover ? `<img src="../covers/${esc(w.cover)}" alt="" loading="lazy">` : ""}</span><b>${esc(w.title)}</b></button>`
 ).join("");
-$("works").addEventListener("click", e => {
-  const b = e.target.closest(".work"); if (b) select(+b.dataset.i);
+$("works").addEventListener("click", e => { const b = e.target.closest(".work"); if (b) select(+b.dataset.i); });
+$("allBtn").addEventListener("click", () => {
+  const all = $("works").classList.toggle("all");
+  $("allBtn").textContent = all ? "접기" : "전체 보기";
 });
+$("allBtn").hidden = forms.length < 5;
+
+/* 표지에서 색 뽑기 → 배너·기록 카드 배경 */
+function tint(img){
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 8;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
+    const d = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4){ r += d[i]; g += d[i+1]; b += d[i+2]; }
+    const n = d.length / 4; r /= n; g /= n; b /= n;
+    // 표지 평균색을 은은한 파스텔로 (채도는 올리고 밝기는 높게)
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510;
+    let h = 0; const dd = mx - mn;
+    if (dd) h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+    h = (h * 60 + 360) % 360;
+    const S = .55, L = .72, C = (1 - Math.abs(2 * L - 1)) * S, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m = L - C / 2;
+    const [R, G, B] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+    document.documentElement.style.setProperty("--c", `${(R + m) * 255 | 0},${(G + m) * 255 | 0},${(B + m) * 255 | 0}`);
+  } catch(e){}
+}
 
 function select(i){
-  // 공통 칸 값만 남기고 전용 칸은 비움
-  const kept = {}; KEEP.forEach(k => { if (values[k]) kept[k] = values[k]; });
-  values = kept; cmdValue = "";
+  if (cur) drafts[cur.slug] = values;
+  // 직접 쓴 기본 정보는 다른 작품으로 따라가고, 추천 페르소나 값은 따라가지 않음
+  const carry = {}; if (typeof picked !== "number") KEEP.forEach(k => { if (values[k]) carry[k] = values[k]; });
   cur = forms[i];
+  values = { ...carry, ...(drafts[cur.slug] || {}) };
+  picked = null; copied = false; missWarned = false;
   document.querySelectorAll(".work").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
   history.replaceState(null, "", "?w=" + encodeURIComponent(cur.slug));
-  document.title = `페르소나 만들기 · ${cur.title} | DDN's Archive`;
+  document.title = `${cur.title} · Persona Atelier | DDN's Archive`;
+  document.documentElement.style.removeProperty("--c");
+
+  const fixed = cur.fixed || [], notes = cur.notes || [];
+  $("bannerWrap").innerHTML = `<div class="banner fade">${cur.cover ? `<img id="bannerImg" src="../covers/${esc(cur.cover)}" alt="">` : "<span></span>"}
+    <div><span class="en">Selected Story</span><h3>${esc(cur.title)}</h3>
+    ${fixed.length ? `<div class="fx">이 세계에서 정해진 당신의 설정</div><ul>${fixed.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div>
+    ${notes.length ? `<ul class="notes">${notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`;
+  const bi = $("bannerImg");
+  if (bi) bi.complete ? tint(bi) : bi.addEventListener("load", () => tint(bi), { once: true });
 
   const ext = !!cur.external;
   $("ext").hidden = !ext; $("builder").hidden = ext; $("bar").hidden = ext;
-  if (ext){ $("extGo").href = cur.external; return; }
+  if (ext){ $("extGo").href = cur.external; steps(); return; }
+  $("builder").classList.remove("fade"); void $("builder").offsetWidth; $("builder").classList.add("fade");
 
-  const fixed = cur.fixed || [], notes = cur.notes || [];
-  $("secFixed").hidden = !fixed.length && !notes.length;
-  $("fixed").hidden = !fixed.length;
-  $("fixed").innerHTML = `<div class="lab">${esc(cur.title)}</div><ul>${fixed.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  $("notes").innerHTML = notes.map(t => `<li>${esc(t)}</li>`).join("");
-  $("secFixed").querySelector("h2").innerHTML = fixed.length ? `02 고정 설정<span>바꿀 수 없습니다</span>` : `02 알아 두기`;
-
-  const presets = cur.presets || [];
-  $("secPresets").hidden = !presets.length;
-  $("presets").innerHTML = presets.map((p, n) => `<button data-p="${n}">${esc(p.label)}</button>`).join("") + `<button class="clear" data-p="clear">초기화</button>`;
-
+  renderPresets();
   renderFields();
   const cmds = cur.command || [];
   $("secCmd").hidden = !cmds.length;
   $("cmd").innerHTML = cmds.map((c, n) => `<label><input type="radio" name="cmd" value="${esc(c.value)}"${n ? "" : " checked"}><code>${esc(c.value)}</code> ${esc(c.label)}</label>`).join("");
   cmdValue = cmds.length ? cmds[0].value : "";
-
   $("play").hidden = !cur.play; $("play").href = cur.play || "#";
   preview();
 }
 
-function renderFields(){
-  let sub = false;
-  $("fields").innerHTML = specs().map(s => {
-    const own = !FIELDS[s.key];
-    const head = own && !sub ? (sub = true, `<div class="sub">이 작품 전용</div>`) : "";
-    const v = values[s.key] || "";
-    const wide = s.type === "area" || WIDE.includes(s.key) || own;
-    let ctl;
-    if (s.type === "select") ctl = `<select id="f-${s.key}"><option value="">선택 안 함</option>${s.options.map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
-    else if (s.type === "area") ctl = `<textarea id="f-${s.key}" placeholder="${esc(s.hint || "")}">${esc(v)}</textarea>`;
-    else ctl = `<input id="f-${s.key}" value="${esc(v)}" placeholder="${esc(s.hint || "")}" autocomplete="off">`;
-    return `${head}<div class="field${wide ? " wide" : ""}"><label for="f-${s.key}">${esc(s.label)}${s.required ? "<em>꼭 적어 주세요</em>" : ""}</label>${ctl}</div>`;
-  }).join("");
+function renderPresets(){
+  const ps = cur.presets || [];
+  $("presets").innerHTML = ps.map((p, n) => `<button class="pc${picked === n ? " on" : ""}" data-p="${n}"><span class="ini">${esc([...p.label][0])}</span><b>${esc(p.label)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ""}${(p.tags || []).length ? `<span class="kw">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</button>`).join("")
+    + `<button class="pc self${picked === "self" ? " on" : ""}" data-p="self"><span class="ini">+</span><b>직접 만들기</b><small>${ps.length ? "빈 기록부터 시작" : "자유 설정"}</small></button>`;
 }
 
-function text(){
-  return specs().filter(s => (values[s.key] || "").trim())
-    .map(s => `${s.label}: ${values[s.key].trim()}`).join("\n");
+function renderFields(){
+  const all = specs();
+  $("groups").innerHTML = GROUPS.map(g => {
+    const list = all.filter(s => g.own ? s.own : g.keys.includes(s.key));
+    if (!list.length) return "";
+    const filled = list.some(s => (values[s.key] || "").trim());
+    const open = g.open || filled ? " open" : "";
+    return `<details class="grp" data-g="${g.id}"${open}><summary>${esc(g.ko)} <span class="en">${esc(g.en)}</span>${g.optional ? `<span class="opt">선택 사항</span>` : ""}</summary><div class="fields">${list.map(field).join("")}</div></details>`;
+  }).join("");
 }
+function field(s){
+  const v = values[s.key] || "";
+  const wide = s.type === "area" || WIDE.includes(s.key) || s.own;
+  let ctl;
+  if (s.type === "select") ctl = `<select id="f-${s.key}"><option value="">선택 안 함</option>${s.options.map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  else if (s.type === "area") ctl = `<textarea id="f-${s.key}" placeholder="${esc(s.hint || "")}">${esc(v)}</textarea>`;
+  else ctl = `<input id="f-${s.key}" value="${esc(v)}" placeholder="${esc(s.hint || "")}" autocomplete="off">`;
+  return `<div class="field${wide ? " wide" : ""}" data-k="${s.key}"><label for="f-${s.key}">${esc(s.label)}${s.required ? "<em>꼭 적어 주세요</em>" : ""}</label>${ctl}</div>`;
+}
+
+const filled = () => specs().filter(s => (values[s.key] || "").trim());
+const text = () => filled().map(s => `${s.label}: ${values[s.key].trim()}`).join("\n");
+
 function preview(){
   if (!cur || cur.external) return;
   const t = text(), limit = cur.limit || PERSONA_LIMIT, n = t.length;
-  $("out").textContent = t || "칸을 채우거나 추천 페르소나를 불러오면 여기에 표시됩니다.";
-  $("out").classList.toggle("empty", !t);
+  const name = (values.name || "").trim();
+  const meta = [values.gender, values.age].map(x => (x || "").trim()).filter(Boolean).join(" · ");
+  const rest = filled().filter(s => !["name", "gender", "age"].includes(s.key));
+  $("record").innerHTML = `<div class="head"><span class="en">Personal Record</span><span>${esc(cur.title)}</span></div>
+    <div class="who${name ? "" : " none"}">${esc(name || "이름 없는 주인공")}</div>${meta ? `<div class="meta">${esc(meta)}</div>` : ""}
+    ${rest.length ? `<dl>${rest.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(values[s.key].trim())}</dd></div>`).join("")}</dl>`
+      : `<p class="empty">칸을 채우거나 추천 페르소나를 고르면 이곳에 기록됩니다.</p>`}`;
+  $("out").textContent = t || "(아직 비어 있습니다)";
   const c = $("count");
   c.className = "count" + (n > limit ? " over" : n > limit * .8 ? " warn" : "");
-  c.innerHTML = `<b>${n.toLocaleString()}</b> / ${limit.toLocaleString()}자` +
-    (n > limit ? `<small>외형·과거를 조금 줄여 주세요</small>` : "");
+  c.innerHTML = `<div><b>${n.toLocaleString()}</b> / ${limit.toLocaleString()}자${n > limit ? " · 외형·과거를 조금 줄여 주세요" : ""}</div><div class="gauge"><i style="width:${Math.min(100, n / limit * 100)}%"></i></div>`;
   $("copy").disabled = !t;
+  steps();
+}
+function steps(){
+  const s = !cur || cur.external ? 1 : copied ? 3 : 2;
+  document.querySelectorAll("#steps li").forEach(li => {
+    const k = +li.dataset.s; li.className = k < s ? "done" : k === s ? "on" : "";
+  });
 }
 
-$("fields").addEventListener("input", e => {
-  const k = e.target.id.replace(/^f-/, ""); values[k] = e.target.value; preview();
+$("groups").addEventListener("input", e => {
+  const k = e.target.id.replace(/^f-/, ""); values[k] = e.target.value;
+  e.target.closest(".field").classList.remove("miss"); missWarned = false; copied = false;
+  preview();
 });
+
+/* 추천 페르소나 · 직접 만들기 */
+const hasOwnInput = () => specs().some(s => (values[s.key] || "").trim());
 $("presets").addEventListener("click", e => {
   const b = e.target.closest("[data-p]"); if (!b) return;
-  if (b.dataset.p === "clear"){ values = {}; toast("입력 내용을 비웠습니다."); }
-  else { values = { ...cur.presets[b.dataset.p].values }; toast("추천 페르소나를 불러왔습니다."); }
-  renderFields(); preview();
+  const k = b.dataset.p;
+  if (k === "self"){
+    if (hasOwnInput() && !confirm("작성한 내용을 지우고 빈 기록부터 시작할까요?")) return;
+    values = {}; picked = "self"; toast("빈 기록을 펼쳤습니다.");
+    renderPresets(); renderFields(); preview(); $("f-name") && $("f-name").focus({ preventScroll: true });
+    return;
+  }
+  const p = cur.presets[k];
+  if (hasOwnInput() && picked !== +k && !confirm(`작성한 내용을 「${p.label}」로 바꿀까요?`)) return;
+  values = { ...p.values }; picked = +k; toast(`「${p.label}」를 불러왔습니다. 자유롭게 고쳐 보세요.`);
+  renderPresets(); renderFields(); preview();
 });
 $("cmd").addEventListener("change", e => { cmdValue = e.target.value; });
 
-async function copy(t, msg, fallbackEl){
+/* 복사 */
+async function copy(t, msg, btn){
   try {
     if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(t);
     else {
@@ -274,21 +423,37 @@ async function copy(t, msg, fallbackEl){
       document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); if (!ok) throw 0;
     }
     toast(msg);
+    if (btn){ btn.classList.remove("spark"); void btn.offsetWidth; btn.classList.add("spark"); }
+    return true;
   } catch(e){
-    if (fallbackEl){ const r = document.createRange(); r.selectNodeContents(fallbackEl); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    $("out").closest("details").open = true;
+    const r = document.createRange(); r.selectNodeContents($("out")); getSelection().removeAllRanges(); getSelection().addRange(r);
     toast("자동 복사가 막혀 있습니다. 선택된 내용을 직접 복사해 주세요.");
+    return false;
   }
 }
-$("copy").addEventListener("click", () => { const t = text(); if (t) copy(t, "페르소나를 복사했습니다.", $("out")); });
-$("copyCmd").addEventListener("click", () => cmdValue && copy(cmdValue, `${cmdValue} 를 복사했습니다.`));
+$("copy").addEventListener("click", async () => {
+  const t = text(); if (!t) return;
+  const miss = specs().filter(s => s.required && !(values[s.key] || "").trim());
+  if (miss.length && !missWarned){
+    missWarned = true;
+    miss.forEach(s => { const f = document.querySelector(`.field[data-k="${s.key}"]`); if (f){ f.classList.add("miss"); f.closest("details").open = true; } });
+    document.querySelector(".field.miss")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast(`「${miss.map(s => s.label).join("」「")}」이 비어 있습니다. 그대로 복사하려면 한 번 더 눌러 주세요.`);
+    return;
+  }
+  if (await copy(t, "페르소나를 복사했습니다. 투킷 페르소나에 붙여 넣어 주세요.", $("copy"))){ copied = true; steps(); }
+});
+$("copyCmd").addEventListener("click", () => cmdValue && copy(cmdValue, `${cmdValue} 를 복사했습니다.`, $("copyCmd")));
 
-let tt; function toast(s){ const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2200); }
+let tt; function toast(s){ const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
 
 /* 테마: 홈과 같은 설정 공유 */
 const root = document.documentElement;
 function setTheme(t){
   root.dataset.theme = t;
   $("themeBtn").textContent = t === "ivory" ? "☾" : "☀";
+  $("themeBtn").setAttribute("aria-label", t === "ivory" ? "다크 모드로 전환" : "라이트 모드로 전환");
   try { localStorage.setItem("ttini-theme", t); } catch(e){}
 }
 $("themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "ivory" ? "dark" : "ivory"));
