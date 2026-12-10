@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Persona Atelier | DDN's Archive</title>
 <!-- Persona Atelier v2.1 -->
+<script src="../theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -228,7 +229,7 @@
 <div class="wrap">
   <div class="top">
     <a class="back" href="../">‹ DDN's Archive</a>
-    <button class="theme" id="themeBtn" aria-label="다크 모드로 전환">☾</button>
+    <button class="theme" id="themeBtn" aria-label="테마 전환">◐</button>
   </div>
   <header class="hero">
     <div class="en atelier-title"><span class="star" aria-hidden="true">✧</span><span>Persona Atelier</span><span class="star" aria-hidden="true">✧</span></div>
@@ -580,18 +581,9 @@ window.addEventListener("resize", measureBar);
 
 let tt; function toast(s){ const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
 
-/* 테마: 홈과 같은 설정 공유 */
-const root = document.documentElement;
-function setTheme(t){
-  if (t !== "ivory" && t !== "dark") return;
-  root.dataset.theme = t;
-  applyTint();
-  $("themeBtn").textContent = t === "ivory" ? "☾" : "☀";
-  $("themeBtn").setAttribute("aria-label", t === "ivory" ? "다크 모드로 전환" : "라이트 모드로 전환");
-  try { localStorage.setItem("ttini-theme", t); } catch(e){}
-}
-$("themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "ivory" ? "dark" : "ivory"));
-try { const s = localStorage.getItem("ttini-theme"); if (s) setTheme(s); } catch(e){}
+/* 테마: 홈과 같은 theme.js 공유 (라이트·다크·시스템) */
+DDNTheme.bind($("themeBtn"));
+document.addEventListener("themechange", applyTint);
 
 const want = new URLSearchParams(location.search).get("w");
 const start = Math.max(0, forms.findIndex(w => w.slug === want));
