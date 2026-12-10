@@ -41,6 +41,8 @@
   .sns a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:var(--surface);transition:.2s}
   .sns a:hover{border-color:var(--accent);color:var(--accent-ink)}
   .sns a.empty{opacity:.55}
+  .pb-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:8px 18px;transition:transform .12s ease}
+  .pb-link:active{transform:scale(.94)}
 
   /* 최근 소식 */
   .news{margin:28px 0 4px;border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:color-mix(in srgb,var(--surface) 45%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -190,6 +192,7 @@
   .links button:first-child{background:var(--surface);color:var(--muted)}
   .links button:first-child:not(.off){background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
   .links button.off{opacity:.5}
+  .links button.pb{flex-basis:100%;background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-ink);font-weight:700}
 
   /* 링크 팝업 */
   .modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
@@ -242,6 +245,7 @@
     <h1>DDN<span>'s</span> Archive</h1>
     <p>띠니의 AI 캐릭터 채팅 모음입니다</p>
     <nav class="sns" id="sns"></nav>
+    <a class="pb-link" href="persona/">✎ 페르소나 만들기</a>
   </header>
 
   <div class="news" id="news"><div class="news-h">NEWS</div><ul id="newsList"></ul><button class="n-more" id="newsMore" type="button" hidden></button><button class="n-all" id="newsAllBtn" type="button" hidden>전체 소식 보기 ›</button></div>
@@ -305,6 +309,7 @@
   </div>
 </div>
 
+<script src="persona/forms.js"></script>
 <script>
 /* ===================== 여기만 고치면 됨 =====================
    cover  : 표지 이미지 경로 (1:1). 비우면 빈 정사각형
@@ -973,6 +978,12 @@ function sortList(list){
 
 /* ---------- 작품 상세 ---------- */
 let cur = null;
+/* 페르소나 빌더 버튼: persona/forms.js에 양식이 있는 내 작품만 */
+function personaBtn(w){
+  if (typeof PERSONA_FORMS === "undefined" || TSERIES.includes(w)) return "";
+  const f = PERSONA_FORMS.find(x => x.title === w.title);
+  return f ? `<button class="pb" data-pb="${esc(f.external || "persona/?w=" + encodeURIComponent(f.slug))}">✎ 페르소나 만들기</button>` : "";
+}
 function openDetail(w){
   cur = w;
   const orig = w.orig ? `<div class="orig">원작 · ${esc(w.orig)}</div>` : "";
@@ -988,7 +999,8 @@ function openDetail(w){
     ? `<ol class="guide">${w.guide.map(g => `<li>${esc(g)}</li>`).join("")}</ol>`
     : `<div class="empty-note">플레이 가이드 준비 중</div>`;
   const btns = [["intro","캐릭터 소개 페이지"], ...w.plat.map(p => [p, p])]
-    .map(([k, label], n) => `<button class="${n ? "main" : ""}${w.links[k] ? "" : " off"}" data-l="${esc(k)}" data-n="${esc(label)}">${esc(label)}</button>`).join("");
+    .map(([k, label], n) => `<button class="${n ? "main" : ""}${w.links[k] ? "" : " off"}" data-l="${esc(k)}" data-n="${esc(label)}">${esc(label)}</button>`).join("")
+    + personaBtn(w);
 
   $("panel").innerHTML = `
     <button class="p-x" id="pX" aria-label="닫기">✕</button><div class="p-cover">${coverHTML(w)}<div class="badges">${typeBadge(TSERIES.includes(w) ? "T" : "O")}${w.soon ? `<span class="badge">COMING SOON</span>` : w.updated ? `<span class="badge">UPDATE ${esc(w.updated)}</span>` : ""}</div></div>
@@ -1064,6 +1076,8 @@ document.addEventListener("keydown", e => {
 });
 $("sheet").addEventListener("click", e => {
   if (e.target.id === "sheet" || e.target.id === "pX") return closeDetail();
+  const pb = e.target.closest("[data-pb]");
+  if (pb) { const u = pb.dataset.pb; return /^https?:/.test(u) ? window.open(u, "_blank", "noopener") : location.href = u; }
   const b = e.target.closest("[data-l]");
   if (b) openLink(b.dataset.n, cur.links[b.dataset.l]);
 });
