@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="ivory">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페르소나 만들기 | DDN's Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="ivory"]{
+    --bg:#FFFFFF; --surface:#FFFFFF; --text:#26292C; --muted:#7F8589;
+    --line:#E3EEF5; --accent:#A6D2EE; --accent-ink:#4688B4; --accent-soft:#E6F3FB; --cover:#F2F8FC; --on-accent:#1E3442; --navy:#1E3554;
+    --warn:#D98A2B; --over:#D2554F;
+  }
+  :root[data-theme="dark"]{
+    --bg:#121013; --surface:#1B181C; --text:#EFE8E4; --muted:#9A8F93;
+    --line:#2E282F; --accent:#D9A3A3; --accent-soft:#2F2327; --cover:#231F24; --on-accent:#121013; --accent-ink:#D9A3A3; --navy:#C47F86;
+    --warn:#E0A55A; --over:#E07B76;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);transition:background .3s}
+  body{color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  button:active{transform:scale(.96)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .back{font-size:14px;color:var(--muted)}
+  .back:hover{color:var(--accent-ink)}
+  .theme{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border:1px solid var(--line);border-radius:50%}
+  .hero{text-align:center;padding:28px 0 30px;border-bottom:1px solid var(--line)}
+  .hero .eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--accent-ink)}
+  .hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,6vw,34px);margin:4px 0 6px}
+  .hero p{color:var(--muted);font-size:14px;word-break:keep-all}
+  section{padding:26px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.14em;color:var(--accent-ink);font-weight:700;margin-bottom:14px}
+  h2 span{color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
+  .works{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+  .work{flex:none;width:104px;text-align:center;scroll-snap-align:start}
+  .work .cv{display:block;width:104px;height:104px;border-radius:14px;overflow:hidden;background:var(--cover);border:2px solid transparent;transition:.2s}
+  .work img{width:100%;height:100%;object-fit:cover;display:block}
+  .work b{display:block;font-size:12px;font-weight:500;line-height:1.4;margin-top:6px;word-break:keep-all;color:var(--muted)}
+  .work[aria-pressed="true"] .cv{border-color:var(--accent-ink)}
+  .work[aria-pressed="true"] b{color:var(--text);font-weight:700}
+  .box{background:var(--accent-soft);border-radius:14px;padding:16px 18px;font-size:14px}
+  .box ul{list-style:none}
+  .box li{padding-left:14px;position:relative;word-break:keep-all}
+  .box li:before{content:"·";position:absolute;left:2px;color:var(--accent-ink);font-weight:700}
+  .box .lab{font-size:12px;color:var(--accent-ink);font-weight:700;margin-bottom:6px}
+  .notes{margin-top:12px;color:var(--muted);font-size:13px}
+  .notes li{list-style:none;word-break:keep-all}
+  .notes li:before{content:"ⓘ ";color:var(--accent-ink)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px}
+  .presets button{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--surface)}
+  .presets button:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .presets .clear{color:var(--muted)}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.wide{grid-column:1/-1}
+  .field label{font-size:13px;font-weight:500}
+  .field label em{font-style:normal;color:var(--accent-ink);margin-left:4px;font-size:12px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;font-size:14px;min-height:44px}
+  .field textarea{resize:vertical;min-height:84px;line-height:1.6}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-ink)}
+  .field ::placeholder{color:var(--muted);opacity:.75}
+  .sub{grid-column:1/-1;font-size:12px;color:var(--accent-ink);font-weight:700;letter-spacing:.08em;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+  .cmd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .cmd label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;flex:1 1 220px}
+  .cmd input{accent-color:var(--accent-ink)}
+  .cmd code{font-weight:700;color:var(--accent-ink)}
+  pre{white-space:pre-wrap;word-break:break-all;font:14px/1.75 "Noto Sans KR",sans-serif;background:var(--cover);border-radius:14px;padding:16px 18px;min-height:120px}
+  pre.empty{color:var(--muted)}
+  .ext{text-align:center;padding:36px 0}
+  .ext p{color:var(--muted);font-size:14px;margin-bottom:16px;word-break:keep-all}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
+  .btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.navy{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .privacy{color:var(--muted);font-size:12px;text-align:center;padding:22px 0}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:5}
+  .bar .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .count{flex:1;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .count b{color:var(--text)}
+  .count.warn b{color:var(--warn)}
+  .count.over b{color:var(--over)}
+  .count small{display:block;font-size:11px;line-height:1.3}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:var(--bg);font-size:13px;padding:9px 16px;border-radius:999px;z-index:6;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media(max-width:560px){.fields{grid-template-columns:1fr}.bar .btn{padding:11px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">‹ 띠니 홈</a>
+    <button class="theme" id="themeBtn" aria-label="다크 모드로 전환">☾</button>
+  </div>
+  <header class="hero">
+    <div class="eyebrow">Persona Builder</div>
+    <h1>페르소나 만들기</h1>
+    <p>작품을 고르고 칸을 채운 뒤 복사해서 투킷 페르소나에 붙여 넣으세요.</p>
+  </header>
+
+  <section>
+    <h2>01 작품 고르기</h2>
+    <div class="works" id="works" role="group" aria-label="작품 목록"></div>
+  </section>
+
+  <div id="ext" class="ext" hidden>
+    <p>이 작품은 캐릭터 소개 페이지에 전용 페르소나 빌더가 있습니다.</p>
+    <a class="btn navy" id="extGo" target="_blank" rel="noopener">전용 빌더로 이동 ↗</a>
+  </div>
+
+  <div id="builder">
+    <section id="secFixed" hidden>
+      <h2>02 고정 설정<span>바꿀 수 없습니다</span></h2>
+      <div class="box" id="fixed"></div>
+      <ul class="notes" id="notes"></ul>
+    </section>
+    <section id="secPresets" hidden>
+      <h2>추천 페르소나</h2>
+      <div class="presets" id="presets"></div>
+    </section>
+    <section>
+      <h2>작성하기<span>비워 둔 칸은 복사되지 않습니다</span></h2>
+      <div class="fields" id="fields"></div>
+    </section>
+    <section id="secCmd" hidden>
+      <h2>첫 턴 명령어<span>페르소나가 아니라 첫 채팅에 입력합니다</span></h2>
+      <div class="cmd" id="cmd"></div>
+      <div style="margin-top:12px"><button class="btn" id="copyCmd">명령어 복사</button></div>
+    </section>
+    <section>
+      <h2>미리보기</h2>
+      <pre id="out" aria-live="polite"></pre>
+    </section>
+  </div>
+  <p class="privacy">입력한 내용은 이 브라우저에서만 처리되며 저장하거나 전송하지 않습니다.</p>
+</div>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="count" id="count"></div>
+    <a class="btn" id="play" target="_blank" rel="noopener">투킷 ↗</a>
+    <button class="btn main" id="copy">복사하기</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="forms.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 공통 칸 */
+const FIELDS = {
+  name:        { label: "이름", hint: "예: 한소연" },
+  gender:      { label: "성별", type: "select", options: ["여성", "남성", "기타"] },
+  age:         { label: "나이", hint: "성인 (예: 27세)" },
+  birthday:    { label: "생일", hint: "예: 3월 3일" },
+  look:        { label: "외형", type: "area", hint: "머리색, 눈색, 키, 체형, 복장" },
+  personality: { label: "성격·말투", type: "area", hint: "성격, 말투, 버릇" },
+  past:        { label: "과거·사연", type: "area" },
+  secret:      { label: "비밀", type: "area", hint: "직접 밝히기 전까지 상대는 모릅니다" },
+  likes:       { label: "특기·취향" },
+};
+const DEFAULT = ["name", "gender", "age", "look", "personality", "past", "secret", "likes"];
+const KEEP = ["name", "gender", "age", "birthday", "look", "personality"]; // 작품을 바꿔도 남는 칸
+const WIDE = ["look", "personality", "past", "secret", "likes"];
+
+const forms = PERSONA_FORMS;
+let cur = null, values = {}, cmdValue = "";
+
+function spec(f){
+  if (typeof f === "string") return {
+    key: f, ...FIELDS[f],
+    label: (cur.labels || {})[f] || FIELDS[f].label,
+    hint: (cur.hints || {})[f] ?? FIELDS[f].hint,
+  };
+  return f;
+}
+const specs = () => (cur.fields || DEFAULT).map(spec);
+
+$("works").innerHTML = forms.map((w, i) =>
+  `<button class="work" data-i="${i}" aria-pressed="false"><span class="cv">${w.cover ? `<img src="../covers/${esc(w.cover)}" alt="" loading="lazy">` : ""}</span><b>${esc(w.title)}</b></button>`
+).join("");
+$("works").addEventListener("click", e => {
+  const b = e.target.closest(".work"); if (b) select(+b.dataset.i);
+});
+
+function select(i){
+  // 공통 칸 값만 남기고 전용 칸은 비움
+  const kept = {}; KEEP.forEach(k => { if (values[k]) kept[k] = values[k]; });
+  values = kept; cmdValue = "";
+  cur = forms[i];
+  document.querySelectorAll(".work").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  history.replaceState(null, "", "?w=" + encodeURIComponent(cur.slug));
+  document.title = `페르소나 만들기 · ${cur.title} | DDN's Archive`;
+
+  const ext = !!cur.external;
+  $("ext").hidden = !ext; $("builder").hidden = ext; $("bar").hidden = ext;
+  if (ext){ $("extGo").href = cur.external; return; }
+
+  const fixed = cur.fixed || [], notes = cur.notes || [];
+  $("secFixed").hidden = !fixed.length && !notes.length;
+  $("fixed").hidden = !fixed.length;
+  $("fixed").innerHTML = `<div class="lab">${esc(cur.title)}</div><ul>${fixed.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  $("notes").innerHTML = notes.map(t => `<li>${esc(t)}</li>`).join("");
+  $("secFixed").querySelector("h2").innerHTML = fixed.length ? `02 고정 설정<span>바꿀 수 없습니다</span>` : `02 알아 두기`;
+
+  const presets = cur.presets || [];
+  $("secPresets").hidden = !presets.length;
+  $("presets").innerHTML = presets.map((p, n) => `<button data-p="${n}">${esc(p.label)}</button>`).join("") + `<button class="clear" data-p="clear">초기화</button>`;
+
+  renderFields();
+  const cmds = cur.command || [];
+  $("secCmd").hidden = !cmds.length;
+  $("cmd").innerHTML = cmds.map((c, n) => `<label><input type="radio" name="cmd" value="${esc(c.value)}"${n ? "" : " checked"}><code>${esc(c.value)}</code> ${esc(c.label)}</label>`).join("");
+  cmdValue = cmds.length ? cmds[0].value : "";
+
+  $("play").hidden = !cur.play; $("play").href = cur.play || "#";
+  preview();
+}
+
+function renderFields(){
+  let sub = false;
+  $("fields").innerHTML = specs().map(s => {
+    const own = !FIELDS[s.key];
+    const head = own && !sub ? (sub = true, `<div class="sub">이 작품 전용</div>`) : "";
+    const v = values[s.key] || "";
+    const wide = s.type === "area" || WIDE.includes(s.key) || own;
+    let ctl;
+    if (s.type === "select") ctl = `<select id="f-${s.key}"><option value="">선택 안 함</option>${s.options.map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+    else if (s.type === "area") ctl = `<textarea id="f-${s.key}" placeholder="${esc(s.hint || "")}">${esc(v)}</textarea>`;
+    else ctl = `<input id="f-${s.key}" value="${esc(v)}" placeholder="${esc(s.hint || "")}" autocomplete="off">`;
+    return `${head}<div class="field${wide ? " wide" : ""}"><label for="f-${s.key}">${esc(s.label)}${s.required ? "<em>꼭 적어 주세요</em>" : ""}</label>${ctl}</div>`;
+  }).join("");
+}
+
+function text(){
+  return specs().filter(s => (values[s.key] || "").trim())
+    .map(s => `${s.label}: ${values[s.key].trim()}`).join("\n");
+}
+function preview(){
+  if (!cur || cur.external) return;
+  const t = text(), limit = cur.limit || PERSONA_LIMIT, n = t.length;
+  $("out").textContent = t || "칸을 채우거나 추천 페르소나를 불러오면 여기에 표시됩니다.";
+  $("out").classList.toggle("empty", !t);
+  const c = $("count");
+  c.className = "count" + (n > limit ? " over" : n > limit * .8 ? " warn" : "");
+  c.innerHTML = `<b>${n.toLocaleString()}</b> / ${limit.toLocaleString()}자` +
+    (n > limit ? `<small>외형·과거를 조금 줄여 주세요</small>` : "");
+  $("copy").disabled = !t;
+}
+
+$("fields").addEventListener("input", e => {
+  const k = e.target.id.replace(/^f-/, ""); values[k] = e.target.value; preview();
+});
+$("presets").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  if (b.dataset.p === "clear"){ values = {}; toast("입력 내용을 비웠습니다."); }
+  else { values = { ...cur.presets[b.dataset.p].values }; toast("추천 페르소나를 불러왔습니다."); }
+  renderFields(); preview();
+});
+$("cmd").addEventListener("change", e => { cmdValue = e.target.value; });
+
+async function copy(t, msg, fallbackEl){
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(t);
+    else {
+      const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+      document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); if (!ok) throw 0;
+    }
+    toast(msg);
+  } catch(e){
+    if (fallbackEl){ const r = document.createRange(); r.selectNodeContents(fallbackEl); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    toast("자동 복사가 막혀 있습니다. 선택된 내용을 직접 복사해 주세요.");
+  }
+}
+$("copy").addEventListener("click", () => { const t = text(); if (t) copy(t, "페르소나를 복사했습니다.", $("out")); });
+$("copyCmd").addEventListener("click", () => cmdValue && copy(cmdValue, `${cmdValue} 를 복사했습니다.`));
+
+let tt; function toast(s){ const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2200); }
+
+/* 테마: 홈과 같은 설정 공유 */
+const root = document.documentElement;
+function setTheme(t){
+  root.dataset.theme = t;
+  $("themeBtn").textContent = t === "ivory" ? "☾" : "☀";
+  try { localStorage.setItem("ttini-theme", t); } catch(e){}
+}
+$("themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "ivory" ? "dark" : "ivory"));
+try { const s = localStorage.getItem("ttini-theme"); if (s) setTheme(s); } catch(e){}
+
+const want = new URLSearchParams(location.search).get("w");
+const start = Math.max(0, forms.findIndex(w => w.slug === want));
+select(start);
+document.querySelectorAll(".work")[start].scrollIntoView({ block: "nearest", inline: "center" });
+</script>
+</body>
+</html>
