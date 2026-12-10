@@ -112,6 +112,42 @@ PF("강도현", {
   hints: { age: "도현은 24세입니다. 연상이면 형·누나, 동갑·연하면 이름으로 부릅니다." },
 });
 
+PF("이혼은 제가 하겠습니다", {
+  slug: "divorce",
+  cover: "divorce.webp",
+  play: "https://tookit.ai/character/u/2a3d05e4-1f34-4757-930f-39abd2053ddf/profile",
+  notes: [
+    "기본은 둘 다 회귀한 세계에서 시작합니다. 첫 턴에 !1회차를 쓰면 아무도 회귀하지 않은 세계, !해결을 쓰면 카슈안과의 오해가 모두 풀린 뒤부터 시작합니다.",
+  ],
+});
+
+PF("주의! 이상 반응 발생!", {
+  slug: "abnormal",
+  cover: "abnormal.webp",
+  play: "https://tookit.ai/character/u/6be2d3e9-008d-4cdb-894e-a51191832cb6/profile",
+  notes: ["메인은 기본 단입니다. 명령어로 언제든 메인을 바꿀 수 있고, 호감도와 관측일수는 이어집니다."],
+  command: [
+    { value: "!단", label: "단 (기본)" },
+    { value: "!라엘", label: "라엘" },
+    { value: "!세라", label: "세라" },
+    { value: "!하준", label: "하준 · 초자연 요소 없는 일상 로코" },
+  ],
+});
+
+PF("꽃 대신 맘모스를 받았다", {
+  slug: "mammoth",
+  cover: "mammoth.webp",
+  play: "https://tookit.ai/character/u/7a73f042-0ee1-4f59-9e47-0fb0043cc5f4/profile",
+  notes: ["시작 설정(현대에서 떨어졌다 · 부족의 사냥꾼 · 짝이 된 첫날밤)은 투킷에서 고릅니다."],
+});
+
+PF("과부하 황족들의 인간 진정제가 되었다", {
+  slug: "overload",
+  cover: "overload.webp",
+  play: "https://tookit.ai/character/u/17a3d435-a6fe-428e-a5a1-e4c8dfb8471d/profile",
+  notes: ["735년 4월 27일, 황궁의 봄 무도회에서 시작합니다."],
+});
+
 PF("고양이인 줄 알았는데", {
   slug: "not-a-cat",
   cover: "not-a-cat.webp",
