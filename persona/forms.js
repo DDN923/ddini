@@ -86,11 +86,7 @@ PF("팔자 고치러 입궁합니다", {
 PF("모두가 나를 싫어한다", {
   slug: "everyone-hates-me",
   cover: "everyone-hates-me.webp",
-  play: "https://tookit.ai/character/u/6b4d9946-4862-4190-ac9b-b1696b0ee565/profile",
-  notes: [
-    "시작 설정(공작가의 사생아 · 나이트 크로우 · 신입 기사)은 투킷에서 고릅니다.",
-    "모든 인물이 당신을 싫어하는 상태로 시작합니다.",
-  ],
+  external: "https://ddn923.github.io/monasil/#persona",
 });
 
 PF("순백의 욕망", {
