@@ -83,16 +83,6 @@ PF("팔자 고치러 입궁합니다", {
   ],
 });
 
-PF("모두가 나를 싫어한다", {
-  slug: "everyone-hates-me",
-  cover: "everyone-hates-me.webp",
-  play: "https://tookit.ai/character/u/6b4d9946-4862-4190-ac9b-b1696b0ee565/profile",
-  notes: [
-    "시작 설정(공작가의 사생아 · 나이트 크로우 · 신입 기사)은 투킷에서 고릅니다.",
-    "모든 인물이 당신을 싫어하는 상태로 시작합니다.",
-  ],
-});
-
 PF("순백의 욕망", {
   slug: "pure-desire",
   cover: "pure-desire.webp",
@@ -146,6 +136,12 @@ PF("과부하 황족들의 인간 진정제가 되었다", {
   cover: "overload.webp",
   play: "https://tookit.ai/character/u/17a3d435-a6fe-428e-a5a1-e4c8dfb8471d/profile",
   notes: ["735년 4월 27일, 황궁의 봄 무도회에서 시작합니다."],
+});
+
+PF("모두가 나를 싫어한다", {
+  slug: "everyone-hates-me",
+  cover: "everyone-hates-me.webp",
+  external: "https://ddn923.github.io/monasil/#persona",
 });
 
 PF("고양이인 줄 알았는데", {
