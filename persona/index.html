@@ -397,7 +397,7 @@ function select(i){
   const version = ++selectionVersion;
   personaVersion++; commandVersion++; coverHue = null;
   hideFallback("persona"); hideFallback("cmd"); $("toast").hidden = true;
-  document.querySelectorAll(".work").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  document.querySelectorAll(".work").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
   history.replaceState(null, "", "?w=" + encodeURIComponent(cur.slug));
   document.title = `${cur.title} · Persona Atelier | DDN's Archive`;
   document.documentElement.style.removeProperty("--c");
@@ -589,7 +589,31 @@ const want = new URLSearchParams(location.search).get("w");
 const start = Math.max(0, forms.findIndex(w => w.slug === want));
 select(start);
 measureBar();
-document.querySelectorAll(".work")[start]?.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
+const showWork = i => document.querySelector(`.work[data-i="${i}"]`)?.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
+showWork(start);
+
+/* 작품 순서: 홈 「업데이트순」과 같게 (홈 index.html의 작품 목록·공개일을 그대로 읽어서 정렬)
+   COMING SOON 맨 위 → 리뉴얼일(updated), 없으면 공개일(date) 최신순 → 날짜 없는 작품 맨 뒤. 같은 날이면 홈 목록 순서 */
+(async () => {
+  const box = $("works");
+  try {
+    const html = await (await fetch("../index.html", { cache: "no-cache" })).text();
+    const a = html.indexOf("const W = "), b = html.indexOf("/* ===================== 여기까지");
+    const d1 = html.indexOf("const DATES = {"), d2 = html.indexOf("};", d1);
+    if (a < 0 || b < a || d1 < 0 || d2 < d1) return;
+    const home = new Function(html.slice(a, b) + html.slice(d1, d2 + 2) +
+      "for (const w of ORIGINAL) if (DATES[w.title]) w.date = DATES[w.title]; return ORIGINAL;")();
+    const info = new Map(home.map((w, n) => [w.title, { soon: !!w.soon, key: w.updated || w.date || "", n }]));
+    const get = f => info.get(f.title) || { soon: false, key: "", n: 1e3 };
+    const rank = x => x.soon ? 2 : x.key ? 1 : 0;
+    const order = forms.map((f, i) => ({ i, ...get(f) })).sort((A, B) =>
+      rank(B) - rank(A) || (A.key && B.key && A.key !== B.key ? B.key.localeCompare(A.key) : 0) || A.n - B.n);
+    for (const o of order) box.appendChild(box.querySelector(`.work[data-i="${o.i}"]`));
+    box.scrollLeft = 0;
+    if (!want && !modified && cur === forms[start]) select(order[0].i);
+    showWork(forms.indexOf(cur));
+  } catch (e) { /* 못 읽으면 forms.js 순서 그대로 */ }
+})();
 </script>
 </body>
 </html>
