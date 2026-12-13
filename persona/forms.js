@@ -140,6 +140,7 @@ PF("과부하 황족들의 인간 진정제가 되었다", {
 
 PF("적합도 99.1%, 신뢰도 0%", {
   slug: "jeokhapdo",
+  play: "https://tookit.ai/character/u/7709e3d6-5b29-4db7-9177-5ce0bd3ea95a/profile",
   fixed: [
     "만 19세 이상의 성인입니다.",
     "센티넬 관리국 소속 S급 가이드입니다.",
