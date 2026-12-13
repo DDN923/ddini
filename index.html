@@ -264,6 +264,7 @@
     <div class="row">
       <input class="search" id="q" type="search" placeholder="제목 · 원작 · 장르 검색" autocomplete="off">
       <select class="sort" id="sort" aria-label="정렬">
+        <option value="upd" selected>업데이트순</option>
         <option value="new">최신순</option>
         <option value="old">오래된순</option>
       </select>
@@ -316,7 +317,7 @@
    cover  : 표지 이미지 경로 (1:1). 비우면 빈 정사각형
    desc   : 카드에 보이는 한 줄 소개
    date   : 공개일 "YYYY.MM.DD" (최신순·오래된순 기준. 비우면 맨 뒤로)
-   updated: 마지막 리뉴얼일 "YYYY.MM.DD" (있으면 UPDATE 뱃지 + 최근 업데이트순 기준)
+   updated: 마지막 리뉴얼일 "YYYY.MM.DD" (있으면 UPDATE 뱃지 + 업데이트순 기준. 비우면 공개일로 대신 정렬)
    soon   : true면 COMING SOON 뱃지 (최신순에서 맨 위)
    chars  : 등장인물 [{ name:"", info:"", img:"" }]
    guide  : 플레이 가이드 ["한 줄", "한 줄"]
@@ -962,9 +963,11 @@ $("seg").addEventListener("click", e => {
 });
 
 function sortList(list){
-  const mode = $("sort").value;
-  // 노션 '최초공개일' 기준. 공개 예정(COMING SOON)은 최신순 맨 위, 날짜 없는 작품은 맨 뒤
-  const key = w => w.date;
+  const sel = $("sort").value;
+  // 업데이트순(기본): 리뉴얼일(updated) 최신순, 리뉴얼일이 없으면 공개일로 대신 정렬
+  // 최신순·오래된순: 노션 '최초공개일' 기준. 공개 예정(COMING SOON)은 최신순·업데이트순 맨 위, 날짜 없는 작품은 맨 뒤
+  const mode = sel === "old" ? "old" : "new";
+  const key = sel === "upd" ? (w => w.updated || w.date) : (w => w.date);
   const rank = w => w.soon ? 2 : key(w) ? 1 : 0;
   return list.sort((a, b) => {
     const A = a[0], B = b[0], rA = rank(A), rB = rank(B);
