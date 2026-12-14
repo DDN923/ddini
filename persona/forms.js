@@ -138,7 +138,7 @@ PF("과부하 황족들의 인간 진정제가 되었다", {
   notes: ["735년 4월 27일, 황궁의 봄 무도회에서 시작합니다."],
 });
 
-PF("적합도 99.1%, 신뢰도 0%", {
+PF("완벽한 짝, 완벽한 거짓말", {
   slug: "jeokhapdo",
   cover: "jeokhapdo.webp",
   play: "https://tookit.ai/character/u/7709e3d6-5b29-4db7-9177-5ce0bd3ea95a/profile",
