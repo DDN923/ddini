@@ -327,8 +327,8 @@
 // body를 쓰면 누를 때 소식 전문 팝업이 뜨고(작품 바로가기 버튼 포함), 안 쓰면 작품 상세가 바로 열림
 // 예) { date: "2026.11.20", work: "모두가 나를 싫어한다", text: "v3.0 업데이트", body: "상점 추가\n판정 블록 추가" }
 const NEWS = [
-  { date: "2026.12.17", work: "제7임시분견대 - 애런", text: "「제7임시분견대 - 애런」 업데이트", body: "HL 지원 추가 (HL 이미지는 업데이트 예정)\n상태창을 기록 로그로 개편\n추천 페르소나 추가" },
-  { date: "2026.12.17", work: "제7임시분견대 - 라일", text: "신작 「제7임시분견대 - 라일」 공개" },
+  { date: "2026.12.17", work: "임시분견대 - 애런", text: "「임시분견대 - 애런」 업데이트", body: "HL 지원 추가 (HL 이미지는 업데이트 예정)\n상태창을 기록 로그로 개편\n추천 페르소나 추가" },
+  { date: "2026.12.17", work: "임시분견대 - 라일", text: "신작 「임시분견대 - 라일」 공개" },
   { date: "2026.12.15", work: "두 번째 첫사랑", text: "T Series 「두 번째 첫사랑」 공개" },
   { date: "2026.12.14", work: "적합도 99.1%, 신뢰도 0%", text: "신작 「적합도 99.1%, 신뢰도 0%」 공개" },
   { date: "2026.12.07", work: "모두가 나를 싫어한다", text: "「모두가 나를 싫어한다」 업데이트", body: "신규 캐릭터 추가\n퀘스트 SVG 추가\n상점 · 판정 시스템 추가\n세계관 보충" },
@@ -354,7 +354,7 @@ const W = (title, genre, extra = {}) => ({
 const ORIGINAL = [
   W("이혼은 제가 하겠습니다", ["로맨스 판타지","HL"], { cover: "covers/divorce.webp", links: { intro: "https://ddn923.github.io/divorce/" } }),
   W("주의! 이상 반응 발생!", ["현대 판타지","로맨틱 코미디","HL","BL","GL"], { cover: "covers/abnormal.webp", links: { intro: "https://ddn923.github.io/ddn/AE_characters.html" } }),
-  W("제7임시분견대 - 애런", ["판타지·SF","HL","BL"], { updated: "2026.12.17", cover: "covers/aaron.webp", links: { intro: "https://ddn923.github.io/arvion/" } }),
+  W("임시분견대 - 애런", ["판타지·SF","HL","BL"], { updated: "2026.12.17", cover: "covers/aaron.webp", links: { intro: "https://ddn923.github.io/arvion/" } }),
   W("꽃 대신 맘모스를 받았다", ["로맨틱 코미디","HL","BL"], { cover: "covers/mammoth.webp" }),
   W("순백의 욕망", ["판타지·SF","HL","BL"], { cover: "covers/pure-desire.webp", links: { intro: "https://ddn923.github.io/ddini/intro/pure-desire.webp" } }),
   W("팔자 고치러 입궁합니다", ["동양풍·사극","HL","BL"], { cover: "covers/palja.webp" }),
@@ -369,7 +369,7 @@ const ORIGINAL = [
     },
   }),
   W("과부하 황족들의 인간 진정제가 되었다", ["로맨스 판타지","HL","BL","GL"], { cover: "covers/overload.webp" }),
-  W("제7임시분견대 - 라일", ["판타지·SF","HL","BL"], { cover: "covers/lyle.webp", links: { intro: "https://ddn923.github.io/arvion/" } }),
+  W("임시분견대 - 라일", ["판타지·SF","HL","BL"], { cover: "covers/lyle.webp", links: { intro: "https://ddn923.github.io/arvion/" } }),
   W("적합도 99.1%, 신뢰도 0%", ["현대 판타지","HL","BL"], { date: "2026.12.14", plat: ["투킷"], cover: "covers/jeokhapdo.webp", links: { intro: "https://ddn923.github.io/resonance-991/", 투킷: "https://tookit.ai/character/u/7709e3d6-5b29-4db7-9177-5ce0bd3ea95a/profile" } }),
   W("글레이즈드 앤 바이트", ["현대 판타지","미스터리·스릴러","로맨틱 코미디","HL","BL"], { date: "2026.12.01", updated: "2026.12.04", plat: ["투킷"], cover: "covers/glazed-and-bite-owen.webp", links: { intro: "https://ddn923.github.io/ddini/intro/glazed-and-bite/", 투킷: "https://tookit.ai/character/u/4f4ce213-61c4-4227-b55b-bc04601b29b7/profile", 베이비챗: "" } }),
   W("고양이인 줄 알았는데", ["로맨스 판타지","로맨틱 코미디","HL","BL"], { date: "2026.12.07", plat: ["투킷"], cover: "covers/not-a-cat.webp", links: { intro: "https://ddn923.github.io/not-a-cat/", 투킷: "https://tookit.ai/character/u/fc7cdeb7-6dd3-451d-9575-9e04eaad4947/profile", 베이비챗: "" } }),
@@ -398,7 +398,7 @@ const norm = s => String(s).toLowerCase().replace(/\s+/g, "");
 const DATES = {
   "이혼은 제가 하겠습니다": "2026.08.16",
   "주의! 이상 반응 발생!": "2026.08.22",
-  "제7임시분견대 - 애런": "2026.09.13",
+  "임시분견대 - 애런": "2026.09.13",
   "꽃 대신 맘모스를 받았다": "2026.09.24",
   "순백의 욕망": "2026.10.05",
   "팔자 고치러 입궁합니다": "2026.10.31",
@@ -415,14 +415,14 @@ const DATES = {
   "이제는 네 차례야": "2026.11.17",
   "하룻밤의 미련": "2026.12.03",
   "두 번째 첫사랑": "2026.12.15",
-  "제7임시분견대 - 라일": "2026.12.17",
+  "임시분견대 - 라일": "2026.12.17",
 };
 for (const w of [...ORIGINAL, ...TSERIES]) if (DATES[w.title]) w.date = DATES[w.title];
 
 const LINKS = {
   "이혼은 제가 하겠습니다": ["https://tookit.ai/character/u/2a3d05e4-1f34-4757-930f-39abd2053ddf/profile", "https://babechat.ai/character/u/2a3d05e4-1f34-4757-930f-39abd2053ddf/profile"],
   "주의! 이상 반응 발생!": ["https://tookit.ai/character/u/6be2d3e9-008d-4cdb-894e-a51191832cb6/profile", "https://babechat.ai/character/u/6be2d3e9-008d-4cdb-894e-a51191832cb6/profile"],
-  "제7임시분견대 - 애런": ["https://tookit.ai/character/u/286b3ce8-3285-4f27-9e73-98d7b373b7d0/profile", "https://babechat.ai/character/u/286b3ce8-3285-4f27-9e73-98d7b373b7d0/profile"],
+  "임시분견대 - 애런": ["https://tookit.ai/character/u/286b3ce8-3285-4f27-9e73-98d7b373b7d0/profile", "https://babechat.ai/character/u/286b3ce8-3285-4f27-9e73-98d7b373b7d0/profile"],
   "꽃 대신 맘모스를 받았다": ["https://tookit.ai/character/u/7a73f042-0ee1-4f59-9e47-0fb0043cc5f4/profile", "https://babechat.ai/character/u/7a73f042-0ee1-4f59-9e47-0fb0043cc5f4/profile"],
   "순백의 욕망": ["https://tookit.ai/character/u/63881496-6bd6-4d9e-b36b-531c9a8e9957/profile", "https://babechat.ai/character/u/63881496-6bd6-4d9e-b36b-531c9a8e9957/profile"],
   "팔자 고치러 입궁합니다": ["https://tookit.ai/character/u/dd6dcbbb-3494-4233-b6ce-866543706156/profile", "https://babechat.ai/character/u/dd6dcbbb-3494-4233-b6ce-866543706156/profile"],
@@ -438,7 +438,7 @@ const LINKS = {
   "이제는 네 차례야": ["https://tookit.ai/character/u/0fc26954-329e-41a5-8cea-a29b5c6cbdc5/profile", "https://babechat.ai/character/u/0fc26954-329e-41a5-8cea-a29b5c6cbdc5/profile"],
   "하룻밤의 미련": ["https://tookit.ai/character/u/bfa228c8-81ae-4f1a-aa73-8f45a14bffe2/profile", "https://babechat.ai/character/u/bfa228c8-81ae-4f1a-aa73-8f45a14bffe2/profile"],
   "두 번째 첫사랑": ["https://tookit.ai/character/u/84b9b4e0-66ad-4042-b0c4-787bd5331e70/profile", "https://babechat.ai/character/u/84b9b4e0-66ad-4042-b0c4-787bd5331e70/profile"],
-  "제7임시분견대 - 라일": ["https://tookit.ai/character/u/f407b5b0-f260-4e34-b11a-6c4daf3bfb08/profile", "https://babechat.ai/character/u/f407b5b0-f260-4e34-b11a-6c4daf3bfb08/profile"],
+  "임시분견대 - 라일": ["https://tookit.ai/character/u/f407b5b0-f260-4e34-b11a-6c4daf3bfb08/profile", "https://babechat.ai/character/u/f407b5b0-f260-4e34-b11a-6c4daf3bfb08/profile"],
 };
 for (const w of [...ORIGINAL, ...TSERIES]) {
   const l = LINKS[w.title]; if (!l) continue;
@@ -883,7 +883,7 @@ const DETAIL = {
     ],
   },
 
-  "제7임시분견대 - 라일": {
+  "임시분견대 - 라일": {
     desc: "\"당신은 기록상 사망자입니다.\"",
     story: "크리스마스이브 아침, ICA 감찰관 라일 크레인이 30일간의 정기 감찰을 위해 제3전초에 왔다. 외곽 도시엔 캐럴이 흐르는 날이지만 회랑의 겨울엔 그런 날이 없고, 그가 서류철에서 찾아낸 이상치는 당신이었다.\n사망자 명단에 한 번, 이름 없는 귀환 기록에 한 번, 그리고 어제 나온 크리스마스 특별 보급의 초콜릿 수령 서명에 한 번.\n\n규정을 어겨본 적 없고 장갑을 벗지 않는 남자가 당신에게만 예외를 만들기 시작한다. 본인은 끝까지 「감찰 업무의 연장」이라고 말하지만.\n\n30일 뒤 그가 올릴 최종 보고서에, 당신은 무엇으로 기록될까.",
     chars: [
@@ -904,7 +904,7 @@ const DETAIL = {
     ],
   },
 
-  "제7임시분견대 - 애런": {
+  "임시분견대 - 애런": {
     desc: "문을 닫으면 그가 죽고, 열어두면 내가 끝난다.",
     story: "새벽 세 시, 노크 대신 무거운 무언가가 문에 기대어 미끄러지는 소리가 들렸다.\n\n문을 열자 표식 없는 전술 조끼 차림의 금발 남자가 문틀을 짚고 서 있었다. 왼쪽 옆구리에서 흘러내린 피가 문턱에 고이는데도, 초록 눈은 웃음기 없이 나를 내려다보며 입꼬리만 올렸다.\n\n\"보급 상자 옮기다 철근에 긁혔어. ……적어도 네 차트엔 그렇게 적는 게 서로 편할 텐데, 의사 선생.\"\n\n정규 병원 단말을 피해 온 남자를 진료대에 눕히는 순간 나는 공범이 된다. 문을 닫으면 그가 죽고, 열어두면 내가 끝난다.\n\n단말 없는 이곳에서 진실을 알아낼 방법은 하나, 이 남자의 몸을 직접 읽는 것뿐이다.",
     chars: [

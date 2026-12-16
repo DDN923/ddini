@@ -218,13 +218,13 @@ PF("고양이인 줄 알았는데", {
   external: "https://ddn923.github.io/not-a-cat/#persona",
 });
 
-PF("제7임시분견대 - 애런", {
+PF("임시분견대 - 애런", {
   slug: "aaron",
   cover: "aaron.webp",
   external: "https://ddn923.github.io/arvion/#builder",
 });
 
-PF("제7임시분견대 - 라일", {
+PF("임시분견대 - 라일", {
   slug: "lyle",
   cover: "lyle.webp",
   external: "https://ddn923.github.io/arvion/#builder",
