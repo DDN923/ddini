@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ddini studio</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #fff3f7;
+    --surface: #ffffff;
+    --surface-2: #fff7fa;
+    --border: #f1d7e2;
+    --border-strong: #dfb4c7;
+    --text: #492b3a;
+    --text-sub: #795264;
+    --text-muted: #8e687a;
+    --accent: #b83e73;
+    --accent-hover: #9d2e5e;
+    --accent-soft: #ffe5ef;
+    --rose: #b54268;
+    --rose-soft: #ffe9f0;
+    --teal: #1d7a6f;
+    --teal-soft: #ebf7f5;
+    --amber: #b4690e;
+    --amber-soft: #fef6ea;
+    --blue: #2b6cb0;
+    --blue-soft: #ebf4ff;
+    --danger: #c93b3b;
+    --danger-soft: #fdeeee;
+    --shadow: 0 2px 10px rgba(157, 64, 108, 0.07);
+    --shadow-lg: 0 12px 32px rgba(130, 47, 87, 0.18);
+    --radius: 20px;
+    --radius-sm: 13px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #241820;
+    --surface: #30202a;
+    --surface-2: #3a2632;
+    --border: #533547;
+    --border-strong: #6b465b;
+    --text: #ffedf5;
+    --text-sub: #e0b8ca;
+    --text-muted: #bd95a9;
+    --accent: #f395bb;
+    --accent-hover: #ffb2ce;
+    --accent-soft: rgba(243, 149, 187, 0.15);
+    --rose: #e37794;
+    --rose-soft: rgba(227, 119, 148, 0.15);
+    --teal: #4dc0b2;
+    --teal-soft: rgba(77, 192, 178, 0.14);
+    --amber: #eab05c;
+    --amber-soft: rgba(234, 176, 92, 0.14);
+    --blue: #63b3ed;
+    --blue-soft: rgba(99, 179, 237, 0.14);
+    --danger: #ef6a6a;
+    --danger-soft: rgba(239, 106, 106, 0.14);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.48);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.5;
+    font-size: 15px;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--rose));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    height: 35px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .icon-btn.only-icon {
+    width: 35px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .badge-count {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 99px;
+  }
+
+  .cloud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  .cloud-dot.connected {
+    background: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-soft);
+  }
+
+  /* Quick Jump Nav */
+  .jump-nav-wrap {
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+  }
+
+  .jump-nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 7px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .jump-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jump-pill {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.14s ease;
+  }
+
+  .jump-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px 16px 160px;
+  }
+
+  /* Editing Status Bar */
+  .status-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .status-banner.editing {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: linear-gradient(90deg, var(--accent-soft), var(--surface) 55%);
+  }
+
+  .status-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .status-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+
+  .status-banner.editing .status-pill {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .status-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .status-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .status-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mini-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mini-btn.danger:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  /* Progress & Legend Strip */
+  .guide-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot.filled { background: var(--teal); }
+  .dot.ai { background: var(--amber); }
+  .dot.skip { background: var(--text-muted); }
+
+  .guide-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .progress-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  /* Section Card */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+    scroll-margin-top: 108px;
+  }
+
+  .section-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .section-tag.core {
+    background: var(--rose-soft);
+    color: var(--rose);
+  }
+
+  .section-tag.char {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .section-tag.rel {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .section-tag.opt {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .section-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .section-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .sec-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+
+  .chevron {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .section-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section-body.collapsed {
+    display: none;
+  }
+
+  .section-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Two-column short fields on desktop */
+  .field-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .field-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Field Styling */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: opacity 0.15s ease;
+  }
+
+  .field.is-skipped {
+    opacity: 0.48;
+  }
+
+  .field-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .field-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .req-star {
+    color: var(--rose);
+    font-weight: 800;
+  }
+
+  .field-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  .field-badge.state-filled {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .field-badge.state-ai {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .field-badge.state-skip {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .skip-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    user-select: none;
+  }
+
+  .skip-toggle input {
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: -2px;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    resize: vertical;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+
+  textarea {
+    min-height: 68px;
+  }
+
+  textarea.tall {
+    min-height: 92px;
+  }
+
+  /* Quick Chip Groups */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .spec-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .spec-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+  }
+
+  .spec-box-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 7px;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+  }
+
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Bottom Sticky Bar */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .bottom-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+
+  .action-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .action-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .action-btn.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .action-btn.save-btn {
+    background: var(--teal-soft);
+    border-color: color-mix(in srgb, var(--teal) 35%, var(--border));
+    color: var(--teal);
+  }
+
+  .action-btn small {
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  @media (min-width: 640px) {
+    .action-btn {
+      flex-direction: row;
+      gap: 6px;
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+    .action-btn small {
+      display: none;
+    }
+  }
+
+  /* Modals */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(16, 14, 22, 0.56);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .overlay.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .overlay {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 88vh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.2s ease;
+  }
+
+  @media (min-width: 640px) {
+    .modal {
+      border-radius: 18px;
+    }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0.7; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-header {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .close-btn {
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-sub);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+
+  .modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* Saved List Items */
+  .saved-item {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .saved-item.is-current {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .saved-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .saved-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .saved-time {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .saved-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .saved-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+
+  .saved-preview {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn.primary:hover {
+    background: var(--accent-hover);
+    color: #fff;
+  }
+
+  .btn.teal {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .btn.danger {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+  }
+
+  .btn.danger:hover {
+    background: var(--danger-soft);
+  }
+
+  .btn.sm {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .preview-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 48vh;
+    overflow-y: auto;
+    color: var(--text);
+  }
+
+  .info-box {
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+
+  .export-card {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .export-card h4 {
+    margin: 0 0 3px;
+    font-size: 14px;
+  }
+
+  .export-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 80;
+    background: #30202a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  [data-theme="dark"] .toast {
+    background: #ffedf5;
+    color: #241820;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .hidden-input {
+    display: none;
+  }
+
+  /* Strawberry studio · visual refresh */
+  :root { color-scheme: light; --on-accent: #fff; }
+  [data-theme="dark"] { color-scheme: dark; --on-accent: #321522; }
+  body { background-image: radial-gradient(ellipse at 12% 0%, var(--accent-soft), transparent 45%), radial-gradient(ellipse at 95% 35%, var(--rose-soft), transparent 40%); background-attachment: fixed; }
+  .topbar { box-shadow: 0 4px 18px rgba(136, 53, 95, .05); }
+  .brand-mark { width: 40px; height: 40px; border-radius: 15px; background: linear-gradient(145deg,#ffb6d0,#e76a9e); font-size: 23px; box-shadow: 0 3px 9px #dd76a333; }
+  .brand-title { font-size: 16px; }
+  .brand-sub { font-weight: 600; letter-spacing: .025em; }
+  .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 23px 25px; margin: 8px 0 16px; border: 1px solid var(--border); border-radius: 24px; background: linear-gradient(120deg, var(--accent-soft), var(--surface) 90%); box-shadow: var(--shadow); }
+  .hero::after { content: '♡'; position: absolute; right: 24px; top: -28px; font-size: 125px; color: var(--accent); opacity: .10; line-height: 1; pointer-events: none; transform: rotate(-14deg); }
+  .hero-kicker { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--accent); }
+  .hero h1 { margin: 0; font-size: clamp(23px,4vw,31px); letter-spacing: -.055em; line-height: 1.25; }
+  .hero p { margin: 0; font-size: 13px; color: var(--text-sub); }
+  .section-card { box-shadow: 0 4px 16px rgba(130,47,87,.055); }
+  .section-header { background: linear-gradient(100deg,var(--accent-soft),var(--surface-2) 70%); padding: 15px 18px; }
+  .section-tag { border-radius: 99px; padding: 4px 9px; }
+  .section-body { padding: 19px; gap: 20px; }
+  .section-title { font-size: 16px; }
+  .chip { padding: 6px 12px; }
+  .chip.active,.action-btn.primary,.btn.primary,.status-banner.editing .status-pill { color: var(--on-accent); }
+  .action-btn.save-btn { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent); }
+  .action-btn.primary { box-shadow: 0 4px 12px rgba(183,62,115,.19); }
+  .icon-btn,.mini-btn,.action-btn,.btn { border-radius: 12px; }
+  input::placeholder,textarea::placeholder { color: var(--text-muted); opacity: .86; }
+  input[type="text"],input[type="password"],textarea { padding: 11px 13px; }
+  button:focus-visible,a:focus-visible,[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .guide-strip { gap: 10px; }
+  .progress-wrap { flex-basis: 100%; display:flex; align-items:center; gap:10px; }
+  .progress-track { height: 8px; background: var(--accent-soft); border-radius: 99px; overflow:hidden; flex:1; display:flex; }
+  .progress-fill { background: var(--accent); width:0; transition: width .18s ease; }
+  .progress-skip { background: var(--border-strong); width:0; transition: width .18s ease; }
+  #progressDetail { font-size: 11px; color:var(--text-sub); font-weight:600; white-space:nowrap; }
+  .field.filtered-out:not(:focus-within), .section-card.filtered-out:not(:focus-within) { display:none !important; }
+  .mini-btn[aria-pressed="true"] { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .modal-header { background: linear-gradient(100deg,var(--accent-soft),var(--surface)); }
+  .modal { border-radius: 24px; }
+  .toast { background: #71354f; }
+  .preview-stats { color:var(--text-sub); font-size:12px; }
+  .status-name { overflow-wrap:anywhere; }
+  .section-header .section-right { align-self:center; }
+  @media (max-width: 640px) {
+    .container { padding-left: 11px; padding-right: 11px; }
+    .topbar-inner { padding:9px 11px; gap:6px; }
+    .brand { gap:6px; }
+    .brand-mark { width:34px; height:34px; font-size:20px; }
+    .brand-title { font-size:14px; }
+    .brand-sub { display:none; }
+    .top-actions { gap:4px; }
+    .icon-btn { padding:0 7px; font-size:12px; }
+    .hero { padding:18px; }
+    .section-header { padding:12px; }
+    .section-body { padding:13px; }
+    .section-title { font-size:15px; }
+    .section-tag { font-size:10px; padding:3px 6px; }
+    .section-right { gap:4px; }
+    .chevron { font-size:10px; }
+    .section-title-wrap { gap:6px; }
+    input[type="text"],input[type="password"],textarea { font-size:16px; }
+    .action-btn { padding:9px 3px; font-size:11.5px; }
+    .action-btn small { font-size:9.5px; }
+    .bottom-inner { gap:5px; }
+    .modal { border-radius: 22px 22px 0 0; }
+    .progress-wrap { flex-wrap:wrap; }
+    .progress-track { min-width:75px; }
+    .export-card { flex-wrap:wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+
+
+  /* Studio 3.0 */
+  .studio-panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:16px; box-shadow:var(--shadow); scroll-margin-top:130px; }
+  .studio-panel h2 { font-size:16px; margin:0 0 4px; }
+  .studio-panel h3 { font-size:14px; margin:0; }
+  .studio-note { font-size:12px; color:var(--text-sub); margin:4px 0 10px; }
+  .studio-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .studio-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .studio-grid > * { min-width:0; }
+  .studio-panel select,.studio-panel input[type=number],.studio-panel input[type=url] { max-width:100%; min-width:0; font:inherit; font-size:13px; padding:9px 10px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface-2); color:var(--text); }
+  .studio-panel select { flex:1; }
+  .studio-panel input[type=number] { width:100%; }
+  .studio-panel label { font-size:12px; font-weight:700; display:block; }
+  .studio-panel textarea { margin-top:4px; }
+  .studio-stages { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:12px 0; }
+  .stage-btn { font:inherit; font-size:12px; font-weight:700; padding:10px 3px; background:var(--surface-2); color:var(--text-sub); border:1px solid var(--border); border-radius:12px; cursor:pointer; }
+  .stage-btn.done { color:var(--accent); background:var(--accent-soft); }
+  .stage-btn.active { color:white; background:var(--accent); border-color:var(--accent); }
+  .studio-divider { margin:15px 0; border:0; border-top:1px dashed var(--border); }
+  .studio-entry { border:1px solid var(--border); background:var(--surface-2); border-radius:14px; padding:12px; margin:10px 0; }
+  .studio-entry input[type=text],.studio-entry textarea { background:var(--surface); }
+  .studio-entry-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .studio-entry details summary { cursor:pointer; font-size:13px; font-weight:700; color:var(--accent); margin:8px 0; }
+  .studio-count { color:var(--text-sub); font-size:12px; font-weight:700; margin-top:4px; }
+  .studio-count.over { color:var(--danger); }
+  .studio-counter-card { padding:10px; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; }
+  .studio-counter-card textarea { background:var(--surface); min-height:110px; }
+  .studio-empty { color:var(--text-muted); font-size:12px; padding:10px 0; }
+  .studio-check { display:inline-flex!important; align-items:center; gap:6px; }
+  .studio-check input { accent-color:var(--accent); }
+  #versionList { max-height:44vh; overflow:auto; }
+  #previewTabs { display:flex; gap:6px; flex-wrap:wrap; }
+  @media(max-width:600px){ .studio-grid { grid-template-columns:1fr; } .stage-btn { font-size:11px; } .studio-panel { padding:12px; } }
+  [hidden]{display:none!important}
+  .v4-panel{min-width:0}.v4-panel h2{margin-bottom:5px}.v4-panel h3{margin-top:14px}.v4-panel select,.v4-panel input[type=date],.v4-panel input[type=number],.v4-panel input[type=url]{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);padding:8px;font:inherit;min-width:0}
+  #workTabs{gap:7px;padding-top:9px;padding-bottom:9px}.work-tab{white-space:nowrap;border:1px solid var(--border);background:var(--surface);color:var(--text-sub);font:inherit;font-size:12px;font-weight:750;padding:7px 12px;border-radius:99px;cursor:pointer}.work-tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+  .v4-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.v4-metric{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px;min-width:0}.v4-metric strong{display:block;font-size:25px;color:var(--accent)}.v4-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}.v4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v4-grid label,.v4-panel label{display:block;font-size:12px;font-weight:650;color:var(--text-sub)}.v4-grid textarea{min-height:90px}.v4-wide{grid-column:1/-1}.v4-card{border:1px solid var(--border);border-radius:13px;background:var(--surface-2);padding:13px;margin:10px 0;min-width:0}.v4-card h3{margin:0}.v4-card .v4-row{margin:6px 0}.v4-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:var(--surface-2);padding:12px;border:1px solid var(--border);border-radius:10px;font:12px/1.6 monospace}.v4-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.v4-state{font-size:11px;color:var(--text-sub);border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:3px;max-width:95px}.v4-gallery{max-height:230px;max-width:100%;object-fit:contain;border-radius:10px;display:block;margin-top:8px}.v4-diff{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}.v4-diff.add{background:var(--teal-soft);color:var(--teal)}.v4-diff.del{background:var(--danger-soft);color:var(--danger)}.v4-diff.same{color:var(--text-sub)}.v4-save{font-size:11px;color:var(--text-sub);padding:0 16px 7px;max-width:1100px;margin:auto}.v4-relation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);align-items:center;text-align:center;gap:4px;padding:7px}.v4-relation b{background:var(--accent-soft);border:1px solid var(--border);padding:8px;border-radius:12px;overflow-wrap:anywhere}.v4-relation span{font-size:12px;overflow-wrap:anywhere}.v4-relation span:after{content:' →';color:var(--accent)}
+  @media(max-width:620px){.v4-grid{grid-template-columns:1fr}.v4-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.v4-card{padding:10px}.v4-row .btn{font-size:12px}.work-tab{padding:7px 10px}.v4-save{padding-left:12px}.v4-panel{padding:12px}.v4-relation{font-size:12px}}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🍓</div>
+      <div class="brand-text">
+        <div class="brand-title">ddini studio</div>
+        <div class="brand-sub">STRAWBERRY STUDIO · v4.0</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="openLibraryBtn" title="저장된 캐릭터 보관함">
+        <span>📚 보관함</span>
+        <span class="badge-count" id="savedCountBadge">0</span>
+      </button>
+      <button class="icon-btn" id="openCloudBtn" title="GitHub 비공개 저장소 동기화">
+        <span class="cloud-dot" id="cloudDot"></span>
+        <span>☁️</span>
+      </button>
+      <button class="icon-btn only-icon" id="themeBtn" title="라이트/다크 모드 전환">🌙</button>
+    </div>
+  </div>
+  <div class="jump-nav-wrap">
+    <div class="jump-nav" id="workTabs" role="tablist" aria-label="작업실 메뉴"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="studio-hero">
+    <div class="hero-kicker">MY CHARACTER STUDIO · 01</div>
+    <h1>오늘은 어떤 이야기를 만들까? ♡</h1>
+    <p>작은 아이디어부터 나만의 캐릭터 세계까지, 차곡차곡 채워봐요.</p>
+  </section>
+  <!-- Editing Status Bar -->
+  <section class="status-banner" id="statusBanner">
+    <div class="status-info">
+      <span class="status-pill" id="statusPill">새 기획서</span>
+      <span class="status-name" id="statusName">제목 없음</span>
+      <span class="status-meta" id="statusMeta">자동 임시저장 켜짐</span>
+    </div>
+    <div class="status-btns">
+      <button class="mini-btn" id="newDraftBtn">+ 새 캐릭터</button>
+      <button class="mini-btn" id="saveAsNewBtn" style="display:none;">복제 저장</button>
+      <button class="mini-btn" id="openPreviewBtn">미리보기</button>
+      <button class="mini-btn danger" id="clearFormBtn">초기화</button>
+    </div>
+  </section>
+
+  <section class="studio-panel" id="studio-workflow">
+    <h2>🍓 나의 제작 작업실</h2><p class="studio-note">작품별 진행 단계와 버전을 관리해요. 단계는 직접 선택하는 체크포인트예요.</p>
+    <div id="studioStages" class="studio-stages"></div>
+    <div class="studio-row"><label for="studioVersion">현재 버전</label><input id="studioVersion" type="text" placeholder="v1.0" style="width:100px"><button class="btn sm" id="snapshotBtn">♡ 버전 기록</button><button class="btn sm" id="historyBtn">수정 이력 <span id="historyCount">0</span></button></div>
+    <hr class="studio-divider">
+    <h3>🎀 장르 프리셋</h3><p class="studio-note">선택한 장르의 기획 질문을 빈칸에만 넣어요. 작성한 설정과 제외 항목은 건드리지 않아요. 가이드 문구를 지우고 답을 적으면 확정 설정으로 바뀌어요.</p>
+    <div class="studio-row"><select id="presetSelect" aria-label="장르 프리셋"><option value="">장르를 골라주세요</option><option value="sentinel">센티넬·가이드버스</option><option value="modern">현대 로맨스</option><option value="omega">오메가버스</option><option value="fantasy">로맨스 판타지</option><option value="rival">혐관·라이벌</option><option value="daily">힐링·일상</option><option value="mystery">미스터리·스릴러</option><option value="multi">다공략·역하렘</option></select><button class="btn primary sm" id="applyPresetBtn">프리셋 적용</button></div>
+    <p id="presetHint" class="studio-note" aria-live="polite"></p>
+  </section>
+  <!-- 3-State Legend & Expand Controls -->
+  <section class="guide-strip" id="studio-guide">
+    <div class="legend-items">
+      <span class="legend-item"><span class="dot filled"></span>작성 → 확정/검토 단계 선택</span>
+      <span class="legend-item"><span class="dot ai"></span>빈칸 → AI 제안 요청</span>
+      <span class="legend-item"><span class="dot skip"></span>안 씀 → 제안 제외</span>
+    </div>
+    <div class="guide-right">
+      <span class="progress-chip" id="progressChip">작성 0/33</span>
+      <button class="mini-btn" id="pendingOnlyBtn" aria-pressed="false">빈칸만 보기</button>
+      <button class="mini-btn" id="expandAllBtn">전체 펼치기</button>
+      <button class="mini-btn" id="collapseAllBtn">전체 접기</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track" role="progressbar" aria-label="작성 및 제외 처리 진행률" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div><div class="progress-skip" id="progressSkip"></div></div>
+      <span id="progressDetail" aria-live="polite">AI 제안 33 · 제외 0</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 1: WORLD & BASIC CONCEPT (TOP) -->
+  <!-- ========================================================= -->
+  <section class="section-card" id="sec-world" data-section="world">
+    <div class="section-header" data-toggle-sec="world">
+      <div class="section-title-wrap">
+        <span class="section-tag core">1 · 최상단</span>
+        <div>
+          <h2 class="section-title">세계관 & 기본 컨셉</h2>
+          <div class="section-desc">작품의 뼈대가 되는 무대·장르·컨셉·도파민 훅을 먼저 잡아요.</div>
+        </div>
+      </div>
+      <div class="section-right">
+        <span class="sec-count" id="secCount_world">0/6</span>
+        <span class="chevron" id="chev_world">접기 ▲</span>
+      </div>
+    </div>
+    <div class="section-body" id="body_world">
+      <div class="field" data-field="title">
+        <div class="field-top">
+          <label class="field-label" for="f_title">작품 가제 / 프로젝트명 <span class="req-star">*</span> <span class="field-badge" id="badge_title"></span></label>
+        </div>
+        <input type="text" id="f_title" placeholder="예: 적합도 99.1%, 신뢰도 0% (안 정했으면 비워 둬도 OK)" />
+      </div>
+
+      <!-- Quick Spec Chips -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">기본 규격 선택 <span class="field-badge state-filled">선택됨</span></span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-box">
+            <div class="spec-box-title">플랫폼</div>
+            <div class="chip-row" data-chip-group="platform">
+              <button type="button" class="chip active" data-val="투킷">투킷</button>
+              <button type="button" class="chip" data-val="베이비챗">베이비챗</button>
+              <button type="button" class="chip" data-val="투킷·베이비챗 겸용">겸용</button>
+              <button type="button" class="chip" data-val="기타">기타</button>
+            </div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-title">성별 대응</div>
+            <div class="chip-row" data-chip-group="gender">
+              <button type="button" class="chip active" data-val="성별 자유 (HL·BL)">성별 자유</button>
+              <button type="button" class="chip" data-val="BL 전용">BL 전용</button>
+              <button type="button" class="chip" data-val="HL 전용">HL 전용</button>
+            </div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-title">이용 등급</div>
+            <div class="chip-row" data-chip-group="rating">
+              <button type="button" class="chip active" data-val="19금 (언세이프티)">19금</button>
+              <button type="button" class="chip" data-val="15금">15금</button>
+              <button type="button" class="chip" data-val="전연령">전연령</button>
+            </div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-title">공개 · 성격</div>
+            <div class="chip-row" data-chip-group="releaseType">
+              <button type="button" class="chip active" data-val="일반 공개">일반 공개</button>
+              <button type="button" class="chip" data-val="대회 출품 (독점)">대회 출품</button>
+              <button type="button" class="chip" data-val="외주 · IP 각색">외주·IP</button>
+              <button type="button" class="chip" data-val="개인 테스트">테스트</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-field="genre">
+        <div class="field-top">
+          <label class="field-label" for="f_genre">장르 · 핵심 키워드 <span class="req-star">*</span> <span class="field-badge" id="badge_genre"></span></label>
+        </div>
+        <input type="text" id="f_genre" placeholder="예: 가이드버스, 이중 스파이, 혐관, 순애, 현대판타지, 통제광 남주" />
+      </div>
+
+      <div class="field" data-field="logline">
+        <div class="field-top">
+          <label class="field-label" for="f_logline">한 줄 로그라인 · 기본 컨셉 <span class="req-star">*</span> <span class="field-badge" id="badge_logline"></span></label>
+        </div>
+        <div class="field-hint">첫 화면에서 3초 만에 클릭을 부르는 관계 구도와 핵심 컨셉</div>
+        <textarea id="f_logline" placeholder="예: 나를 죽도록 경계하는 원칙주의 상관이 하필 내 파장 아니면 못 버팀. 근데 나 사실 이 사람 수사권 뺏으러 온 이중 스파이임."></textarea>
+      </div>
+
+      <div class="field" data-field="worldCore">
+        <div class="field-top">
+          <label class="field-label" for="f_worldCore">세계관 기본 설정 · 핵심 법칙 <span class="req-star">*</span> <span class="field-badge" id="badge_worldCore"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="worldCore" /> 안 씀</label>
+        </div>
+        <div class="field-hint">시대·배경, 초자연/특수 법칙(가이드·침식·저주 등), 대립하는 세력이나 조직</div>
+        <textarea id="f_worldCore" class="tall" placeholder="예: 2026년 12월 눈 내리는 현대 한국. 센티넬 관리국 vs 피해자 단체 '여명' 대립(단일 선악 아님). 파장 적합도가 높을수록 가이딩 효율과 금단감이 커짐."></textarea>
+      </div>
+
+      <div class="field" data-field="worldPlaces">
+        <div class="field-top">
+          <label class="field-label" for="f_worldPlaces">주요 무대 · 공간 & 시간축 <span class="field-badge" id="badge_worldPlaces"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="worldPlaces" /> 안 씀</label>
+        </div>
+        <textarea id="f_worldPlaces" placeholder="예: 시작 날짜 2026.12.11 겨울 / 주요 공간: 관리국 의무실, 특수수사팀장실, 여명 접선 골목, 눈 오는 옥상"></textarea>
+      </div>
+
+      <div class="field" data-field="openingHook">
+        <div class="field-top">
+          <label class="field-label" for="f_openingHook">초반 3턴 도파민 훅 <span class="req-star">*</span> <span class="field-badge" id="badge_openingHook"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="openingHook" /> 안 씀</label>
+        </div>
+        <div class="field-hint">시작하자마자 터지는 사건·갈등·텐션 (유저가 첫 턴에 바로 반응하고 싶어지게)</div>
+        <textarea id="f_openingHook" placeholder="예: 새벽에 비밀 의뢰 문자가 도착하자마자, 교차검사 99.1%가 떠서 의무실에서 바로 전담 배정 협의로 마주침."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 2: MAIN CHARACTER DETAILS -->
+  <!-- ========================================================= -->
+  <section class="section-card" id="sec-char" data-section="char">
+    <div class="section-header" data-toggle-sec="char">
+      <div class="section-title-wrap">
+        <span class="section-tag char">2 · 캐릭터</span>
+        <div>
+          <h2 class="section-title">메인 캐릭터 상세 설정</h2>
+          <div class="section-desc">항목을 쪼개 뒀으니 편하게 채우고, 프롬프트 짤 때 핵심만 골라 담거나 로어북으로 빼요.</div>
+        </div>
+      </div>
+      <div class="section-right">
+        <span class="sec-count" id="secCount_char">0/11</span>
+        <span class="chevron" id="chev_char">접기 ▲</span>
+      </div>
+    </div>
+    <div class="section-body" id="body_char">
+      <div class="section-toolbar">
+        <span>다공략·그룹 챗이면 인물별로 줄 나눠 적어도 돼요.</span>
+        <button type="button" class="mini-btn" data-skip-sec="char">선택칸 일괄 안 씀/해제</button>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field" data-field="charBasic">
+          <div class="field-top">
+            <label class="field-label" for="f_charBasic">기본 프로필 (이름·나이·직업·생일) <span class="req-star">*</span> <span class="field-badge" id="badge_charBasic"></span></label>
+          </div>
+          <textarea id="f_charBasic" placeholder="예: 서이헌 / 32세 / 남성 / S급 센티넬·특수수사팀장 / 생일 12월 28일"></textarea>
+        </div>
+
+        <div class="field" data-field="charAppearance">
+          <div class="field-top">
+            <label class="field-label" for="f_charAppearance">외형 · 의상 · 시그니처 <span class="req-star">*</span> <span class="field-badge" id="badge_charAppearance"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="charAppearance" /> 안 씀</label>
+          </div>
+          <textarea id="f_charAppearance" placeholder="예: 187cm 탄탄한 체격, 건메탈 그레이 포마드, 백금/호박안, 올블랙 하이넥 제복 + 검은 가죽 장갑"></textarea>
+        </div>
+      </div>
+
+      <div class="field" data-field="charPersonality">
+        <div class="field-top">
+          <label class="field-label" for="f_charPersonality">성격 (겉모습 & 속내) <span class="req-star">*</span> <span class="field-badge" id="badge_charPersonality"></span></label>
+        </div>
+        <textarea id="f_charPersonality" placeholder="예: 겉으론 냉정·오만·완벽주의 통제광이지만, 내면엔 자기 혐오와 상실 공포가 깔려 있음. 믿은 사람에겐 은근히 챙김이 깊음."></textarea>
+      </div>
+
+      <div class="field" data-field="charSpeech">
+        <div class="field-top">
+          <label class="field-label" for="f_charSpeech">말투 & 호칭 <span class="req-star">*</span> <span class="field-badge" id="badge_charSpeech"></span></label>
+        </div>
+        <textarea id="f_charSpeech" placeholder="예: 건조하고 짧은 존댓말(선 넘거나 흥분할 때만 반말 새어 나옴) / 호칭: 초반 '당신·가이드님' → 후반 합의 후 이름"></textarea>
+      </div>
+
+      <div class="field" data-field="charValues">
+        <div class="field-top">
+          <label class="field-label" for="f_charValues">가치관 & 신념 <span class="field-badge" id="badge_charValues"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="charValues" /> 안 씀</label>
+        </div>
+        <div class="field-hint">세상을 보는 기준, 절대 양보하지 않는 원칙, 사랑/관계에 대한 태도</div>
+        <textarea id="f_charValues" placeholder="예: '증거 없는 신뢰는 자살 행위다.' 남에게 의지하는 걸 극도로 싫어하고, 모든 변수를 스스로 통제해야 안심함."></textarea>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field" data-field="charLikes">
+          <div class="field-top">
+            <label class="field-label" for="f_charLikes">좋아하는 것 · 취향 <span class="field-badge" id="badge_charLikes"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="charLikes" /> 안 씀</label>
+          </div>
+          <textarea id="f_charLikes" placeholder="예: 정돈된 서류(칼각), 쓴 블랙커피, 조용한 새벽 시간, 예상대로 굴러가는 현장"></textarea>
+        </div>
+
+        <div class="field" data-field="charDislikes">
+          <div class="field-top">
+            <label class="field-label" for="f_charDislikes">싫어하는 것 · 역린 <span class="field-badge" id="badge_charDislikes"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="charDislikes" /> 안 씀</label>
+          </div>
+          <textarea id="f_charDislikes" placeholder="예: 예고 없는 신체 접촉, 거짓 보고, 생일 축하, 통제 벗어난 변수, 동정 어린 시선"></textarea>
+        </div>
+      </div>
+
+      <div class="field" data-field="charContradiction">
+        <div class="field-top">
+          <label class="field-label" for="f_charContradiction">내적 모순 & 과거 트라우마 <span class="field-badge" id="badge_charContradiction"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="charContradiction" /> 안 씀</label>
+        </div>
+        <div class="field-hint">캐릭터 안에서 충돌하는 두 욕망, 지금의 성격을 만든 과거 상처</div>
+        <textarea id="f_charContradiction" placeholder="예: 원칙주의자인데 유독 {{user}} 앞에서만 증거보다 본능을 믿고 싶어져 스스로에게 화가 남 / 과거 여동생·동료 상실 트라우마"></textarea>
+      </div>
+
+      <div class="field" data-field="charDefenseGap">
+        <div class="field-top">
+          <label class="field-label" for="f_charDefenseGap">방어기제 · 버릇 · 갭모에 <span class="field-badge" id="badge_charDefenseGap"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="charDefenseGap" /> 안 씀</label>
+        </div>
+        <div class="field-hint">감정이 흔들릴 때 튀어나오는 무의식적 습관, 의외의 인간미, 반전 매력</div>
+        <textarea id="f_charDefenseGap" placeholder="예: 표정은 관리하지만 억누르면 주변 형광등이 깜빡임('기기 문제입니다'). 사과가 서툴러 행동·챙김으로 때움. 가끔 건조한 농담을 던짐."></textarea>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field" data-field="charAbility">
+          <div class="field-top">
+            <label class="field-label" for="f_charAbility">능력 · 특기 · 약점 <span class="field-badge" id="badge_charAbility"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="charAbility" /> 안 씀</label>
+          </div>
+          <textarea id="f_charAbility" placeholder="예: 주파수 제어(도청·기기 간섭), 뛰어난 추리력 / 약점: 만성 이명·불면, 과부하 시 통제력 저하"></textarea>
+        </div>
+
+        <div class="field" data-field="charSecret">
+          <div class="field-top">
+            <label class="field-label" for="f_charSecret">숨기는 비밀 · 약점 떡밥 <span class="field-badge" id="badge_charSecret"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="charSecret" /> 안 씀</label>
+          </div>
+          <textarea id="f_charSecret" placeholder="예: 5년 전 '프로젝트 백야'는 사실 대피 승인이었으나 서명이 조작됨 / {{user}}의 가이딩 후 기존 약이 안 듣기 시작함"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 3: USER & RELATIONSHIP -->
+  <!-- ========================================================= -->
+  <section class="section-card" id="sec-rel" data-section="rel">
+    <div class="section-header" data-toggle-sec="rel">
+      <div class="section-title-wrap">
+        <span class="section-tag rel">3 · 관계성</span>
+        <div>
+          <h2 class="section-title">{{user}} & 관계성 설계</h2>
+          <div class="section-desc">유저 자유도 경계선과 두 사람의 감정선 변화를 정리해요.</div>
+        </div>
+      </div>
+      <div class="section-right">
+        <span class="sec-count" id="secCount_rel">0/4</span>
+        <span class="chevron" id="chev_rel">접기 ▲</span>
+      </div>
+    </div>
+    <div class="section-body" id="body_rel">
+      <div class="field" data-field="userPosition">
+        <div class="field-top">
+          <label class="field-label" for="f_userPosition">{{user}} 포지션 & 페르소나 자유도 <span class="req-star">*</span> <span class="field-badge" id="badge_userPosition"></span></label>
+        </div>
+        <div class="field-hint">스토리 진행을 위한 최소 고정 설정 vs 유저 페르소나에 100% 맡길 영역</div>
+        <textarea id="f_userPosition" placeholder="예: 고정 — 성인, 관리국 가이드, 여명과 비밀 협력 / 자유 — 성별·외형·성격·과거·동기·구면 여부 전부 페르소나 최우선"></textarea>
+      </div>
+
+      <div class="field" data-field="relDynamic">
+        <div class="field-top">
+          <label class="field-label" for="f_relDynamic">현재 관계 구도 & 과거 접점 <span class="field-badge" id="badge_relDynamic"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="relDynamic" /> 안 씀</label>
+        </div>
+        <textarea id="f_relDynamic" placeholder="예: 상사-전속 가이드이자 감시자-이중 스파이. 서로 의심하면서도 신체적/업무적으로 엮일 수밖에 없는 혐관 구도."></textarea>
+      </div>
+
+      <div class="field" data-field="relStages">
+        <div class="field-top">
+          <label class="field-label" for="f_relStages">관계 단계 & 온도 차 <span class="field-badge" id="badge_relStages"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="relStages" /> 안 씀</label>
+        </div>
+        <textarea id="f_relStages" placeholder="예: 0~19 경계·불신 → 20~39 관찰·실력 인정 → 40~59 입덕부정기(은근한 챙김) → 60~79 애착·독점욕 → 80+ 솔직한 선택"></textarea>
+      </div>
+
+      <div class="field" data-field="relAffection">
+        <div class="field-top">
+          <label class="field-label" for="f_relAffection">사랑에 빠졌을 때 변화 · 애정 표현 <span class="field-badge" id="badge_relAffection"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="relAffection" /> 안 씀</label>
+        </div>
+        <textarea id="f_relAffection" placeholder="예: 오만·건조한 말투 코어는 유지하되 {{user}}에게만 예외를 둠. 질투는 티 안 내고 조용히 선을 긋는 식. 고백은 담백하고 직설적."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: STORY ENGINE, NPCS, STARTS -->
+  <!-- ========================================================= -->
+  <section class="section-card" id="sec-story" data-section="story">
+    <div class="section-header" data-toggle-sec="story">
+      <div class="section-title-wrap">
+        <span class="section-tag opt">4 · 선택</span>
+        <div>
+          <h2 class="section-title">서사 엔진 · 조연 · 시작 구성</h2>
+          <div class="section-desc">장기 플레이 동력, 조연, 로어북, 시작 루트, 추천 페르소나를 채워요.</div>
+        </div>
+      </div>
+      <div class="section-right">
+        <span class="sec-count" id="secCount_story">0/5</span>
+        <span class="chevron" id="chev_story">펼치기 ▼</span>
+      </div>
+    </div>
+    <div class="section-body collapsed" id="body_story">
+      <div class="section-toolbar">
+        <span>안 쓸 항목은 [안 씀] 체크하면 AI 제안에서 제외돼요.</span>
+        <button type="button" class="mini-btn" data-skip-sec="story">섹션 전체 안 씀/해제</button>
+      </div>
+
+      <div class="field" data-field="plotEngine">
+        <div class="field-top">
+          <label class="field-label" for="f_plotEngine">사건 엔진 · 데드라인 & 엔딩/후일담 <span class="field-badge" id="badge_plotEngine"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="plotEngine" /> 안 씀</label>
+        </div>
+        <textarea id="f_plotEngine" placeholder="예: 5년 전 조작 서명 진실 추적 + 정체 발각 위기 + D-day 일정(재검사·심사·크리스마스) + 해결 후 연인 일상"></textarea>
+      </div>
+
+      <div class="field" data-field="npcs">
+        <div class="field-top">
+          <label class="field-label" for="f_npcs">조연 설정 & 관계성 (선역·악역) <span class="field-badge" id="badge_npcs"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="npcs" /> 안 씀</label>
+        </div>
+        <textarea id="f_npcs" placeholder="예: 차민규(부팀장·연상 부하·허당 제보), 윤태경(국장·흑막·이헌 견제), 종달새(여명 연락책) — 전원 공략 불가"></textarea>
+      </div>
+
+      <div class="field" data-field="lorebook">
+        <div class="field-top">
+          <label class="field-label" for="f_lorebook">로어북 떡밥 & 비밀 분배 <span class="field-badge" id="badge_lorebook"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="lorebook" /> 안 씀</label>
+        </div>
+        <textarea id="f_lorebook" placeholder="예: 5슬롯 기준 핵심 로어북(사건 진실·조연·생일 트라우마·일상 습관 등)으로 뺄 디테일 메모"></textarea>
+      </div>
+
+      <div class="field" data-field="starts">
+        <div class="field-top">
+          <label class="field-label" for="f_starts">시작 설정 2~3종 구상 <span class="field-badge" id="badge_starts"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="starts" /> 안 씀</label>
+        </div>
+        <textarea id="f_starts" placeholder="예: 시작1 정석 첫 대면(의무실) / 시작2 중반 심문·텐션 직행(팀장실 야근) / 시작3 정체 발각 클라이맥스"></textarea>
+      </div>
+
+      <div class="field" data-field="personas">
+        <div class="field-top">
+          <label class="field-label" for="f_personas">추천 페르소나 구성 <span class="field-badge" id="badge_personas"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="personas" /> 안 씀</label>
+        </div>
+        <textarea id="f_personas" placeholder="예: 성별 자유 — 여성(HL) 1~2종 + 남성(BL) 1종, 성격 결(정석/도발/사이다) 다르게 구성"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 5: SYSTEM, STYLE, NSFW, VISUALS -->
+  <!-- ========================================================= -->
+  <section class="section-card" id="sec-sys" data-section="sys">
+    <div class="section-header" data-toggle-sec="sys">
+      <div class="section-title-wrap">
+        <span class="section-tag opt">5 · 선택</span>
+        <div>
+          <h2 class="section-title">시스템 · 문체 · 19금 · 비주얼</h2>
+          <div class="section-desc">헤더·상태창·명령어·문체·수위·에셋 아이디어를 한 번에 정리해요.</div>
+        </div>
+      </div>
+      <div class="section-right">
+        <span class="sec-count" id="secCount_sys">0/7</span>
+        <span class="chevron" id="chev_sys">펼치기 ▼</span>
+      </div>
+    </div>
+    <div class="section-body collapsed" id="body_sys">
+      <div class="section-toolbar">
+        <span>필요 없는 기믹은 [안 씀] 체크해 두면 깔끔하게 빠져요.</span>
+        <button type="button" class="mini-btn" data-skip-sec="sys">섹션 전체 안 씀/해제</button>
+      </div>
+
+      <div class="field" data-field="statusUi">
+        <div class="field-top">
+          <label class="field-label" for="f_statusUi">헤더 & 상태창 디자인·수치 <span class="field-badge" id="badge_statusUi"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="statusUi" /> 안 씀</label>
+        </div>
+        <textarea id="f_statusUi" placeholder="예: 상단 빈 코드블록(Turn/날짜/시간/장소) / 하단 log 코드블록, 호감·의심·불안정 3수치, 변동 시 (+n/-n), 속마음 X"></textarea>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field" data-field="commands">
+          <div class="field-top">
+            <label class="field-label" for="f_commands">1회성 전용 명령어 ( / ) <span class="field-badge" id="badge_commands"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="commands" /> 안 씀</label>
+          </div>
+          <textarea id="f_commands" placeholder="예: /메모 (비공개 관찰 기록), /통신 (암호 앱 SVG), /단톡방, /요약"></textarea>
+        </div>
+
+        <div class="field" data-field="modes">
+          <div class="field-top">
+            <label class="field-label" for="f_modes">지속 모드 & AU 토글 ( ! ) <span class="field-badge" id="badge_modes"></span></label>
+            <label class="skip-toggle"><input type="checkbox" data-skip="modes" /> 안 씀</label>
+          </div>
+          <textarea id="f_modes" placeholder="예: !스피드, !수인, !오메가버스, !로코 (본편 집중형이면 [안 씀] 체크!)"></textarea>
+        </div>
+      </div>
+
+      <div class="field" data-field="writingStyle">
+        <div class="field-top">
+          <label class="field-label" for="f_writingStyle">문체 · 대사 형식 · 출력 규칙 <span class="field-badge" id="badge_writingStyle"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="writingStyle" /> 안 씀</label>
+        </div>
+        <textarea id="f_writingStyle" placeholder="예: 한국 현대 첩보 로맨스 웹소설 문체 / 대사 “**인물** | 대사” / AI 상투어·해설형 마무리 금지 / {{user}} 사칭 금지"></textarea>
+      </div>
+
+      <div class="field" data-field="nsfwRules">
+        <div class="field-top">
+          <label class="field-label" for="f_nsfwRules">19금 수위 온도 & 절대 금지선 <span class="field-badge" id="badge_nsfwRules"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="nsfwRules" /> 안 씀</label>
+        </div>
+        <textarea id="f_nsfwRules" placeholder="예: 언세이프티 직접 묘사(완곡어 금지), BL 리버시블 대응, 피임도구 필수 / 절대 금지: 비합의·강압, 미성년, 타인 연애(순애 고정)"></textarea>
+      </div>
+
+      <div class="field" data-field="visuals">
+        <div class="field-top">
+          <label class="field-label" for="f_visuals">비주얼 · 에셋 · SVG 아이디어 <span class="field-badge" id="badge_visuals"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="visuals" /> 안 씀</label>
+        </div>
+        <textarea id="f_visuals" placeholder="예: NAI V5 단색 배경 스탠딩, HL/BL POV 분리 컷, Vercel SVG /통신 대시보드 UI"></textarea>
+      </div>
+
+      <div class="field" data-field="notes">
+        <div class="field-top">
+          <label class="field-label" for="f_notes">자유 메모 · 떠오른 대사 조각 <span class="field-badge" id="badge_notes"></span></label>
+          <label class="skip-toggle"><input type="checkbox" data-skip="notes" /> 안 씀</label>
+        </div>
+        <textarea id="f_notes" placeholder="예: 머릿속에 스친 킬링 대사, 레퍼런스 작품 분위기, 나중에 꼭 넣고 싶은 씬 아무거나 적어두기"></textarea>
+      </div>
+    </div>
+  </section>
+  <section class="studio-panel" id="studio-cast">
+    <div class="studio-entry-head"><div><h2>👥 추가 공략 캐릭터</h2><p class="studio-note">기존 2번 섹션은 메인 캐릭터용. 추가 인물은 개별 카드로 관리해요.</p></div><button class="btn primary sm" id="addCastBtn">+ 인물 추가</button></div>
+    <div id="castList"></div>
+  </section>
+  <section class="studio-panel" id="studio-production">
+    <h2>📝 플랫폼별 프롬프트 제작</h2><p class="studio-note">한도는 직접 입력하는 작업 기준이에요. 6,000자는 기존 빌더의 기본 목표값이며 공식 플랫폼 제한으로 검증된 값이 아니에요. 글자 수는 공백·줄바꿈 포함 유니코드 코드포인트 기준이에요.</p>
+    <div class="studio-grid" id="budgetList"></div>
+    <hr class="studio-divider"><div class="studio-entry-head"><div><h3>📚 로어북 슬롯</h3><p class="studio-note">키워드, 본문, 플랫폼, 슬롯별 목표 글자 수 관리</p></div><button class="btn sm" id="addLoreBtn">+ 슬롯</button></div><div id="loreList"></div>
+    </section><section class="studio-panel" id="studio-images"><h3>🎨 NAI 이미지 작업실</h3><p class="studio-note">공통 태그와 장면별 프롬프트, 제작 완료 여부를 기록해요. 이미지를 직접 생성하는 기능은 아니에요.</p>
+    <div class="studio-grid"><label>공통 외형·스타일 태그<textarea id="imageBase" placeholder="hair color, eye color, outfit, style ..."></textarea></label><label>공통 네거티브 태그<textarea id="imageNegative" placeholder="low quality, blurry ..."></textarea></label></div>
+    <div class="studio-row"><button class="btn sm primary" id="addAssetBtn">+ 이미지 추가</button><button class="btn sm" id="copyImagesBtn">이미지 목록 복사</button><span class="studio-count" id="assetCount"></span></div><div id="assetList"></div>
+  </section>
+  <section class="studio-panel v4-panel" id="v4-home"></section>
+  <section class="studio-panel v4-panel" id="v4-ideas"></section>
+  <section class="studio-panel v4-panel" id="v4-plan"></section>
+  <section class="studio-panel v4-panel" id="v4-characters"></section>
+  <section class="studio-panel v4-panel" id="v4-prompt"></section>
+  <section class="studio-panel v4-panel" id="v4-ai"></section>
+  <section class="studio-panel v4-panel" id="v4-image"></section>
+  <section class="studio-panel v4-panel" id="v4-test"></section>
+  <section class="studio-panel v4-panel" id="v4-release"></section>
+  <section class="studio-panel v4-panel" id="v4-common"></section>
+</main>
+
+<!-- Bottom Action Bar -->
+<nav class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="action-btn save-btn" id="saveBtn">
+      <span id="saveBtnLabel">💾 사이트 저장</span>
+      <small>목록에 보관</small>
+    </button>
+    <button class="action-btn primary" id="copyAiBtn">
+      <span>🤖 AI용 복사</span>
+      <small>빈칸=제안요청</small>
+    </button>
+    <button class="action-btn" id="copyCleanBtn">
+      <span>📄 정리본 복사</span>
+      <small>작성칸만 깔끔히</small>
+    </button>
+    <button class="action-btn" id="openExportBtn">
+      <span>📥 TXT / 파일</span>
+      <small>다운·불러오기</small>
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL: Saved Characters Library -->
+<div class="overlay" id="libraryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">📚 저장된 캐릭터 보관함</h3>
+      <button class="close-btn" data-close="libraryModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="librarySearch" placeholder="작품명, 캐릭터 이름, 키워드 검색..." />
+      <div id="libraryList"></div>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn sm" id="exportAllJsonBtn">📦 전체 백업(.json)</button>
+        <button class="btn sm" id="importJsonBtn">📂 JSON 복원</button>
+        <button class="btn sm" id="importTxtFromLibBtn">📄 TXT 불러오기</button>
+      </div>
+      <button class="btn sm primary" id="libNewBtn">+ 새 캐릭터</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TXT Download & Import -->
+<div class="overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">📥 TXT 파일 다운로드 & 불러오기</h3>
+      <button class="close-btn" data-close="exportModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="export-card">
+        <div>
+          <h4>🤖 AI 살 붙이기용 (.txt)</h4>
+          <p>전체 항목 + 상단 AI 지시문 + (미정)/(미사용) 태그 포함</p>
+        </div>
+        <button class="btn primary sm" id="dlAiTxtBtn">다운로드</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h4>📄 완성 기획서 정리본 (.txt)</h4>
+          <p>작성한 항목만 깔끔하게 추려서 보관·공유용으로 저장</p>
+        </div>
+        <button class="btn sm" id="dlCleanTxtBtn">다운로드</button>
+      </div>
+
+      <div class="export-card"><div><h4>🗂️ 편집용 TXT (전체 데이터)</h4><p>추가 인물, 이미지, 한도, 버전까지 복원할 수 있는 전용 TXT</p></div><button class="btn sm" id="dlEditableBtn">다운로드</button></div>
+      <div class="export-card"><div><h4>🔎 검토 / 최종 제작 / 이미지 요청</h4><p>미리보기에서 원하는 AI 작업을 골라 복사하거나 TXT로 저장</p></div><button class="btn sm" id="exportPreviewBtn">열기</button></div>
+      <div class="export-card">
+        <div>
+          <h4>📂 저장해 둔 TXT 파일 다시 열기</h4>
+          <p>기존 양식은 기본 설정을 복원하고, 편집용 TXT는 전체 작업실 데이터를 복원해요.</p>
+        </div>
+        <button class="btn sm" id="importTxtBtn">파일 열기</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h4>📦 전체 보관함 백업 / 복원 (.json)</h4>
+          <p>저장한 캐릭터 목록 전체를 PC↔모바일로 한 번에 옮길 때</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn sm" id="dlJsonBtn2">백업</button>
+          <button class="btn sm" id="importJsonBtn2">복원</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Output Preview -->
+<div class="overlay" id="previewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">👀 AI 전달용 텍스트 미리보기</h3>
+      <button class="close-btn" data-close="previewModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="previewTabs">
+        <button class="btn sm primary" id="tabPreviewAi">🤖 AI 살 붙이기용</button>
+        <button class="btn sm" id="tabPreviewClean">📄 정리본</button>
+        <button class="btn sm" id="tabPreviewReview">🔎 설정 검토</button>
+        <button class="btn sm" id="tabPreviewFinal">✍️ 프롬프트 제작</button>
+        <button class="btn sm" id="tabPreviewImages">🎨 이미지 기획</button>
+      </div>
+      <div class="preview-stats" id="previewStats"></div>
+      <div class="preview-box" id="previewContent" tabindex="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn sm" id="previewDlBtn">📥 이 내용 TXT 다운로드</button>
+      <button class="btn sm primary" id="previewCopyBtn">📋 복사하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="historyModal"><div class="modal"><div class="modal-header"><h3 class="modal-title">🕰️ 버전 이력</h3><button class="close-btn" data-close="historyModal" aria-label="닫기">✕</button></div><div class="modal-body"><div class="info-box">버전 기록은 현재 기획서의 스냅샷을 보관해요. 수정 저장 시에도 이전 저장본을 자동 기록하며, 일반 기록 최근 20개와 고정 기록을 유지해요. 복원은 편집 화면에만 적용돼요.</div><div id="versionList"></div></div></div></div>
+<!-- MODAL: GitHub Private Repo Sync -->
+<div class="overlay" id="cloudModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">☁️ GitHub 비공개 클라우드 동기화</h3>
+      <button class="close-btn" data-close="cloudModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="info-box">
+        <strong>PC ↔ 모바일 수동 동기화(선택 기능)</strong><br />
+        GitHub <strong>비공개(Private) 저장소</strong> 하나를 연결해 두면 버튼 한 번으로 내 캐릭터 목록을 저장·불러오기 할 수 있어요.<br />
+        ※ 토큰은 HTML 파일이 아닌 브라우저의 localStorage에 평문으로 저장됩니다. 공용 기기에서는 사용하지 말고, 전용 비공개 저장소에만 접근 가능한 최소 권한 토큰을 사용해 주세요. 저장 전 다른 기기에서 먼저 불러오는 것을 권장해요.
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="gh_owner">GitHub 아이디 (Owner)</label>
+        <input type="text" id="gh_owner" placeholder="예: ddn923" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="gh_repo">비공개 저장소 이름 (Private Repo)</label>
+        <input type="text" id="gh_repo" placeholder="예: my-character-notes" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="gh_path">저장 파일 경로</label>
+        <input type="text" id="gh_path" value="characters.json" placeholder="characters.json" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="gh_token">Personal Access Token (Fine-grained · Contents 읽기/쓰기)</label>
+        <input type="password" id="gh_token" placeholder="github_pat_... 또는 ghp_..." />
+      </div>
+      <label class="studio-check"><input type="checkbox" id="rememberToken"> 토큰을 이 브라우저에 계속 저장 (기본: 현재 탭 세션만)</label><p class="studio-note">토큰은 암호화되지 않아요. 공용 PC에서는 저장하지 마세요. 동기화는 보관함만 대상으로 하며 삭제는 자동 전파하지 않아요.</p><div id="cloudStatusText" style="font-size:12.5px; color:var(--text-sub);"></div>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between;">
+      <button class="btn sm danger" id="clearCloudBtn">연결 해제</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn sm" id="saveCloudConfigBtn">설정 저장</button>
+        <button class="btn sm" id="cloudPullBtn">⬇️ 불러오기</button>
+        <button class="btn sm teal" id="cloudPushBtn">⬆️ 클라우드 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden File Inputs -->
+<input type="file" id="txtFileInput" class="hidden-input" accept=".txt,.md,text/plain" />
+<input type="file" id="jsonFileInput" class="hidden-input" accept=".json,application/json" />
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ===== Storage Keys (compatible with v1) =====
+  const KEY_LIBRARY = 'yujin_char_builder_library_v1';
+  const KEY_DRAFT   = 'yujin_char_builder_autosave_v1';
+  const KEY_THEME   = 'yujin_char_builder_theme_v1';
+  const KEY_CLOUD   = 'yujin_char_builder_gh_config_v1';
+
+  // ===== Section & Field Schema =====
+  const SECTIONS = [
+    {
+      id: 'world',
+      heading: '# 1. 세계관 & 기본 컨셉',
+      includeSpecs: true,
+      fields: [
+        { key: 'title',       label: '작품 가제' },
+        { key: 'genre',       label: '장르 · 핵심 키워드' },
+        { key: 'logline',     label: '한 줄 로그라인 · 기본 컨셉' },
+        { key: 'worldCore',   label: '세계관 기본 설정 · 핵심 법칙' },
+        { key: 'worldPlaces', label: '주요 무대 · 공간 & 시간축' },
+        { key: 'openingHook', label: '초반 3턴 도파민 훅' },
+      ]
+    },
+    {
+      id: 'char',
+      heading: '# 2. 메인 캐릭터 상세 설정',
+      fields: [
+        { key: 'charBasic',         label: '기본 프로필 (이름·나이·직업·생일)' },
+        { key: 'charAppearance',    label: '외형 · 의상 · 시그니처' },
+        { key: 'charPersonality',   label: '성격 (겉모습 & 속내)' },
+        { key: 'charSpeech',        label: '말투 & 호칭' },
+        { key: 'charValues',        label: '가치관 & 신념' },
+        { key: 'charLikes',         label: '좋아하는 것 · 취향' },
+        { key: 'charDislikes',      label: '싫어하는 것 · 역린' },
+        { key: 'charContradiction', label: '내적 모순 & 과거 트라우마' },
+        { key: 'charDefenseGap',    label: '방어기제 · 버릇 · 갭모에' },
+        { key: 'charAbility',       label: '능력 · 특기 · 약점' },
+        { key: 'charSecret',        label: '숨기는 비밀 · 약점 떡밥' },
+      ]
+    },
+    {
+      id: 'rel',
+      heading: '# 3. {{user}} & 관계성 설계',
+      fields: [
+        { key: 'userPosition', label: '{{user}} 포지션 & 페르소나 자유도' },
+        { key: 'relDynamic',   label: '현재 관계 구도 & 과거 접점' },
+        { key: 'relStages',    label: '관계 단계 & 온도 차' },
+        { key: 'relAffection', label: '사랑에 빠졌을 때 변화 · 애정 표현' },
+      ]
+    },
+    {
+      id: 'story',
+      heading: '# 4. 서사 엔진 · 조연 · 시작 구성',
+      fields: [
+        { key: 'plotEngine', label: '사건 엔진 · 데드라인 & 엔딩/후일담' },
+        { key: 'npcs',       label: '조연 설정 & 관계성' },
+        { key: 'lorebook',   label: '로어북 떡밥 & 비밀 분배' },
+        { key: 'starts',     label: '시작 설정 2~3종 구상' },
+        { key: 'personas',   label: '추천 페르소나 구성' },
+      ]
+    },
+    {
+      id: 'sys',
+      heading: '# 5. 시스템 · 문체 · 19금 · 비주얼',
+      fields: [
+        { key: 'statusUi',     label: '헤더 & 상태창 디자인·수치' },
+        { key: 'commands',     label: '1회성 전용 명령어 (/)' },
+        { key: 'modes',        label: '지속 모드 & AU 토글 (!)' },
+        { key: 'writingStyle', label: '문체 · 대사 형식 · 출력 규칙' },
+        { key: 'nsfwRules',    label: '19금 수위 온도 & 절대 금지선' },
+        { key: 'visuals',      label: '비주얼 · 에셋 · SVG 아이디어' },
+        { key: 'notes',        label: '자유 메모 · 대사 조각' },
+      ]
+    }
+  ];
+
+  const ALL_FIELDS = SECTIONS.flatMap(s => s.fields);
+  const LABEL_TO_KEY = Object.create(null);
+  ALL_FIELDS.forEach(f => { LABEL_TO_KEY[f.label] = f.key; });
+
+  // Backward compatibility aliases (v1 -> v2)
+  const V1_KEY_MAP = {
+    world: 'worldCore',
+    charSpec: 'charBasic',
+    speech: 'charSpeech',
+    contradiction: 'charContradiction',
+    defenseGap: 'charDefenseGap',
+    relationshipArc: 'relStages',
+    npcsLore: 'npcs',
+    styleNsfw: 'writingStyle',
+  };
+  const V1_LABEL_ALIASES = {
+    '한 줄 로그라인': 'logline',
+    '메인 캐릭터 기본 스펙 & 외형': 'charBasic',
+    '기본 말투 & 호칭': 'charSpeech',
+    '내적 모순': 'charContradiction',
+    '방어기제 & 갭모에': 'charDefenseGap',
+    '세계관 & 배경 시간축': 'worldCore',
+    '사건 엔진 & 장기 플레이 동력': 'plotEngine',
+    '조연 & 로어북 떡밥': 'npcs',
+    '문체 · 19금 온도 & 절대 금지선': 'writingStyle',
+    '비주얼 · 에셋·SVG 아이디어': 'visuals',
+  };
+  Object.entries(V1_LABEL_ALIASES).forEach(([lbl, k]) => {
+    if (!LABEL_TO_KEY[lbl]) LABEL_TO_KEY[lbl] = k;
+  });
+
+  const TEXT_AI_PENDING = '(미정 — AI 제안 요청)';
+  const TEXT_SKIPPED    = '(이번 작품 미사용 — 제안 제외)';
+
+  const STAGES = ['기획','프롬프트','이미지','테스트','출시'];
+  const PLATFORMS = ['투킷','베이비챗','기타'];
+  const CAST_KEYS = [['name','이름'],['profile','기본 프로필'],['appearance','외형'],['personality','성격·신념'],['speech','말투·호칭'],['relation','유저 및 다른 인물과 관계'],['arc','서사·관계 변화'],['secret','비밀·약점'],['notes','추가 메모']];
+  const string = x => typeof x === 'string' ? x : '';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  const limit = (x, fallback) => x === 0 || x === '0' ? 0 : (Number.isFinite(Number(x)) && Number(x)>0 ? Math.min(1000000,Math.floor(Number(x))) : fallback);
+  const arr = x => Array.isArray(x) ? x.filter(v=>v && typeof v==='object' && !Array.isArray(v)) : [];
+  const clone = x => JSON.parse(JSON.stringify(x));
+  function normalizeExtra(raw) {
+    const e=obj(raw), out={};
+    for(const k of ['custom','relations','stats','starts','modules','reviews','tests','charTags','gallery','costs','tasks','platforms']) out[k]=arr(e[k]).map(x=>Object.fromEntries(Object.entries(x).filter(([k,v])=>typeof v==='string'||typeof v==='number'||typeof v==='boolean')));
+    for(const k of ['client','deadline','requirements','releaseTitle','intro','publicNotes','releaseUrl','releaseDate','moduleTarget','modulePlatform','loreSlots','aiPreset','aiPlatform']) out[k]=string(e[k]);
+    if(!out.moduleTarget)out.moduleTarget="6000";
+    out.fieldStates=Object.fromEntries(Object.entries(obj(e.fieldStates)).filter(([k,v])=>['idea','review','fixed'].includes(v)));
+    out.aiInclude=obj(e.aiInclude); out.useGuidelines=e.useGuidelines===true;
+    return out;
+  }
+  function trimHistory(h){return h.filter((x,i,a)=>x.pinned||a.slice(0,i+1).filter(y=>!y.pinned).length<=20);}
+  function normalizeStudio(raw, withHistory = true) {
+    const v = obj(raw), budgets = {};
+    PLATFORMS.forEach(p=>{const b=obj(obj(v.budgets)[p]); budgets[p]={limit:limit(b.limit,6000),text:string(b.text)};});
+    return {extra:normalizeExtra(v.extra), stage:STAGES.includes(v.stage)?v.stage:STAGES[0], version:string(v.version)||'v1.0', preset:string(v.preset), budgets,
+      cast:arr(v.cast).map(c=>Object.fromEntries(CAST_KEYS.map(([k])=>[k,string(c[k])]))),
+      lore:arr(v.lore).map(x=>({name:string(x.name),keywords:string(x.keywords),text:string(x.text),platform:string(x.platform)||'투킷',limit:limit(x.limit,0)})),
+      imageBase:string(v.imageBase), imageNegative:string(v.imageNegative), assets:arr(v.assets).map(x=>({name:string(x.name),character:string(x.character),tags:string(x.tags),negative:string(x.negative),done:x.done===true})),
+      history:withHistory?arr(v.history).filter(x=>x.data&&typeof x.data==='object').filter((x,i,a)=>x.pinned||a.slice(0,i+1).filter(y=>!y.pinned).length<=20).map(x=>({pinned:x.pinned===true,label:string(x.label),time:string(x.time),data:{fields:obj(x.data.fields),skipped:obj(x.data.skipped),specs:obj(x.data.specs),studio:normalizeStudio(x.data.studio,false)}})):[]};
+  }
+  let db=null, draftTimer=null;
+  const KEY_COMMON="strawberry_v4_common";
+  let studio = normalizeStudio({});
+  function migrateItem(raw) {
+    if (!raw || typeof raw !== 'object') return raw;
+    const fields = { ...(raw.fields || {}) };
+    const skipped = { ...(raw.skipped || {}) };
+    Object.entries(V1_KEY_MAP).forEach(([oldK, newK]) => {
+      if (fields[oldK] && !fields[newK]) fields[newK] = fields[oldK];
+      if (skipped[oldK] && !skipped[newK]) skipped[newK] = true;
+    });
+    const str = v => typeof v === 'string' ? v : (typeof v === 'number' ? String(v) : '');
+    const specs = Object.fromEntries(Object.entries(obj(raw.specs)).map(([k, v]) => [k, str(v)]));
+    return { ...raw, id: typeof raw.id === 'string' ? raw.id : undefined, updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '',
+      fields: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, str(v)])),
+      skipped: Object.fromEntries(Object.entries(skipped).filter(([, v]) => v === true)),
+      specs, studio: normalizeStudio(raw.studio) };
+  }
+
+  function validItem(item) {
+    return item && typeof item === 'object' && !Array.isArray(item) && item.fields && typeof item.fields === 'object' && !Array.isArray(item.fields)
+      && (!item.id || typeof item.id === 'string') && (!item.updatedAt || typeof item.updatedAt === 'string');
+  }
+  // ===== App State =====
+  const storedLibrary = loadJSON(KEY_LIBRARY, []);
+  let library = Array.isArray(storedLibrary) ? storedLibrary.filter(validItem).map(migrateItem) : [];
+  let currentId = null;
+  let previewMode = 'ai';
+  let pendingOnly = false;
+
+  // ===== Helpers =====
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    if (db && [KEY_LIBRARY,KEY_DRAFT,KEY_COMMON].includes(key)) {queueWrite(key,value);return true;}
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      showToast('저장 공간이 부족해요. 백업을 권장합니다.');
+      return false;
+    }
+  }
+
+  function showToast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  function nowISO() {
+    return new Date().toISOString();
+  }
+
+  function formatTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const yy = String(d.getFullYear()).slice(2);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${yy}.${mm}.${dd} ${hh}:${mi}`;
+  }
+
+  function dateStamp() {
+    const d = new Date();
+    const yy = String(d.getFullYear()).slice(2);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yy}${mm}${dd}`;
+  }
+
+  function safeFilename(str) {
+    const cleaned = (str || '제목없음')
+      .trim()
+      .replace(/[\\/:*?"<>|]/g, '')
+      .replace(/\s+/g, '_')
+      .slice(0, 40);
+    return cleaned || '제목없음';
+  }
+
+  function genId() {
+    return 'char_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = b64.replace(/\s/g, '');
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ===== Form Read / Write =====
+  function getChipValue(group) {
+    const active = document.querySelector(`.chip-row[data-chip-group="${group}"] .chip.active`);
+    return active ? active.dataset.val : '';
+  }
+
+  function setChipValue(group, val) {
+    const chips = $$(`.chip-row[data-chip-group="${group}"] .chip`);
+    let matched = false;
+    chips.forEach(c => {
+      const isMatch = c.dataset.val === val;
+      c.classList.toggle('active', isMatch);
+      if (isMatch) matched = true;
+    });
+    if (!matched && chips.length) chips[0].classList.add('active');
+  }
+
+  function readFormData() {
+    const fields = {};
+    const skipped = {};
+    ALL_FIELDS.forEach(f => {
+      const input = $(`#f_${f.key}`);
+      fields[f.key] = input ? input.value.trim() : '';
+      const skipCb = document.querySelector(`input[data-skip="${f.key}"]`);
+      if (skipCb && skipCb.checked) skipped[f.key] = true;
+    });
+    return {
+      id: currentId,
+      specs: {
+        platform: getChipValue('platform'),
+        gender: getChipValue('gender'),
+        rating: getChipValue('rating'),
+        releaseType: getChipValue('releaseType'),
+      },
+      fields,
+      skipped,
+      studio: clone(studio),
+      updatedAt: nowISO(),
+    };
+  }
+
+  function applyFormData(rawData, id = null) {
+    const data = migrateItem(rawData || {});
+    currentId = id;
+    studio = normalizeStudio(data.studio);
+    renderStudio();
+    const specs = data.specs || {};
+    setChipValue('platform', specs.platform || '투킷');
+    setChipValue('gender', specs.gender || '성별 자유 (HL·BL)');
+    setChipValue('rating', specs.rating || '19금 (언세이프티)');
+    setChipValue('releaseType', specs.releaseType || '일반 공개');
+
+    const fields = data.fields || {};
+    const skipped = data.skipped || {};
+    ALL_FIELDS.forEach(f => {
+      const input = $(`#f_${f.key}`);
+      if (input) input.value = fields[f.key] || '';
+      const skipCb = document.querySelector(`input[data-skip="${f.key}"]`);
+      if (skipCb) skipCb.checked = Boolean(skipped[f.key]);
+    });
+
+    updateFieldStates();
+    updateStatusBanner();
+    renderV4();
+    setPendingOnly(false);
+    autoSaveDraft();
+  }
+
+  function resetForm(keepConfirm = false) {
+    if (keepConfirm) { confirmLeave().then(ok => { if (ok) resetForm(false); }); return; }
+    applyFormData({ specs: {}, fields: {}, skipped: {} }, null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('새 캐릭터 기획서를 열었어!');
+  }
+
+  // ===== UI State Updates =====
+  function updateFieldStates() {
+    let totalFilled = 0;
+    let totalSkipped = 0;
+
+    SECTIONS.forEach(sec => {
+      let secFilled = 0;
+      let secSkipped = 0;
+      sec.fields.forEach(f => {
+        const input = $(`#f_${f.key}`);
+        const badge = $(`#badge_${f.key}`);
+        const fieldEl = document.querySelector(`.field[data-field="${f.key}"]`);
+        const skipCb = document.querySelector(`input[data-skip="${f.key}"]`);
+        const isSkipped = Boolean(skipCb && skipCb.checked);
+        const rawVal = input ? input.value.trim() : '';
+        const val = rawVal.startsWith('[기획 가이드] ') ? '' : rawVal;
+
+        if (input) input.disabled = isSkipped;
+        if (fieldEl) {
+          fieldEl.classList.toggle('is-skipped', isSkipped);
+          fieldEl.classList.toggle('filtered-out', pendingOnly && (isSkipped || Boolean(val)));
+        }
+        if (isSkipped) { totalSkipped++; secSkipped++; }
+
+        if (badge) {
+          badge.className = 'field-badge';
+          if (isSkipped) {
+            badge.textContent = '안 씀';
+            badge.classList.add('state-skip');
+          } else if (val) {
+            badge.textContent = studio.extra.fieldStates[f.key]==='idea'?'아이디어':studio.extra.fieldStates[f.key]==='review'?'검토 중':'확정';
+            badge.classList.add(['idea','review'].includes(studio.extra.fieldStates[f.key])?'state-ai':'state-filled');
+          } else {
+            badge.textContent = 'AI 제안';
+            badge.classList.add('state-ai');
+          }
+        }
+
+        if (val && !isSkipped) {
+          secFilled++;
+          totalFilled++;
+        }
+      });
+
+      const secCountEl = $(`#secCount_${sec.id}`);
+      if (secCountEl) {
+        secCountEl.textContent = `${secFilled}/${sec.fields.length - secSkipped}`;
+        secCountEl.title = `작성 ${secFilled} · AI 제안 ${sec.fields.length-secFilled-secSkipped} · 제외 ${secSkipped}`;
+      }
+      const card = $(`#sec-${sec.id}`);
+      card.classList.toggle('filtered-out', pendingOnly && secFilled + secSkipped === sec.fields.length && !sec.includeSpecs);
+    });
+
+    const total = ALL_FIELDS.length;
+    $('#progressChip').textContent = `작성 ${totalFilled}/${total-totalSkipped}`;
+    $('#progressDetail').textContent = `AI 제안 ${total-totalFilled-totalSkipped} · 제외 ${totalSkipped}`;
+    $('#progressFill').style.width = `${totalFilled/total*100}%`;
+    $('#progressSkip').style.width = `${totalSkipped/total*100}%`;
+    $('.progress-track').setAttribute('aria-valuenow', totalFilled+totalSkipped);
+    $('.progress-track').setAttribute('aria-valuetext', `작성 ${totalFilled}, 제외 ${totalSkipped}, AI 제안 ${total-totalFilled-totalSkipped}`);
+  }
+
+  function updateStatusBanner() {
+    const banner = $('#statusBanner');
+    const pill = $('#statusPill');
+    const nameEl = $('#statusName');
+    const metaEl = $('#statusMeta');
+    const saveBtnLabel = $('#saveBtnLabel');
+    const saveAsNewBtn = $('#saveAsNewBtn');
+    const titleVal = $('#f_title').value.trim() || '제목 없음';
+
+    if (currentId) {
+      const saved = library.find(item => item.id === currentId);
+      banner.classList.add('editing');
+      pill.textContent = '수정 중';
+      nameEl.textContent = titleVal;
+      metaEl.textContent = saved ? `마지막 저장 ${formatTime(saved.updatedAt)}` : '수정 모드';
+      saveBtnLabel.textContent = '💾 수정 저장';
+      saveAsNewBtn.style.display = 'inline-block';
+    } else {
+      banner.classList.remove('editing');
+      pill.textContent = '새 기획서';
+      nameEl.textContent = titleVal;
+      metaEl.textContent = '자동 임시저장 켜짐';
+      saveBtnLabel.textContent = '💾 사이트 저장';
+      saveAsNewBtn.style.display = 'none';
+    }
+
+    $('#savedCountBadge').textContent = library.length;
+    if(typeof renderHome==='function' && $('#v4-home')?.dataset.ready) renderHome();
+  }
+
+  function autoSaveDraft() {
+    clearTimeout(draftTimer); setSaveStatus('임시저장 대기…');
+    draftTimer=setTimeout(flushDraft,400);
+  }
+  function flushDraft(){clearTimeout(draftTimer);draftTimer=null;const ok=saveJSON(KEY_DRAFT,readFormData());if(!db)setSaveStatus(ok?draftStatusText():'초안 저장 실패 · 백업 권장');}
+
+
+  function setPendingOnly(on) {
+    pendingOnly = on;
+    $('#pendingOnlyBtn').setAttribute('aria-pressed', String(on));
+    $('#pendingOnlyBtn').textContent = on ? '모든 항목 보기' : '빈칸만 보기';
+    if (on) SECTIONS.forEach(s => setSectionOpen(s.id, true));
+    updateFieldStates();
+  }
+  $('#pendingOnlyBtn').addEventListener('click', () => setPendingOnly(!pendingOnly));
+
+  // ===== Section Collapse Helpers =====
+  function setSectionOpen(secId, open) {
+    const body = $(`#body_${secId}`);
+    const chev = $(`#chev_${secId}`);
+    if (!body || !chev) return;
+    body.classList.toggle('collapsed', !open);
+    chev.textContent = open ? '접기 ▲' : '펼치기 ▼';
+    $(`[data-toggle-sec="${secId}"]`).setAttribute('aria-expanded', String(open));
+  }
+
+  // ===== Output Generation (3-State AI & Clean) =====
+  function formatFieldLine(label, value) {
+    if (value.includes('\n')) {
+      const indented = value.split('\n').map(l => '  ' + l).join('\n');
+      return `- **${label}**:\n${indented}`;
+    }
+    return `- **${label}**: ${value}`;
+  }
+
+  function buildOutput(mode = 'ai', data = readFormData()) {
+    const lines = [];
+    const specLine = [
+      data.specs.platform,
+      data.specs.gender,
+      data.specs.rating,
+      data.specs.releaseType
+    ].filter(Boolean).join(' / ');
+
+    if (mode === 'images') return imageOutput(data, true);
+    if (mode === 'review') lines.push('[AI 설정 검토 요청]', '- 확정 설정은 변경하지 말고 모순, 누락, 유저 사칭, 시간축, 관계 변화, 명령어 충돌, 상태창 규칙과 테스트 케이스를 검토해 줘.', '- 문제별 심각도·근거·수정 제안·재현 예시를 제시하고 미사용 항목은 제외해 줘.', '');
+    if (mode === 'final') lines.push('[AI 최종 프롬프트 제작 요청]', '- 확정 설정을 유지하고 미정 사항은 임의 확정하지 말고 별도 질문으로 정리해 줘.', '- 플랫폼별 작업 목표 글자 수를 준수해 메인 프롬프트, 로어북(키워드/본문), 시작 상황, 테스트 체크리스트를 분리해 줘.', '- 유저의 행동·대사·내면을 대신 결정하지 않도록 하고 설정 충돌·출력 규칙을 점검해 줘.', '');
+    if (mode === 'ai') {
+      lines.push('[AI 요청 지시]');
+      lines.push('- 확정 항목은 유지하고 [아이디어·미확정], [검토 중·미확정] 표시는 확정하지 말아 줘.');
+      lines.push(`- '${TEXT_AI_PENDING}' 칸만 확정 설정과 최근 6개월 여성향 트렌드에 맞춰 2~3가지 안으로 제안해 줘.`);
+      lines.push(`- '${TEXT_SKIPPED}' 칸은 건드리지 말고 넘어가 줘.`);
+      lines.push('- 최신 트렌드를 확인할 수 없으면 추정임을 명시해 줘. 플랫폼별 목표 분량을 참고해 메인 설정과 로어북을 구분해 줘. 프리셋의 [기획 가이드]는 확정 설정이 아닌 작성 질문이야.');
+      lines.push('');
+    }
+
+    SECTIONS.forEach((sec, idx) => {
+      const secLines = [];
+      if (sec.includeSpecs) {
+        secLines.push(`- **플랫폼 / 성별 / 등급 / 성격**: ${specLine}`);
+      }
+      sec.fields.forEach(f => {
+        const isSkipped = Boolean(data.skipped[f.key]);
+        const val = data.fields[f.key];
+        if (isSkipped) {
+          if (mode !== 'clean') secLines.push(`- **${f.label}**: ${TEXT_SKIPPED}`);
+        } else if (val && val.startsWith('[기획 가이드] ')) {
+          if (mode !== 'clean') secLines.push(formatFieldLine(f.label, TEXT_AI_PENDING+' '+val));
+        } else if (val) {
+          secLines.push(formatFieldLine(f.label, (["idea","review"].includes(data.studio?.extra?.fieldStates?.[f.key]) ? (data.studio.extra.fieldStates[f.key]==="idea"?"[아이디어·미확정] ":"[검토 중·미확정] ") : "")+val));
+        } else if (mode !== 'clean') {
+          secLines.push(`- **${f.label}**: ${TEXT_AI_PENDING}`);
+        }
+      });
+
+      if (secLines.length) {
+        if (idx > 0 && lines.length && lines[lines.length - 1] !== '') lines.push('');
+        lines.push(sec.heading);
+        secLines.forEach(l => lines.push(l));
+      }
+    });
+
+    lines.push(...studioOutput(data,mode));
+    lines.push(...extraPlanningLines(data));
+    return lines.join('\n').trim() + '\n';
+  }
+
+  // ===== Round-trip TXT Importer =====
+  function parseTxtToData(txt) {
+    const marker = '\n[STRAWBERRY_EDITABLE_V3]\n';
+    const at = txt.lastIndexOf(marker);
+    if (at >= 0) {
+      try { const raw = JSON.parse(txt.slice(at+marker.length)); if (validItem(raw)) return migrateItem(raw); } catch {}
+      return {specs:{}, fields:{}, skipped:{}};
+    }
+    const data = { specs: {}, fields: {}, skipped: {} };
+    const lines = txt.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+    let activeKey = null;
+    let buffer = [];
+
+    function flush() {
+      if (!activeKey) return;
+      const joined = buffer.join('\n').trim();
+      if (activeKey === '__specs__') {
+        const parts = joined.split('/').map(s => s.trim());
+        if (parts[0]) data.specs.platform = parts[0];
+        if (parts[1]) data.specs.gender = parts[1];
+        if (parts[2]) data.specs.rating = parts[2];
+        if (parts[3]) data.specs.releaseType = parts[3];
+      } else {
+        if (joined === TEXT_SKIPPED) {
+          data.skipped[activeKey] = true;
+          data.fields[activeKey] = '';
+        } else if (joined.startsWith(TEXT_AI_PENDING+' [기획 가이드] ')) {
+          data.fields[activeKey] = joined.slice(TEXT_AI_PENDING.length+1);
+        } else if (joined === TEXT_AI_PENDING) {
+          data.fields[activeKey] = '';
+        } else {
+          data.fields[activeKey] = joined;
+        }
+      }
+      activeKey = null;
+      buffer = [];
+    }
+
+    const fieldRe = /^-\s*\*\*(.+?)\*\*\s*:\s*(.*)$/;
+    const simpleRe = /^-\s*([^:]+?)\s*:\s*(.*)$/;
+
+    for (const rawLine of lines) {
+      if (/^# 6\. 추가 제작 설정/.test(rawLine)) { flush(); break; }
+      if (/^#\s+/.test(rawLine)) {
+        flush();
+        continue;
+      }
+      const m = rawLine.match(fieldRe) || rawLine.match(simpleRe);
+      if (m) {
+        const label = m[1].trim();
+        const rest = m[2];
+        if (label === '플랫폼 / 성별 / 등급 / 성격') {
+          flush();
+          activeKey = '__specs__';
+          if (rest) buffer.push(rest);
+          continue;
+        }
+        if (LABEL_TO_KEY[label]) {
+          flush();
+          activeKey = LABEL_TO_KEY[label];
+          if (rest) buffer.push(rest);
+          continue;
+        }
+      }
+      if (activeKey) {
+        buffer.push(rawLine.replace(/^  /, ''));
+      }
+    }
+    flush();
+    return data;
+  }
+
+  // ===== Clipboard & File Download =====
+  async function copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+        showToast(successMsg);
+      } catch {
+        showToast('복사에 실패했어. 미리보기에서 직접 복사해 줘!');
+      }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function downloadFile(content, filename, mime = 'text/plain;charset=utf-8') {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadCurrentTxt(mode = 'ai') {
+    const title = safeFilename($('#f_title').value);
+    const suffix = ({ai:'AI요청용',clean:'정리본',review:'설정검토',final:'프롬프트제작',images:'이미지기획'})[mode] || '정리본';
+    const filename = `캐릭터기획_${title}_${suffix}_${dateStamp()}.txt`;
+    downloadFile(buildOutput(mode), filename);
+    showToast(`${filename} 다운로드 완료!`);
+  }
+
+  // ===== Library CRUD =====
+  let savingLibrary = false;
+  async function saveToLibrary(asNew = false) {
+    if (savingLibrary) return false;
+    savingLibrary = true;
+    try {
+      const data = readFormData();
+      const fallbackTitle = data.fields.title
+        || (data.fields.charBasic ? data.fields.charBasic.split(/[\/\n]/)[0].trim() : '')
+        || `무제_${dateStamp()}`;
+      data.fields.title = data.fields.title || fallbackTitle;
+      $('#f_title').value = data.fields.title;
+      if (asNew && !data.fields.title.endsWith('(복사)')) {
+        data.fields.title = `${data.fields.title} (복사)`;
+      }
+      const targetId = !asNew && currentId ? currentId : null;
+      const newId = genId();
+      let mode = 'new';
+      const ok = await commitLibrary(latest => {
+        const idx = targetId ? latest.findIndex(item => item.id === targetId) : -1;
+        if (idx !== -1) {
+          mode = 'update';
+          data.id = targetId;
+          const old = latest[idx];
+          if (snapshotFingerprint(old) !== snapshotFingerprint(data)) {
+            const entry = snapshotOf(old, `${old.studio.version} · 이전 저장본`);
+            if (!data.studio.history.some(h=>snapshotFingerprint(h.data)===snapshotFingerprint(entry.data))) data.studio.history.unshift(entry);
+            data.studio.history = trimHistory(data.studio.history);
+          }
+          latest[idx] = data;
+          return latest;
+        }
+        data.id = newId;
+        return [data, ...latest];
+      }, [targetId || newId]);
+      if (!ok) return false;
+      $('#f_title').value = data.fields.title;
+      if (mode === 'update') { studio = normalizeStudio(data.studio); renderHistoryCount(); }
+      else currentId = newId;
+      updateFieldStates();
+      updateStatusBanner();
+      autoSaveDraft();
+      showToast(mode === 'update' ? `'${data.fields.title}' 수정 내용 저장 완료!` : `'${data.fields.title}' 보관함에 저장됐어!`);
+      return true;
+    } finally {
+      savingLibrary = false;
+    }
+  }
+
+  function renderLibrary() {
+    const listEl = $('#libraryList');
+    const q = ($('#librarySearch').value || '').trim().toLowerCase();
+
+    const filtered = library.filter(item => {
+      if (!q) return true;
+      const hay = [
+        item.fields?.title,
+        item.fields?.genre,
+        item.fields?.logline,
+        item.fields?.worldCore,
+        item.fields?.charBasic,
+        item.specs?.platform,
+        item.specs?.gender, item.studio?.stage, item.studio?.version, ...(item.studio?.cast || []).map(c=>c.name),
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state">${library.length ? '검색 결과가 없어.' : '아직 저장된 캐릭터가 없어!<br />하단 [💾 사이트 저장]을 누르면 여기에 차곡차곡 쌓여요.'}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = '';
+    filtered.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'saved-item' + (item.id === currentId ? ' is-current' : '');
+
+      const title = item.fields?.title || '제목 없음';
+      const preview = item.fields?.logline || item.fields?.worldCore || item.fields?.charBasic || '아직 작성된 설명이 없습니다.';
+      const tags = [item.specs?.platform, item.specs?.gender, item.specs?.rating, item.studio?.stage, item.studio?.version].filter(Boolean);
+
+      card.innerHTML = `
+        <div class="saved-top">
+          <div class="saved-title">${escapeHtml(title)}${item.id === currentId ? ' · 편집 중' : ''}</div>
+          <div class="saved-time">${formatTime(item.updatedAt)}</div>
+        </div>
+        <div class="saved-tags">
+          ${tags.map(t => `<span class="saved-tag">${escapeHtml(t)}</span>`).join('')}
+        </div>
+        <div class="saved-preview">${escapeHtml(preview)}</div>
+        <div class="saved-actions">
+          <button class="btn sm primary" data-act="edit" data-id="${escapeHtml(item.id)}">✏️ 불러와 수정</button>
+          <button class="btn sm" data-act="dup" data-id="${escapeHtml(item.id)}">복제</button>
+          <button class="btn sm" data-act="txt" data-id="${escapeHtml(item.id)}">TXT</button>
+          <button class="btn sm danger" data-act="del" data-id="${escapeHtml(item.id)}">삭제</button>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+  }
+
+  // ===== GitHub Private Repo Sync =====
+  function getCloudConfig() {
+    const cfg=loadJSON(KEY_CLOUD,{owner:'',repo:'',path:'characters.json',token:''});
+    try {return {...cfg,token:sessionStorage.getItem(KEY_CLOUD+'_session')||cfg.token||''};}catch{return cfg;}
+
+  }
+
+  function updateCloudDot() {
+    const cfg = getCloudConfig();
+    $('#cloudDot').classList.toggle('connected', Boolean(cfg.owner && cfg.repo && cfg.token));
+  }
+
+  function fillCloudModal() {
+    const cfg = getCloudConfig();
+    $('#gh_owner').value = cfg.owner || '';
+    $('#gh_repo').value = cfg.repo || '';
+    $('#gh_path').value = cfg.path || 'characters.json';
+    $('#gh_token').value = cfg.token || '';
+    $('#rememberToken').checked=Boolean(loadJSON(KEY_CLOUD,{}).token);
+    $('#cloudStatusText').textContent = (cfg.owner && cfg.repo && cfg.token)
+      ? `연결됨: ${cfg.owner}/${cfg.repo} (${cfg.path || 'characters.json'})`
+      : '아직 연결된 저장소가 없습니다.';
+  }
+
+  function saveCloudConfigFromModal() {
+    const cfg = {
+      owner: $('#gh_owner').value.trim(),
+      repo: $('#gh_repo').value.trim(),
+      path: $('#gh_path').value.trim() || 'characters.json',
+      token: $('#gh_token').value.trim(),
+    };
+    const remember=$('#rememberToken').checked;
+    try{sessionStorage.setItem(KEY_CLOUD+'_session',cfg.token);}catch{}
+    saveJSON(KEY_CLOUD,{...cfg,token:remember?cfg.token:''});
+    updateCloudDot();
+    fillCloudModal();
+    return cfg;
+  }
+
+  async function cloudPull() {
+    const cfg = saveCloudConfigFromModal();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      showToast('아이디, 저장소 이름, 토큰을 모두 입력해 줘!');
+      return;
+    }
+    $('#cloudStatusText').textContent = 'GitHub에서 불러오는 중...';
+    try {
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+        }
+      });
+      if (res.status === 404) {
+        $('#cloudStatusText').textContent = '저장소에 아직 파일이 없어요. 먼저 [클라우드 저장]을 눌러 첫 파일을 만들어 주세요!';
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const remoteList = JSON.parse(base64ToUtf8(json.content));
+      if (!Array.isArray(remoteList) || !remoteList.every(x => validItem(x) && x.id)) throw new Error('형식 오류');
+
+      const remoteItems=remoteList.map(migrateItem);
+      if (!await commitLibrary(latest=>mergeProjects(latest,remoteItems), remoteItems.map(x=>x.id))) throw new Error('기기 저장 실패');
+      updateStatusBanner();
+      $('#cloudStatusText').textContent = `불러오기 완료! 총 ${library.length}개 캐릭터가 동기화됐어요.`;
+      showToast(`클라우드 동기화 완료 (${library.length}개)`);
+    } catch (err) {
+      $('#cloudStatusText').textContent = `불러오기 실패: ${err.message} (저장소 이름·토큰 권한을 확인해 줘)`;
+    }
+  }
+
+  async function cloudPush() {
+    const cfg = saveCloudConfigFromModal();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      showToast('아이디, 저장소 이름, 토큰을 모두 입력해 줘!');
+      return;
+    }
+    $('#cloudStatusText').textContent = 'GitHub 비공개 저장소에 저장 중...';
+    try {
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
+      let sha, merged=await readLatestLibrary();
+      const checkRes=await fetch(url,{headers:{Authorization:`Bearer ${cfg.token}`,Accept:'application/vnd.github+json'}});
+      if(checkRes.ok){const existing=await checkRes.json();sha=existing.sha;const remote=JSON.parse(base64ToUtf8(existing.content));if(!Array.isArray(remote)||!remote.every(x=>validItem(x)&&x.id))throw new Error('기존 파일 형식 오류');merged=mergeProjects(merged,remote.map(migrateItem));}
+      else if(checkRes.status!==404)throw new Error(`HTTP ${checkRes.status}`);
+      const payload = {
+        message: `Update characters (${library.length} items) - ${formatTime(nowISO())}`,
+        content: utf8ToBase64(JSON.stringify(merged, null, 2)),
+      };
+      if (sha) payload.sha = sha;
+
+      const putRes = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+      if(!await commitLibrary(latest=>mergeProjects(latest,merged), merged.map(x=>x.id)))throw new Error('GitHub에는 저장됐지만 기기 저장 실패');
+      updateStatusBanner();
+      $('#cloudStatusText').textContent = `클라우드 저장 완료! (${library.length}개 · ${formatTime(nowISO())})`;
+      showToast('GitHub 비공개 저장소에 저장 완료!');
+    } catch (err) {
+      $('#cloudStatusText').textContent = `저장 실패: ${err.message} (Fine-grained 토큰에 Contents Read/Write 권한 필요)`;
+    }
+  }
+
+  // ===== Modal Controls =====
+  function openModal(id) { $(`#${id}`).classList.add('open'); }
+  function closeModal(id) { $(`#${id}`).classList.remove('open'); }
+
+  // ===== Event Bindings =====
+  // Quick jump pills: also auto-expand target section
+  $$('.jump-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const href = pill.getAttribute('href');
+      if (href.startsWith('#sec-')) setSectionOpen(href.replace('#sec-', ''), true);
+    });
+  });
+
+  // Section header accordion toggle
+  $$('[data-toggle-sec]').forEach(hdr => {
+    hdr.setAttribute('role', 'button');
+    hdr.tabIndex = 0;
+    hdr.setAttribute('aria-controls', `body_${hdr.dataset.toggleSec}`);
+    hdr.setAttribute('aria-expanded', String(!$(`#body_${hdr.dataset.toggleSec}`).classList.contains('collapsed')));
+    hdr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hdr.click(); } });
+    hdr.addEventListener('click', () => {
+      const secId = hdr.dataset.toggleSec;
+      const body = $(`#body_${secId}`);
+      setSectionOpen(secId, body.classList.contains('collapsed'));
+    });
+  });
+
+  $('#expandAllBtn').addEventListener('click', () => {
+    SECTIONS.forEach(s => setSectionOpen(s.id, true));
+  });
+  $('#collapseAllBtn').addEventListener('click', () => {
+    SECTIONS.forEach(s => setSectionOpen(s.id, false));
+  });
+
+  // Bulk section skip toggle
+  $$('[data-skip-sec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const secId = btn.dataset.skipSec;
+      const body = $(`#body_${secId}`);
+      const cbs = Array.from(body.querySelectorAll('input[data-skip]'));
+      if (!cbs.length) return;
+      const allChecked = cbs.every(cb => cb.checked);
+      cbs.forEach(cb => { cb.checked = !allChecked; });
+      updateFieldStates();
+      autoSaveDraft();
+      showToast(allChecked ? '안 씀 체크를 해제했어.' : '이 섹션 선택칸을 모두 [안 씀] 처리했어.');
+    });
+  });
+
+  // Chip toggles
+  $$('.chip-row').forEach(row => {
+    row.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      autoSaveDraft();
+    });
+  });
+
+  // Field inputs & skip checkboxes
+  ALL_FIELDS.forEach(f => {
+    const input = $(`#f_${f.key}`);
+    if (input) {
+      input.addEventListener('input', () => {
+        updateFieldStates();
+        if (f.key === 'title') updateStatusBanner();
+        autoSaveDraft();
+      });
+    }
+    const skipCb = document.querySelector(`input[data-skip="${f.key}"]`);
+    if (skipCb) {
+      skipCb.addEventListener('change', () => {
+        updateFieldStates();
+        autoSaveDraft();
+      });
+    }
+  });
+
+  // Bottom & Status actions
+  $('#saveBtn').addEventListener('click', () => saveToLibrary(false));
+  $('#saveAsNewBtn').addEventListener('click', () => saveToLibrary(true));
+  $('#newDraftBtn').addEventListener('click', () => resetForm(true));
+  $('#clearFormBtn').addEventListener('click', () => resetForm(true));
+
+  $('#copyAiBtn').addEventListener('click', () => {
+    copyText(buildOutput('ai'), '🤖 AI 살 붙이기용 텍스트 복사 완료!');
+  });
+  $('#copyCleanBtn').addEventListener('click', () => {
+    copyText(buildOutput('clean'), '📄 완성 기획서 정리본 복사 완료!');
+  });
+
+  // Preview Modal
+  function refreshPreview() {
+    const output = buildOutput(previewMode);
+    $('#previewContent').textContent = output;
+    $('#previewStats').textContent = `공백 포함 ${Array.from(output.trimEnd()).length.toLocaleString('ko-KR')}자 · AI 전달용 출력 분량 (플랫폼별 본문 한도와 별개)`;
+    for (const [id,mode] of [['Ai','ai'],['Clean','clean'],['Review','review'],['Final','final'],['Images','images']]) $('#tabPreview'+id).classList.toggle('primary', previewMode===mode);
+  }
+  $('#openPreviewBtn').addEventListener('click', () => { refreshPreview(); openModal('previewModal'); });
+  $('#tabPreviewAi').addEventListener('click', () => { previewMode = 'ai'; refreshPreview(); });
+  $('#tabPreviewClean').addEventListener('click', () => { previewMode = 'clean'; refreshPreview(); });
+  for (const [id,mode] of [['Review','review'],['Final','final'],['Images','images']]) $('#tabPreview'+id).addEventListener('click',()=>{previewMode=mode;refreshPreview();});
+  $('#exportPreviewBtn').addEventListener('click',()=>{closeModal('exportModal');refreshPreview();openModal('previewModal');});
+  $('#dlEditableBtn').addEventListener('click',()=>{const data=readFormData(); downloadFile(buildOutput('clean',data)+'\n[STRAWBERRY_EDITABLE_V3]\n'+JSON.stringify(data,null,2),`캐릭터기획_${safeFilename(data.fields.title)}_편집용_${dateStamp()}.txt`);});
+  $('#previewCopyBtn').addEventListener('click', () => {
+    copyText(buildOutput(previewMode), '📋 선택한 텍스트 복사 완료!');
+  });
+  $('#previewDlBtn').addEventListener('click', () => downloadCurrentTxt(previewMode));
+
+  // Library Modal
+  $('#openLibraryBtn').addEventListener('click', () => { renderLibrary(); openModal('libraryModal'); });
+  $('#librarySearch').addEventListener('input', renderLibrary);
+  $('#libNewBtn').addEventListener('click', () => { closeModal('libraryModal'); resetForm(true); });
+
+  $('#libraryList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const id = btn.dataset.id;
+    const item = library.find(x => x.id === id);
+    if (!item) return;
+
+    if (act === 'edit') {
+      confirmLeave().then(ok => {
+        if (!ok) return;
+        const target = library.find(x => x.id === id) || item;
+        applyFormData(target, target.id);
+        closeModal('libraryModal');
+        showTab('plan');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`'${target.fields?.title || '제목 없음'}' 수정 모드로 열었어!`);
+      });
+    } else if (act === 'dup') {
+      const copy = JSON.parse(JSON.stringify(item));
+      copy.id = genId();
+      copy.fields.title = (copy.fields.title || '무제') + ' (복사)';
+      copy.updatedAt = nowISO();
+      commitLibrary(latest => [copy, ...latest], [copy.id]).then(ok => {
+        if (!ok) return;
+        updateStatusBanner();
+        renderLibrary();
+        showToast('복제 완료!');
+      });
+    } else if (act === 'txt') {
+      downloadFile(buildOutput('ai',migrateItem(item)), `캐릭터기획_${safeFilename(item.fields?.title)}_AI요청용_${dateStamp()}.txt`);
+    } else if (act === 'del') {
+      if (!confirm(`'${item.fields?.title || '제목 없음'}' 기획서를 삭제할까?`)) return;
+      commitLibrary(latest => latest.filter(x => x.id !== id), [id]).then(ok => {
+        if (!ok) return;
+        if (currentId === id) currentId = null;
+        autoSaveDraft();
+        updateStatusBanner();
+        renderLibrary();
+        showToast('삭제됐어.');
+      });
+    }
+  });
+
+  // Export Modal
+  $('#openExportBtn').addEventListener('click', () => openModal('exportModal'));
+  $('#dlAiTxtBtn').addEventListener('click', () => downloadCurrentTxt('ai'));
+  $('#dlCleanTxtBtn').addEventListener('click', () => downloadCurrentTxt('clean'));
+
+  function exportAllJson() {
+    const filename = `캐릭터보관함_전체백업_${dateStamp()}.json`;
+    downloadFile(JSON.stringify(library, null, 2), filename, 'application/json;charset=utf-8');
+    showToast(`전체 백업(${library.length}개) 다운로드 완료!`);
+  }
+  $('#exportAllJsonBtn').addEventListener('click', exportAllJson);
+  $('#dlJsonBtn2').addEventListener('click', exportAllJson);
+
+  // Import TXT & JSON
+  $('#importTxtBtn').addEventListener('click', () => $('#txtFileInput').click());
+  $('#importTxtFromLibBtn').addEventListener('click', () => $('#txtFileInput').click());
+  $('#importJsonBtn').addEventListener('click', () => $('#jsonFileInput').click());
+  $('#importJsonBtn2').addEventListener('click', () => $('#jsonFileInput').click());
+
+  $('#txtFileInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseTxtToData(String(reader.result || ''));
+      if (!Object.keys(parsed.fields).length && !Object.keys(parsed.specs).length && !Object.keys(parsed.skipped).length) {
+        showToast('빌더 양식의 항목을 찾지 못했어. 기존 기획서는 유지했어.'); return;
+      }
+      confirmLeave().then(ok => {
+        if (!ok) return;
+        applyFormData(parsed, null);
+        SECTIONS.forEach(s => setSectionOpen(s.id, true));
+        closeModal('exportModal');
+        closeModal('libraryModal');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('TXT 파일을 불러왔어! 수정 후 [사이트 저장] 눌러 줘.');
+      });
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  $('#jsonFileInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(String(reader.result || '[]'));
+        if (!Array.isArray(imported) || !imported.every(validItem)) throw new Error('형식 오류');
+        const items = imported.map(migrateItem).map(item => ({ ...item, id: item.id || genId() }));
+        commitLibrary(latest => {
+          const map = new Map();
+          latest.forEach(item => map.set(item.id, item));
+          items.forEach(item => {
+            const old = map.get(item.id);
+            if (!old || (item.updatedAt || '') > (old.updatedAt || '')) map.set(item.id, item);
+          });
+          return Array.from(map.values()).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+        }, items.map(x => x.id)).then(ok => {
+          if (!ok) return;
+          updateStatusBanner();
+          renderLibrary();
+          closeModal('exportModal');
+          showToast(`JSON 복원 완료! (총 ${library.length}개)`);
+        });
+      } catch {
+        showToast('올바른 백업 JSON 파일이 아니야.');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  // Cloud Modal
+  $('#openCloudBtn').addEventListener('click', () => { fillCloudModal(); openModal('cloudModal'); });
+  $('#saveCloudConfigBtn').addEventListener('click', () => { saveCloudConfigFromModal(); showToast('GitHub 연결 설정을 저장했어!'); });
+  $('#clearCloudBtn').addEventListener('click', () => {
+    if (!confirm('이 기기에 저장된 GitHub 연결 정보와 토큰을 지울까?')) return;
+    localStorage.removeItem(KEY_CLOUD);
+    try{sessionStorage.removeItem(KEY_CLOUD+"_session");}catch{}
+    updateCloudDot();
+    fillCloudModal();
+    showToast('연결 정보를 삭제했어.');
+  });
+  $('#cloudPullBtn').addEventListener('click', cloudPull);
+  $('#cloudPushBtn').addEventListener('click', cloudPush);
+
+  // Modal Close
+  $$('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
+  $$('.overlay').forEach(ov => ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); }));
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.overlay.open').forEach(ov => closeModal(ov.id)); });
+
+  // Theme Toggle
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    $('#themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem(KEY_THEME, theme); } catch {}
+  }
+  let savedTheme = 'light';
+  try { if (localStorage.getItem(KEY_THEME) === 'dark') savedTheme = 'dark'; } catch {}
+  applyTheme(savedTheme);
+  $('#themeBtn').addEventListener('click', () => {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // ===== Studio 3.0: project workflow, multi-character, prompt and asset tools =====
+  const PRESETS = {
+    sentinel:['센티넬·가이드버스','능력자와 가이드의 사회적 지위, 능력 대가, 적합도와 가이딩 규칙','파트너 배정, 사건, 적합도 등 만남을 강제하는 외부 상황','능력과 한계, 일상적 부작용','업무 관계와 감정적 신뢰의 변화'],
+    modern:['현대 로맨스','직업, 생활권, 시대와 현실적 제약','재회, 계약, 오해 등 첫 만남의 사건','직업적 강점과 현실적인 약점','사회적 관계와 사적인 감정의 차이'],
+    omega:['오메가버스','세계관의 사회 제도, 형질 규칙, 개인의 선택권','형질 또는 사회적 편견과 관련한 사건','형질과 무관한 개인적 능력 및 약점','서로의 선택권과 신뢰에 기반한 변화'],
+    fantasy:['로맨스 판타지','국가, 계급, 마법의 원리와 정치 세력','연회, 의뢰, 마법 사건 등 도입부','마법 또는 검술의 조건과 대가','신분 차이와 이해관계가 변화하는 과정'],
+    rival:['혐관·라이벌','경쟁하는 조직이나 목표, 대립의 이유','공동 목표로 협력해야 하는 사건','상대와 다른 강점과 치명적인 허점','경쟁, 인정, 신뢰를 쌓는 조건'],
+    daily:['힐링·일상','동네, 직장, 가게 등 반복 방문할 장소','소소하지만 기억에 남는 첫 사건','생활 특기와 인간적인 약점','반복되는 일상에서 천천히 쌓이는 친밀감'],
+    mystery:['미스터리·스릴러','사건의 배경, 조사 규칙, 관련 조직','사라진 사람, 의문의 메시지 등 핵심 단서','조사 능력과 정보의 한계','의심과 협력, 진실을 알게 되는 조건'],
+    multi:['다공략·역하렘','공통 무대와 여러 인물이 만나는 이유','여러 인물의 목표가 교차하는 사건','각 인물의 차별화된 능력과 약점','개별 루트와 공통 사건, 인물 간 정보 차이']
+  };
+  const countChars = s => Array.from(s || '').length;
+  const snapshotFingerprint = data => JSON.stringify({fields:obj(data.fields),skipped:obj(data.skipped),specs:obj(data.specs),studio:normalizeStudio(data.studio,false)});
+  function snapshotOf(data,label) {return {label,time:nowISO(),data:JSON.parse(snapshotFingerprint(data))};}
+  function renderHistoryCount(){ $('#historyCount').textContent=studio.history.length; }
+  function renderStages(){ $('#studioStages').innerHTML=STAGES.map((stage,i)=>`<button type="button" class="stage-btn ${stage===studio.stage?'active':i<STAGES.indexOf(studio.stage)?'done':''}" data-stage="${stage}" aria-pressed="${stage===studio.stage}">${i+1}. ${stage}</button>`).join(''); }
+  function studioChanged(){autoSaveDraft();}
+  function renderStudio(){
+    renderStages(); $('#studioVersion').value=studio.version; $('#presetSelect').value=PRESETS[studio.preset]?studio.preset:'';
+    $('#presetHint').textContent=studio.preset&&PRESETS[studio.preset]?`최근 적용: ${PRESETS[studio.preset][0]}`:'';
+    $('#imageBase').value=studio.imageBase; $('#imageNegative').value=studio.imageNegative;
+    renderHistoryCount(); renderCast(); renderBudgets(); renderLore(); renderAssets();
+  }
+  function inputMarkup(k,label,value,area=true){return `<label>${escapeHtml(label)}${area?`<textarea data-prop="${k}">${escapeHtml(value)}</textarea>`:`<input type="text" data-prop="${k}" value="${escapeHtml(value)}">`}</label>`;}
+  function renderCast(){
+    $('#castList').innerHTML=studio.cast.length?studio.cast.map((c,i)=>`<div class="studio-entry" data-index="${i}"><div class="studio-entry-head"><h3 data-entry-title>공략 ${i+2} · ${escapeHtml(c.name||'이름 미정')}</h3><button class="btn danger sm" data-remove>삭제</button></div>${inputMarkup('name','이름',c.name,false)}<details ${i===studio.cast.length-1?'open':''}><summary>인물 상세 설정</summary><div class="studio-grid">${CAST_KEYS.slice(1).map(([k,l])=>inputMarkup(k,l,c[k])).join('')}</div></details></div>`).join(''):'<p class="studio-empty">추가 인물이 없다면 그대로 두면 돼요. 메인 캐릭터는 2번 섹션에 작성해요.</p>';
+  }
+  function budgetCount(el,text,max){ const n=countChars(text); el.textContent=max?`${n.toLocaleString()} / ${max.toLocaleString()}자 · ${n>max?`${(n-max).toLocaleString()}자 초과`:`${(max-n).toLocaleString()}자 남음`}`:`${n.toLocaleString()}자 · 목표 한도 미설정`;el.classList.toggle('over',Boolean(max&&n>max)); }
+  function renderBudgets(){
+    $('#budgetList').innerHTML=PLATFORMS.map((p,i)=>{const b=studio.budgets[p];return `<div class="studio-counter-card" data-platform="${p}"><div class="studio-entry-head"><h3>${p}</h3><button class="btn sm" data-copy-budget>본문 복사</button></div><label>메인 목표 글자 수 (0 = 제한 없음)<input type="number" min="0" max="1000000" step="1" data-prop="limit" value="${b.limit}"></label><label>실제 메인 프롬프트<textarea data-prop="text" placeholder="AI가 제작한 프롬프트를 붙여 넣어 관리해요.">${escapeHtml(b.text)}</textarea></label><div class="studio-count" data-counter></div></div>`;}).join('');
+    $$('#budgetList [data-platform]').forEach(el=>{const b=studio.budgets[el.dataset.platform];budgetCount(el.querySelector('[data-counter]'),b.text,b.limit);});
+  }
+  function renderLore(){
+    $('#loreList').innerHTML=studio.lore.length?studio.lore.map((x,i)=>`<div class="studio-entry" data-index="${i}"><div class="studio-entry-head"><h3 data-entry-title>슬롯 ${i+1} · ${escapeHtml(x.name||'제목 미정')}</h3><div class="studio-row"><button class="btn sm" data-copy-lore>본문 복사</button><button class="btn sm danger" data-remove>삭제</button></div></div><div class="studio-grid">${inputMarkup('name','로어북 제목',x.name,false)}${inputMarkup('keywords','트리거 키워드',x.keywords,false)}<label>플랫폼<select data-prop="platform">${platformOptions(x.platform)}</select></label><label>슬롯 목표 글자 수 (0 = 제한 없음)<input type="number" data-prop="limit" min="0" max="1000000" value="${x.limit}"></label></div>${inputMarkup('text','로어북 본문',x.text)}<div class="studio-count" data-counter></div></div>`).join(''):'<p class="studio-empty">로어북 본문과 키워드를 따로 보관할 수 있어요.</p>';
+    $$('#loreList [data-index]').forEach(el=>{const x=studio.lore[Number(el.dataset.index)];budgetCount(el.querySelector('[data-counter]'),x.text,x.limit);});
+  }
+  function updateAssetCount(){ $('#assetCount').textContent=`완료 ${studio.assets.filter(a=>a.done).length}/${studio.assets.length}`; }
+  function renderAssets(){
+    $('#assetList').innerHTML=studio.assets.length?studio.assets.map((x,i)=>`<div class="studio-entry" data-index="${i}"><div class="studio-entry-head"><h3 data-entry-title>컷 ${i+1} · ${escapeHtml(x.name||'제목 미정')}</h3><div class="studio-row"><button class="btn sm" data-copy-asset>태그 복사</button><button class="btn sm danger" data-remove>삭제</button></div></div><div class="studio-grid">${inputMarkup('name','장면 / 에셋 이름',x.name,false)}${inputMarkup('character','대상 캐릭터',x.character,false)}${inputMarkup('tags','장면별 긍정 태그',x.tags)}${inputMarkup('negative','장면별 네거티브 태그',x.negative)}</div><label class="studio-check"><input type="checkbox" data-prop="done" ${x.done?'checked':''}>제작 완료</label></div>`).join(''):'<p class="studio-empty">표지, 기본 스탠딩, 표정, 사건 장면 등 필요한 컷을 추가해요.</p>';
+    updateAssetCount();
+  }
+  function assetText(st,a){const fixed=st.extra?.charTags?.find(t=>t.name.trim()===a.character.trim()&&t.name.trim());return `긍정 태그: ${[st.imageBase,fixed?.tags||'',a.tags].filter(v=>v.trim()).join(', ')}\n네거티브 태그: ${[st.imageNegative,fixed?.negative||'',a.negative].filter(v=>v.trim()).join(', ')}`;}
+  function imageOutput(data,ai=false){ const st=normalizeStudio(data.studio,false);const lines=[];
+    if(ai) lines.push('[AI 이미지 기획 요청]','확정 외형을 유지하고 캐릭터별 일관된 공통 태그와 장면별 태그를 구분해 줘. 기존 태그와 제작 완료 컷은 임의 수정하지 말고, 필요한 추가 컷과 구도만 별도 제안해 줘.','');
+    lines.push(`작품: ${data.fields.title||'미정'}`,`메인 외형: ${data.skipped?.charAppearance?'미사용':data.fields.charAppearance||'미정'}`);
+    st.cast.forEach(c=>lines.push(`추가 인물: ${c.name||'미정'} / 외형: ${c.appearance||'미정'}`));
+    if(!data.skipped?.visuals && data.fields.visuals) lines.push(`비주얼 메모: ${data.fields.visuals}`);
+    lines.push(`공통 긍정 태그: ${st.imageBase||'미정'}`,`공통 네거티브 태그: ${st.imageNegative||'미정'}`,'');
+    st.assets.forEach((a,i)=>lines.push(`## 컷 ${i+1}. ${a.name||'미정'} (${a.done?'완료':'미완료'})`,`대상: ${a.character||'미정'}`,assetText(st,a),''));
+    return lines.join('\n').trim()+'\n'; }
+  function studioOutput(data,mode){const st=normalizeStudio(data.studio,false), lines=['','# 6. 추가 제작 설정',`- 제작 단계 / 버전: ${st.stage} / ${st.version}`];
+    if(st.cast.length) {lines.push('','## 추가 공략 캐릭터');st.cast.forEach((c,i)=>{lines.push(`### 인물 ${i+2}`);CAST_KEYS.forEach(([k,label])=>{if(c[k])lines.push(formatFieldLine(label,c[k]));else if(mode!=='clean')lines.push(`- **${label}**: ${TEXT_AI_PENDING}`);});});}
+    const platforms=data.specs?.platform==='투킷·베이비챗 겸용'?['투킷','베이비챗']:PLATFORMS.includes(data.specs?.platform)?[data.specs.platform]:PLATFORMS;
+    lines.push('','## 플랫폼별 메인 프롬프트 목표');
+    PLATFORMS.filter(p=>platforms.includes(p)||st.budgets[p].text).forEach(p=>{const b=st.budgets[p];lines.push(`- ${p}: ${b.limit?`${b.limit}자 목표`:'목표 한도 미설정'} (공식 제한 아님)`);if(b.text)lines.push(formatFieldLine(`${p} 현재 프롬프트`,b.text));});
+    if(st.lore.length){lines.push('','## 로어북 슬롯');st.lore.forEach((x,i)=>lines.push(`### ${i+1}. ${x.name||'미정'} (${x.platform})`,`- 키워드: ${x.keywords||'미정'}`,`- 목표: ${x.limit?`${x.limit}자`:'미설정'}`,formatFieldLine('본문',x.text||(mode==='clean'?'미작성':TEXT_AI_PENDING))));}
+    if(st.imageBase||st.imageNegative||st.assets.length){lines.push('','## 이미지 제작 메모',`- 공통 긍정: ${st.imageBase||'미정'}`,`- 공통 네거티브: ${st.imageNegative||'미정'}`);st.assets.forEach((a,i)=>lines.push(`### 컷 ${i+1}. ${a.name||'미정'} (${a.done?'완료':'미완료'})`,`- 대상: ${a.character||'미정'}`,assetText(st,a)));}
+    return lines;
+  }
+  function renderHistory(){ $('#versionList').innerHTML=studio.history.length?studio.history.map((h,i)=>`<div class="studio-entry"><div class="studio-entry-head"><h3>${escapeHtml(h.label||'버전 기록')}</h3><span class="saved-time">${formatTime(h.time)}</span></div><p class="studio-note">${escapeHtml(h.data.fields?.title||'제목 없음')} · ${escapeHtml(h.data.studio.stage)} · ${h.data.studio.cast.length+1}명</p><div class="studio-row"><button class="btn sm primary" data-restore="${i}">편집 화면으로 복원</button><button class="btn sm" data-pin="${i}">${h.pinned?'★ 고정 해제':'☆ 고정'}</button><button class="btn sm" data-compare="${i}">현재와 비교</button><button class="btn sm" data-history-download="${i}">TXT</button><button class="btn sm danger" data-history-delete="${i}">삭제</button></div></div>`).join(''):'<p class="studio-empty">아직 기록이 없어요. 버전 기록 버튼을 눌러 스냅샷을 남겨요.</p>'; }
+  $('#studioStages').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;studio.stage=b.dataset.stage;renderStages();studioChanged();});
+  $('#studioVersion').addEventListener('input',e=>{studio.version=e.target.value;studioChanged();});
+  $('#applyPresetBtn').addEventListener('click',()=>{const key=$('#presetSelect').value,p=PRESETS[key];if(!p){showToast('장르를 먼저 선택해 줘!');return;}const fields={genre:p[0],worldCore:p[1],openingHook:p[2],charAbility:p[3],relStages:p[4]};let n=0;for(const [k,v] of Object.entries(fields)){const el=$('#f_'+k);if(el&&!el.value.trim()&&!el.disabled){el.value=k==='genre'?v:'[기획 가이드] '+v;n++;}}studio.preset=key;$('#presetHint').textContent=`${p[0]} · 빈칸 ${n}개 적용`;updateFieldStates();studioChanged();showToast(`프리셋 적용 완료 (${n}개)`);});
+  $('#snapshotBtn').addEventListener('click',()=>{const data=readFormData();const label=(studio.version.trim()||'v1.0')+' · 수동 기록';studio.history.unshift(snapshotOf(data,label));studio.history=trimHistory(studio.history);renderHistoryCount();studioChanged();showToast('현재 상태를 버전 기록에 추가했어. 보관함에도 저장해 줘!');});
+  $('#historyBtn').addEventListener('click',()=>{renderHistory();openModal('historyModal');});
+  $('#versionList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.restore??b.dataset.historyDownload??b.dataset.historyDelete??b.dataset.pin??b.dataset.compare);const h=studio.history[i];if(!h)return;
+    if(b.hasAttribute("data-pin")){h.pinned=!h.pinned;studio.history=trimHistory(studio.history);renderHistory();renderHistoryCount();studioChanged();}
+    if(b.hasAttribute("data-compare"))showDiff(h.data,readFormData());
+    if(b.hasAttribute('data-restore')){if(!confirm('현재 편집 내용을 이전 버전으로 바꿀까? 현재 상태도 버전 기록에 남겨요.'))return;const history=trimHistory([snapshotOf(readFormData(),`${studio.version} · 복원 직전`),...studio.history]);const restored=clone(h.data);restored.studio.history=history;applyFormData(restored,currentId);closeModal('historyModal');showToast('이전 버전을 편집 화면에 복원했어. 저장을 누르면 반영돼!');}
+    if(b.hasAttribute('data-history-download')){const d=clone(h.data);downloadFile(buildOutput('clean',d)+'\n[STRAWBERRY_EDITABLE_V3]\n'+JSON.stringify(d,null,2),`버전_${safeFilename(h.label)}_${dateStamp()}.txt`);}
+    if(b.hasAttribute('data-history-delete')&&confirm('이 버전 기록을 삭제할까?')){studio.history.splice(i,1);renderHistory();renderHistoryCount();studioChanged();}
+  });
+  $('#addCastBtn').addEventListener('click',()=>{studio.cast.push(Object.fromEntries(CAST_KEYS.map(([k])=>[k,''])));renderCast();studioChanged();$('#castList [data-index]:last-child input')?.focus();});
+  $('#addLoreBtn').addEventListener('click',()=>{const p=getChipValue('platform');studio.lore.push({name:'',keywords:'',text:'',platform:PLATFORMS.includes(p)?p:'투킷',limit:0});renderLore();studioChanged();$('#loreList [data-index]:last-child input')?.focus();});
+  $('#addAssetBtn').addEventListener('click',()=>{studio.assets.push({name:'',character:'',tags:'',negative:'',done:false});renderAssets();studioChanged();$('#assetList [data-index]:last-child input')?.focus();});
+  for(const k of ['imageBase','imageNegative'])$('#'+k).addEventListener('input',e=>{studio[k]=e.target.value;studioChanged();});
+  $('#copyImagesBtn').addEventListener('click',()=>copyText(imageOutput(readFormData()),'이미지 목록을 복사했어!'));
+  for(const [id,key,render,prefix] of [['castList','cast',renderCast,'공략'],['loreList','lore',renderLore,'슬롯'],['assetList','assets',renderAssets,'컷']]){
+    const root=$('#'+id);
+    root.addEventListener('input',e=>{const el=e.target, row=el.closest('[data-index]'), k=el.dataset.prop;if(!row||!k)return;const i=Number(row.dataset.index),a=studio[key][i];if(!a||!Object.hasOwn(a,k))return;a[k]=el.type==='checkbox'?el.checked:el.type==='number'?limit(el.value,0):el.value;
+      if(k==='name')row.querySelector('[data-entry-title]').textContent=`${prefix} ${i+(key==='cast'?2:1)} · ${a.name||'미정'}`;
+      if(key==='lore')budgetCount(row.querySelector('[data-counter]'),a.text,a.limit);if(key==='assets')updateAssetCount();studioChanged();});
+    root.addEventListener('click',e=>{const b=e.target.closest('button'),row=b?.closest('[data-index]');if(!row)return;const i=Number(row.dataset.index),a=studio[key][i];if(!a)return;
+      if(b.hasAttribute('data-remove')&&confirm('이 항목을 삭제할까?')){studio[key].splice(i,1);render();studioChanged();}
+      if(b.hasAttribute('data-copy-lore'))copyText(a.text,'로어북 본문을 복사했어!');
+      if(b.hasAttribute('data-copy-asset'))copyText(assetText(studio,a),'장면 태그를 복사했어!');});
+  }
+  $('#budgetList').addEventListener('input',e=>{const row=e.target.closest('[data-platform]'),k=e.target.dataset.prop;if(!row||!k)return;const b=studio.budgets[row.dataset.platform];b[k]=k==='limit'?limit(e.target.value,0):e.target.value;budgetCount(row.querySelector('[data-counter]'),b.text,b.limit);studioChanged();});
+  $('#budgetList').addEventListener('click',e=>{const btn=e.target.closest('[data-copy-budget]');if(btn)copyText(studio.budgets[btn.closest('[data-platform]').dataset.platform].text,'메인 프롬프트를 복사했어!');});
+
+  // ===== Studio v4 workspace =====
+  const HIDDEN_TABS = ['ideas', 'release']; // 숨길 탭. 다시 쓰려면 목록에서 빼기
+  const tabs=[['home','🏠 홈'],['ideas','💡 아이디어'],['plan','📝 기획'],['characters','👥 캐릭터'],['prompt','⚙️ 프롬프트'],['ai','🤖 AI 협업'],['image','🎨 이미지'],['test','🧪 테스트'],['release','🚀 출시'],['common','📚 공통 자료']].filter(([id])=>!HIDDEN_TABS.includes(id));
+  const tabSections={home:['studio-hero','v4-home'],ideas:['v4-ideas'],plan:['studio-workflow','studio-guide','sec-world','sec-rel','sec-story','sec-sys','v4-plan'],characters:['sec-char','studio-cast','v4-characters'],prompt:['studio-production','v4-prompt'],ai:['v4-ai'],image:['studio-images','v4-image'],test:['v4-test'],release:['v4-release'],common:['v4-common']};
+  let activeTab='home';
+  const PROMPT_REVIEW='아래 메인 프롬프트·로어북·시작 상황을 [기획]의 확정 설정과 대조해서 검토해 줘.\n1. 확정 설정과 다르거나 빠진 내용\n2. 규칙끼리 충돌하거나 같은 말을 반복해 토큰을 낭비하는 부분\n3. 유저 사칭 위험 ({{user}}의 대사·행동·감정을 대신 쓰거나 확정하는 지시)\n4. 캐릭터 말투·호칭·성격이 장면마다 흔들릴 여지\n5. 상태창·변수·명령어 형식 오류나 출력 형식 충돌\n6. 시작 상황 첫 출력의 훅, 유저가 끼어들 여지\n7. 로어북 트리거 키워드 중복·누락, 메인과 겹치는 내용\n8. 검토 중·아이디어 상태인 설정을 확정처럼 쓴 부분\n문제마다 [심각도 / 위치 / 원문 인용 / 수정안]으로 정리하고, 수정안은 고칠 문장만 줘. 전체를 다시 쓰지는 마.';
+  const PRESET_INCLUDES={'프롬프트 검토':['planning','cast','prompt','lore','starts']};
+  const defaultInstructions=[['기획안 제작','확정된 설정을 유지하고 미정 항목만 2~3가지 안으로 제안해 줘. 검토 중·아이디어는 확정하지 말아 줘.'],['기획안 검토','개연성, 세계관·인물·관계의 모순, 유저 자유도와 초반 몰입을 검토하고 수정 후보를 제안해 줘.'],['프롬프트 제작','제작지침과 목표 분량에 맞게 메인 프롬프트, 로어북, 시작 상황을 분리해 줘. 미정 사항은 별도 질문으로 남겨 줘.'],['프롬프트 검토',PROMPT_REVIEW],['프롬프트 압축','핵심 규칙과 변수, 출력 형식, 확정 설정을 유지하면서 중복을 제거하고 목표 글자 수에 맞춰 줘. 변경점과 누락 위험도 보고해 줘.'],['시스템 검수','명령어, 상태창, 변수, 관계 단계, 로어북, 유저 사칭, 출력 형식의 충돌을 검사하고 재현 입력을 제시해 줘.'],['수정 의견서','검토 의견과 대상 버전을 기준으로 우선순위, 근거, 수정 방향, 검증 방법을 정리해 줘.'],['최종 검수','출시 전 미해결 오류, 설정 불일치, 글자 수, 시작 상황, 테스트 및 등록 자료를 점검해 줘.'],['홍보 문구 제작','확정된 컨셉을 바탕으로 스포일러 없는 소개문과 짧은 홍보 문구를 작성해 줘.']];
+  const defaultTests=['유저 행동·대사·내면을 대신 정하지 않는가?','캐릭터 말투·성격을 유지하는가?','유저 성별 및 페르소나에 대응하는가?','관계 단계가 자연스럽게 변하는가?','상태창 수치·날짜·시간이 정상적인가?','명령어와 모드가 작동하는가?','비밀을 너무 일찍 공개하지 않는가?','로어북 호출 조건이 적절한가?','장기 대화에서 설정을 유지하는가?','출력 형식·코드블록이 깨지지 않는가?','유저 선택과 거절을 존중하는가?','시작 상황별 진행이 정상인가?'];
+  const moduleNames=['공통 운영 규칙','세계관 설정','캐릭터 설정','관계성 및 서사','헤더 및 상태창','명령어 시스템','문체 및 출력 규칙','금지사항','선택형 특수 모드'];
+  function normalCommon(v){const c=normalCommonBase(v);if(!obj(v).promptReviewAdded&&!c.instructions.some(r=>r.name==='프롬프트 검토'))c.instructions.splice(Math.min(3,c.instructions.length),0,{name:'프롬프트 검토',text:PROMPT_REVIEW});c.promptReviewAdded=true;return c;}
+  function normalCommonBase(v){v=obj(v);return {ideas:arr(v.ideas),guidelines:arr(v.guidelines),templates:arr(v.templates),favorites:arr(v.favorites),instructions:Array.isArray(v.instructions)?arr(v.instructions):defaultInstructions.map(([name,text])=>({name,text}))};}
+  let common=normalCommon(loadJSON(KEY_COMMON,{}));
+  const e4=()=>studio.extra;
+  const esc=escapeHtml;
+  const selectMarkup=(key,label,value,opts)=>`<label>${esc(label)}<select data-vprop="${key}">${opts.map(v=>`<option ${String(value)===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+  function fld(key,label,value,type='text',opts=[]){if(type==='select')return selectMarkup(key,label,value,opts);if(type==='check')return `<label class="studio-check"><input type="checkbox" data-vprop="${key}" ${value?'checked':''}> ${esc(label)}</label>`;return `<label class="${type==='area'?'v4-wide':''}">${esc(label)}${type==='area'?`<textarea data-vprop="${key}">${esc(value)}</textarea>`:`<input type="${type}" data-vprop="${key}" value="${esc(String(value??''))}" ${type==='number'?'step="any"':''}>`}</label>`;}
+  const defs={
+    ideas:{title:'💡 아이디어 노트',label:'아이디어',global:true,fields:[['name','제목'],['tags','키워드'],['state','단계','select',['아이디어','검토 중','기획 전환','보관']],['text','소재·대사·컨셉','area']]},
+    custom:{title:'사용자 정의 기획 항목',label:'항목',fields:[['name','항목명'],['state','확정 단계','select',['아이디어','검토 중','확정','미사용']],['text','내용','area']]},
+    relations:{title:'캐릭터 관계도',label:'관계',fields:[['from','인물 A'],['to','인물 B'],['kind','관계·방향'],['note','관계 변화 메모','area']]},
+    stats:{title:'시스템 수치 설계',label:'수치',fields:[['name','수치 이름'],['min','최소값','number'],['max','최대값','number'],['initial','초기값','number'],['rule','변동 조건 및 폭','area'],['display','출력 형식','area']]},
+    starts:{title:'시작 상황 관리',label:'시작 상황',fields:[['name','제목'],['context','시작 상황 및 조건','area'],['first','첫 대사 / 첫 출력','area']]},
+    modules:{title:'프롬프트 모듈',label:'모듈',fields:[['name','모듈 이름'],['enabled','조립에 포함','check'],['text','본문','area']]},
+    reviews:{title:'AI 협업 · 검토 의견',label:'검토 의견',fields:[['name','검토 제목'],['model','AI / 담당자'],['version','검토 대상 버전'],['status','반영 상태','select',['대기','반영 예정','반영 완료','보류','미반영']],['priority','우선순위','select',['일반','높음','치명적']],['text','검토 원문','area'],['reason','반영 내용 / 보류·미반영 사유','area']]},
+    tests:{title:'테스트 케이스',label:'테스트',fields:[['name','테스트 항목'],['version','검토 버전'],['status','결과','select',['미실행','통과','실패','재테스트 대기']],['input','테스트 입력','area'],['expected','기대 결과','area'],['actual','실제 출력 / 오류','area'],['retest','수정 및 재테스트 결과','area']]},
+    charTags:{title:'캐릭터별 고정 이미지 태그',label:'캐릭터 태그',fields:[['name','캐릭터 이름 (장면의 대상과 일치)'],['tags','긍정 태그','area'],['negative','네거티브 태그','area']]},
+    gallery:{title:'이미지 갤러리',label:'이미지',fields:[['name','이미지 이름'],['character','대상 캐릭터'],['seed','시드'],['filename','원본 파일명'],['tags','태그·메모','area']]},
+    costs:{title:'작업 시간 · 수익 기록',label:'기록',fields:[['name','내용'],['date','날짜','date'],['income','수익 (원)','number'],['cost','비용 (원)','number'],['hours','작업 시간 (시간)','number']]},
+    tasks:{title:'출시 체크리스트',label:'항목',fields:[['name','할 일'],['done','완료','check'],['note','메모','area']]},
+    platforms:{title:'사용자 지정 플랫폼 규격',label:'플랫폼',fields:[['name','플랫폼명'],['main','메인 목표 글자 수','number'],['slots','로어북 슬롯 목표','number'],['lore','슬롯별 글자 수','number'],['text','메인 프롬프트','area'],['note','추가 제작 규격','area']]},
+    instructions:{title:'AI 지시문 프리셋',label:'지시문',global:true,fields:[['name','프리셋 이름'],['text','지시문','area']]},
+    guidelines:{title:'공통 제작지침',label:'제작지침',global:true,fields:[['name','지침 이름'],['text','제작지침 본문','area']]},
+    templates:{title:'공통 시스템 모듈 라이브러리',label:'템플릿',global:true,fields:[['name','템플릿 이름'],['text','재사용 본문','area']]},
+    favorites:{title:'즐겨찾기',label:'즐겨찾기',global:true,fields:[['name','문구·태그 이름'],['text','재사용 내용','area']]}
+  };
+  const listFor=k=>defs[k].global?common[k]:e4()[k];
+  function newRow(k){return Object.fromEntries(defs[k].fields.map(([p,l,t,o])=>[p,t==='check'?p==='enabled':t==='select'?o[0]:t==='number'?0:'']));}
+  function touch(k){if(defs[k]?.global){saveJSON(KEY_COMMON,common);}else autoSaveDraft();}
+  function listMarkup(k){const d=defs[k];return `<div class="v4-section-title"><h3>${d.title}</h3><button class="btn sm primary" data-add="${k}">+ ${d.label}</button></div><div data-list="${k}">${listContent(k)}</div>`;}
+  function listContent(k){const list=listFor(k),d=defs[k];return list.length?list.map((r,i)=>`<div class="v4-card" data-row="${i}"><div class="v4-section-title"><strong>${esc(r.name||r.from||d.label+' '+(i+1))}</strong><div class="v4-row"><button class="btn sm" data-op="up" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-op="down" ${i===list.length-1?'disabled':''}>↓</button>${['modules','guidelines','templates','favorites','instructions','starts','platforms'].includes(k)?'<button class="btn sm" data-op="copy">복사</button>':''}${k==='modules'?'<button class="btn sm" data-op="lore">로어북으로</button><button class="btn sm" data-op="template">공통 저장</button>':''}${k==='templates'?'<button class="btn sm" data-op="use">현재 작품에 추가</button>':''}${k==='ideas'?'<button class="btn sm" data-op="idea">현재 기획에 옮기기</button>':''}<button class="btn sm danger" data-op="delete">삭제</button></div></div><div class="v4-grid">${d.fields.map(([p,l,t,o])=>fld(p,l,r[p],t,o)).join('')}</div>${k==='gallery'?`<label>이미지 첨부 (최대 4MB)<input type="file" data-upload-image accept="image/png,image/jpeg,image/webp,image/gif"></label>${/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(r.image||'')?`<img class="v4-gallery" alt="${esc(r.name||'갤러리 이미지')}" src="${esc(r.image)}"><button class="btn sm" data-op="remove-image">이미지만 제거</button>`:''}`:''}${['reviews','guidelines'].includes(k)?'<label>검토·지침 TXT / MD 불러오기<input type="file" data-upload-text accept=".txt,.md,text/plain,text/markdown"></label>':''}${k==='relations'?`<div class="v4-relation"><b>${esc(r.from||'인물 A')}</b><span>${esc(r.kind||'관계')}</span><b>${esc(r.to||'인물 B')}</b></div>`:''}${['modules','platforms'].includes(k)?`<p class="studio-note" data-row-count>${k==='platforms'&&Number(r.main)>0?`${countChars(r.text||'')} / ${r.main}자 · ${countChars(r.text||'')>Number(r.main)?'초과':'남은 '+(Number(r.main)-countChars(r.text||''))+'자'}`:countChars(r.text||'')+'자'}</p>`:''}</div>`).join(''):'<p class="studio-empty">아직 기록이 없어요. + 버튼으로 추가해요.</p>';}
+  function redraw(k){const el=$(`[data-list="${k}"]`);if(el)el.innerHTML=listContent(k);updateDerived();}
+  function scalar(key,label,type='text'){return fld(key,label,e4()[key],type).replace('data-vprop','data-scalar');}
+  function panel(id,html){$('#v4-'+id).innerHTML=html;}
+  function title(t,d){return `<h2>${t}</h2><p class="studio-note">${d}</p>`;}
+  function renderHome(){const items=library.slice().sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));const el=$('#v4-home');if(!el)return;el.dataset.ready='1';el.innerHTML=title('🍓 나의 작업 대시보드','작품을 선택해 작업을 이어가요. 현재 편집 중인 초안은 따로 임시저장돼요.')+`<div class="v4-metrics">${[['저장 프로젝트',items.length],['제작 중',items.filter(x=>x.studio.stage!=='출시').length],['출시 단계',items.filter(x=>x.studio.stage==='출시').length]].concat(HIDDEN_TABS.includes('ideas')?[['외주 진행',items.filter(x=>x.studio.extra.client&&x.studio.stage!=='출시').length]]:[['아이디어',common.ideas.length]]).map(([n,v])=>`<div class="v4-metric">${n}<strong>${v}</strong></div>`).join('')}</div><div class="v4-row"><button class="btn primary" data-vact="resume">현재 초안 이어하기 · ${esc($('#f_title').value.trim()||'제목 없음')}</button><button class="btn" data-vact="new">+ 새 프로젝트</button><button class="btn" data-vact="library">보관함 열기</button></div><h3>프로젝트 목록</h3><input type="text" id="homeSearch" placeholder="작품명·단계·담당자 검색">${items.length?items.map(x=>`<div class="v4-card" data-home-item><div class="v4-section-title"><strong>${esc(x.fields.title||'제목 없음')}</strong><button class="btn sm primary" data-project="${esc(x.id)}">작업실 열기</button></div><p class="studio-note">${esc(x.studio.stage)} · ${esc(x.studio.version)} · ${esc(x.studio.extra.client||'개인 작업')} ${x.studio.extra.deadline?' · 마감 '+esc(x.studio.extra.deadline):''}</p><p class="studio-note">${esc(x.fields.logline||'')}</p></div>`).join(''):'<p class="studio-empty">저장된 프로젝트가 없어요. 새 프로젝트를 만들어 보세요!</p>'}`;}
+  function renderV4(){renderHome();panel('ideas',title('💡 아이디어 보관함','작품과 별개로 소재를 모으고 현재 기획의 메모에 옮길 수 있어요.')+listMarkup('ideas'));
+    panel('plan',title('🎀 기획 확장 도구','외주 요구사항과 사용자 정의 설정을 함께 관리해요.')+`<div class="v4-grid">${scalar('client','의뢰처 / 담당자')}${scalar('deadline','마감일','date')}${scalar('requirements','외주 요구사항 · 수정 요청','area')}</div>`+listMarkup('custom')+listMarkup('stats')+'<div id="statWarnings" class="studio-note"></div>'+listMarkup('starts'));
+    panel('characters',title('👥 캐릭터 관계 관리','인물 간 관계를 방향성 있는 카드로 표시해요.')+listMarkup('relations'));
+    panel('prompt',title('🧩 프롬프트 조립기','모듈 순서와 포함 여부를 설정하고 플랫폼 본문으로 옮겨요. 목표는 직접 지정하는 글자 수 기준이에요.')+`<div class="v4-grid">${scalar('moduleTarget','조립 목표 글자 수 (0 = 제한 없음)','number')}<label>적용할 플랫폼<select id="modulePlatform">${platformOptions(e4().modulePlatform)}</select></label></div><div class="v4-row"><button class="btn sm" data-vact="default-modules">기본 모듈 추가</button><button class="btn sm" data-vact="copy-modules">조립본 복사</button><button class="btn sm primary" data-vact="apply-modules">플랫폼 본문에 적용</button></div><div class="studio-count" id="moduleCount"></div><pre class="v4-preview" id="modulePreview"></pre>`+listMarkup('modules')+`<h3>로어북 검수</h3>${scalar('loreSlots','기본 플랫폼별 슬롯 목표 (0 = 제한 없음)','number')}<div class="v4-row"><button class="btn sm" data-vact="check-lore">중복·분량·슬롯 검사</button></div><pre id="loreWarnings" class="v4-preview">검사 버튼을 눌러요.</pre><h3>프롬프트 자동 점검</h3><p class="studio-note">글자 수, 남은 미정 표시, {{user}}·{{char}} 오타, 중복 문장, 유저 사칭 방지 규칙처럼 형식을 바로 점검해요. 설정 충돌·개연성은 [AI 검토 요청 만들기]로 확인해요.</p><div class="v4-row"><label>점검할 플랫폼 <select id="promptCheckPlatform">${platformOptions(e4().modulePlatform)}</select></label><button class="btn sm primary" data-vact="check-prompt">자동 점검</button><button class="btn sm" data-vact="review-prompt">AI 검토 요청 만들기</button></div><pre id="promptCheckOut" class="v4-preview">점검 버튼을 눌러요.</pre>`+listMarkup('platforms'));
+    panel('ai',title('🤖 AI 협업 센터','지시문과 필요한 자료만 골라 AI에 전달해요. 공통 자료 탭에서 지시문·지침을 수정할 수 있어요.')+`<div class="v4-grid"><label>작업 지시문<select id="aiPreset">${common.instructions.map((r,i)=>`<option value="${i}" ${e4().aiPreset===String(i)?'selected':''}>${esc(r.name||'제목 없음')}</option>`).join('')}</select></label><label>대상 플랫폼<select id="aiPlatform">${platformOptions(e4().aiPlatform)}</select></label></div><div class="v4-row">${[['planning','기획 설정'],['cast','추가 인물'],['prompt','메인 프롬프트'],['lore','로어북'],['modules','조립 모듈'],['images','이미지 태그'],['reviews','미해결 검토'],['tests','테스트 결과'],['starts','시작 상황']].map(([k,l])=>`<label class="studio-check"><input type="checkbox" data-include="${k}" ${(e4().aiInclude[k]??['planning','cast','reviews'].includes(k))?'checked':''}>${l}</label>`).join('')}<label class="studio-check"><input id="useGuidelines" type="checkbox" ${e4().useGuidelines?'checked':''}> 공통 제작지침 포함</label></div><div class="v4-row"><button class="btn primary sm" data-vact="copy-ai">AI 요청문 복사</button><button class="btn sm" data-vact="download-ai">TXT 다운로드</button><button class="btn sm" data-vact="open-common">지시문 수정</button></div><div class="studio-count" id="aiCount"></div><pre class="v4-preview" id="aiPreview"></pre>`+listMarkup('reviews'));
+    panel('image',title(ENABLE_IMAGES?'🖼️ 에셋 갤러리':'🏷️ 캐릭터 고정 태그',ENABLE_IMAGES?'장면 대상 이름과 캐릭터 태그 이름이 일치하면 장면 복사 시 고정 태그가 합쳐져요. 이미지 파일은 프로젝트에 포함돼 백업 크기가 커질 수 있어요.':'장면 대상 이름과 캐릭터 태그 이름이 일치하면 장면 복사 시 고정 태그가 합쳐져요.')+listMarkup('charTags')+(ENABLE_IMAGES?listMarkup('gallery'):''));
+    panel('test',title('🧪 테스트 센터','테스트 입력과 실제 결과, 재테스트를 버전별로 기록해요.')+`<div class="v4-row"><button class="btn sm primary" data-vact="default-tests">기본 테스트 12종 추가</button><button class="btn sm" data-vact="copy-tests">실패·미실행 목록 복사</button><span id="testCount" class="studio-count"></span></div>`+listMarkup('tests'));
+    panel('release',title('🚀 출시 및 의뢰 관리','등록 자료와 작업 시간, 비용, 수익을 기록해요.')+`<div class="v4-grid">${scalar('releaseTitle','출시 작품명')}${scalar('releaseDate','출시일','date')}${scalar('releaseUrl','게시 URL')}${scalar('intro','작품 소개문','area')}${scalar('publicNotes','홍보 문구 / 등록 메모','area')}</div><div class="v4-row"><button class="btn primary sm" data-vact="release-pack">등록 자료 TXT 다운로드</button><button class="btn sm" data-vact="default-tasks">기본 출시 체크리스트</button></div>`+listMarkup('tasks')+'<div id="taskCount" class="studio-count"></div>'+listMarkup('costs')+'<div class="studio-count" id="costSummary"></div>');
+    panel('common',title('📚 공통 자료 라이브러리','모든 작품에서 공유하는 제작지침, 시스템 템플릿 및 즐겨찾기예요. GitHub 프로젝트 동기화와는 별개예요.')+`<div class="v4-row"><button class="btn sm primary" data-vact="full-backup">전체 작업실 백업</button><label class="btn sm">전체 작업실 복원<input hidden id="fullRestore" type="file" accept=".json,application/json"></label><button class="btn sm" data-vact="reset-instructions">기본 지시문 복구</button></div>`+listMarkup('instructions')+listMarkup('guidelines')+listMarkup('templates')+listMarkup('favorites'));
+    ALL_FIELDS.forEach(f=>{const root=$(`.field[data-field="${f.key}"] .field-top`);if(!root)return;let sel=root.querySelector('.v4-state');if(!sel){sel=document.createElement('select');sel.className='v4-state';sel.dataset.fieldState=f.key;sel.setAttribute('aria-label',f.label+' 확정 단계');sel.innerHTML='<option value="fixed">확정</option><option value="idea">아이디어</option><option value="review">검토 중</option>';root.append(sel);}sel.value=e4().fieldStates[f.key]||'fixed';});updateDerived();showTab(activeTab,false);}
+  function platformOptions(val){const options=[...PLATFORMS,...e4().platforms.map(x=>x.name).filter(Boolean)];return [...new Set(options)].map(p=>`<option ${p===val?'selected':''}>${esc(p)}</option>`).join('');}
+  function showTab(t,scroll=true){activeTab=t;const visible=tabSections[t]||[];Object.values(tabSections).flat().forEach(id=>{const el=$('#'+id);if(el)el.hidden=!visible.includes(id);});$('#workTabs').innerHTML=tabs.map(([id,l])=>`<button class="work-tab ${id===t?'active':''}" role="tab" aria-selected="${id===t}" data-tab="${id}">${l}</button>`).join('');if(scroll){$('#workTabs .active')?.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo({top:0,behavior:'instant'});}if(t==='home')renderHome();if(t==='prompt'){renderLore();redraw('modules');$('#modulePlatform').innerHTML=platformOptions(e4().modulePlatform);}if(t==='ai'){$('#aiPlatform').innerHTML=platformOptions(e4().aiPlatform);$('#aiPreset').innerHTML=common.instructions.map((r,i)=>`<option value="${i}" ${e4().aiPreset===String(i)?'selected':''}>${esc(r.name||'제목 없음')}</option>`).join('');}if(t==='common'){for(const k of ['instructions','guidelines','templates','favorites'])redraw(k);}updateDerived();}
+  function extraPlanningLines(data,includeStarts=true){const x=data.studio?.extra||{},out=[];const add=(h,rows,fn)=>{if(rows?.length)out.push('',`## ${h}`,...rows.map(fn));};add('사용자 정의 설정',x.custom?.filter(r=>r.state!=='미사용'),r=>`${r.name||'항목'} [${r.state}]: ${r.text||'미정'}`);add('인물 관계',x.relations,r=>`${r.from} → ${r.to}: ${r.kind} / ${r.note}`);add('시스템 수치',x.stats,r=>`${r.name}: ${r.min}~${r.max}, 초기 ${r.initial}, 규칙 ${r.rule}, 표시 ${r.display}`);if(includeStarts)add('시작 상황',x.starts,r=>`${r.name}\n${r.context}\n첫 출력: ${r.first}`);return out;}
+  function planningText(d){const x=d.studio.extra;const lines=[`플랫폼/성별/등급/성격: ${Object.values(d.specs).join(' / ')}`];SECTIONS.forEach(sec=>{lines.push(sec.heading);sec.fields.forEach(f=>{const v=d.fields[f.key];if(!d.skipped[f.key])lines.push(`${f.label}: ${v?(x.fieldStates[f.key]&&x.fieldStates[f.key]!=='fixed'?'['+(x.fieldStates[f.key]==='idea'?'아이디어':'검토 중')+'] ':'')+v:TEXT_AI_PENDING}`);});});if(x.requirements)lines.push('의뢰 요구사항: '+x.requirements);return [...lines,...extraPlanningLines(d,false)].join('\n');}
+  function assembled(){return e4().modules.filter(r=>r.enabled!==false&&r.text?.trim()).map(r=>r.text.trim()).join('\n\n');}
+  function platformText(p,d=readFormData()){return d.studio.budgets[p]?.text??d.studio.extra.platforms.find(x=>x.name===p)?.text??'';}
+  function pendingReviews(){return e4().reviews.filter(r=>!['반영 완료','미반영'].includes(r.status));}
+  function reviewText(rows){return rows.map(r=>`[${r.status}/${r.priority}] ${r.name} (${r.model||'미정'}, ${r.version||'버전 미정'})\n${r.text}\n메모: ${r.reason||''}`).join('\n\n');}
+  function testText(rows){return rows.map(r=>`[${r.status}] ${r.name} (${r.version||'버전 미정'})\n입력: ${r.input||''}\n기대: ${r.expected||''}\n실제: ${r.actual||''}\n재테스트: ${r.retest||''}`).join('\n\n');}
+  function aiText(){const d=readFormData(),x=d.studio.extra,p=$('#aiPlatform')?.value||'투킷',pr=common.instructions[Number($('#aiPreset')?.value||0)],incl=k=>x.aiInclude[k]??['planning','cast','reviews'].includes(k);const parts=[`[AI 작업 요청 · ${pr?.name||'사용자 지정'}]\n${pr?.text||''}\n대상: ${p} / ${d.studio.version}\n미사용 항목은 제외하고 미확정 내용은 확정하지 마세요.`];if(x.useGuidelines)parts.push('[공통 제작지침]\n'+common.guidelines.map(r=>`${r.name}\n${r.text}`).join('\n\n'));if(incl('planning'))parts.push('[기획]\n'+planningText(d));if(incl('cast'))parts.push('[추가 인물]\n'+d.studio.cast.map(c=>CAST_KEYS.map(([k,l])=>`${l}: ${c[k]}`).join('\n')).join('\n\n'));if(incl('prompt'))parts.push('[메인 프롬프트]\n'+platformText(p,d));if(incl('lore'))parts.push('[로어북]\n'+d.studio.lore.filter(r=>r.platform===p).map(r=>`${r.name} / ${r.keywords}\n${r.text}`).join('\n\n'));if(incl('modules'))parts.push('[모듈]\n'+assembled());if(incl('images'))parts.push(imageOutput(d));if(incl('reviews'))parts.push('[미해결 검토]\n'+reviewText(pendingReviews()));if(incl('tests'))parts.push('[테스트]\n'+testText(x.tests));if(incl('starts'))parts.push('[시작 상황]\n'+x.starts.map(r=>`${r.name}\n${r.context}\n${r.first}`).join('\n\n'));return parts.join('\n\n');}
+  function updateDerived(){const x=e4();if($('#moduleCount')){const target=Number(x.moduleTarget)||0;budgetCount($('#moduleCount'),assembled(),target);$('#modulePreview').textContent=assembled()||'활성화된 모듈 본문이 없어요.';}if($('#aiPreview')&&!$('#v4-ai').hidden){const a=aiText();$('#aiPreview').textContent=a;$('#aiCount').textContent=`${countChars(a).toLocaleString()}자 · 실제 토큰 수는 모델마다 달라요.`;}if($('#testCount'))$('#testCount').textContent=`통과 ${x.tests.filter(r=>r.status==='통과').length}/${x.tests.length} · 실패 ${x.tests.filter(r=>r.status==='실패').length}`;if($('#taskCount'))$('#taskCount').textContent=`완료 ${x.tasks.filter(r=>r.done).length}/${x.tasks.length}`;if($('#costSummary')){const sum=k=>x.costs.reduce((a,r)=>a+(Number(r[k])||0),0);$('#costSummary').textContent=`수익 ${sum('income').toLocaleString()}원 · 비용 ${sum('cost').toLocaleString()}원 · 차액 ${(sum('income')-sum('cost')).toLocaleString()}원 · ${sum('hours').toLocaleString()}시간`;}if($('#statWarnings'))$('#statWarnings').textContent=x.stats.filter(r=>Number(r.min)>Number(r.max)||Number(r.initial)<Number(r.min)||Number(r.initial)>Number(r.max)).map(r=>`${r.name||'미정'}: 범위/초기값 오류`).join(' · ')||'수치 범위 오류 없음 (입력값 기준)';}
+  function checkLore(){const warnings=[],seen=new Map();for(const r of studio.lore){if(!r.name.trim())warnings.push('이름 없는 로어북 슬롯');if(!r.keywords.trim())warnings.push(`${r.name||'미정'}: 키워드 없음`);if((r.limit||Number(e4().platforms.find(p=>p.name===r.platform)?.lore))&&countChars(r.text)>(r.limit||Number(e4().platforms.find(p=>p.name===r.platform)?.lore)))warnings.push(`${r.name}: 목표 글자 수 초과`);for(const k of new Set(r.keywords.split(/[,，;\n]/).map(v=>v.trim().toLowerCase()).filter(Boolean))){const id=r.platform+'|'+k;if(seen.has(id))warnings.push(`${r.platform}: 중복 키워드 ${k} (${seen.get(id)} / ${r.name})`);else seen.set(id,r.name);}}for(const p of [...new Set([...PLATFORMS,...e4().platforms.map(r=>r.name).filter(Boolean),...studio.lore.map(r=>r.platform)])]){const n=studio.lore.filter(r=>r.platform===p).length,max=Number(e4().platforms.find(r=>r.name===p)?.slots??e4().loreSlots)||0;if(max&&n>max)warnings.push(`${p}: 슬롯 목표 ${max}개 초과 (${n}개)`);}$('#loreWarnings').textContent=warnings.join('\n')||'입력한 기준에서 중복·초과·누락을 찾지 못했어요. 실제 호출 동작은 테스트가 필요해요.';}
+  function releasePack(){const d=readFormData(),x=d.studio.extra;return [x.releaseTitle||d.fields.title,`버전: ${d.studio.version}`,`등록일: ${x.releaseDate}`,`URL: ${x.releaseUrl}`,'[소개문]',x.intro,'[홍보·등록 메모]',x.publicNotes,'[플랫폼별 메인]',...PLATFORMS.map(p=>`${p}\n${d.studio.budgets[p].text}`),...x.platforms.map(r=>`${r.name}\n${r.text}`),'[로어북]',...d.studio.lore.map(r=>`${r.platform} / ${r.name} / ${r.keywords}\n${r.text}`),'[시작 상황]',...x.starts.map(r=>`${r.name}\n${r.context}\n${r.first}`),'[출시 체크리스트]',...x.tasks.map(r=>`${r.done?'완료':'미완료'}: ${r.name}`),'[이미지 에셋 목록]',imageOutput(d)].join('\n\n');}
+  function showDiff(old,now){const a=buildOutput('clean',old).split('\n'),b=buildOutput('clean',now).split('\n');for(const p of PLATFORMS){/* prompt content already in output */}a.push('[모듈]',...old.studio.extra.modules.map(r=>`${r.name}: ${r.text}`));b.push('[모듈]',...now.studio.extra.modules.map(r=>`${r.name}: ${r.text}`));let i=0,j=0;const lines=[];while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){lines.push(['same','  '+a[i++]]);j++;}else if(j<b.length&&a.slice(i,i+20).includes(b[j]))lines.push(['del','− '+a[i++]]);else if(i<a.length&&b.slice(j,j+20).includes(a[i]))lines.push(['add','+ '+b[j++]]);else{if(i<a.length)lines.push(['del','− '+a[i++]]);if(j<b.length)lines.push(['add','+ '+b[j++]]);}}$('#versionList').innerHTML='<div class="v4-row"><button class="btn sm" data-diff-back>← 기록 목록</button><span>빨강: 이전 내용 · 초록: 현재 내용 (줄 단위)</span></div><div class="v4-preview">'+lines.map(([k,l])=>`<span class="v4-diff ${k}">${esc(l)}</span>`).join('')+'</div>';}
+  function mergeProjects(local,remote){const map=new Map(local.map(r=>[r.id,r]));remote.forEach(r=>{const l=map.get(r.id);if(!l){map.set(r.id,r);return;}if(snapshotFingerprint(l)===snapshotFingerprint(r)&&JSON.stringify(l.studio.history)===JSON.stringify(r.studio.history))return;const choice=prompt(`프로젝트 충돌: ${r.fields.title||'제목 없음'}\n기기 ${formatTime(l.updatedAt)} / 클라우드 ${formatTime(r.updatedAt)}\n1 = 기기 유지, 2 = 클라우드 사용, 3 = 둘 다 보관 (기본)`, '3');if(choice==='1')return;if(choice==='2'){map.set(r.id,r);return;}const copy=clone(r);copy.id=genId();copy.fields.title=(copy.fields.title||'제목 없음')+' (클라우드 복사)';map.set(copy.id,copy);});return [...map.values()].sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));}
+  function setSaveStatus(msg){const el=$('#v4-save-status');if(el)el.textContent=msg;}
+  let pendingWrites=0,writeFailed=false;
+  function queueWrite(key,value){try{if(!pendingWrites)writeFailed=false;pendingWrites++;setSaveStatus('기기 저장 중…');const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(clone(value),key);const done=ok=>{pendingWrites--;if(!ok){writeFailed=true;showToast('기기 저장 실패! 전체 백업을 해 줘.');}if(!pendingWrites)setSaveStatus(writeFailed?'초안 저장 실패 · 백업 권장':draftStatusText());};tx.oncomplete=()=>done(true);tx.onabort=()=>done(false);}catch{pendingWrites=Math.max(0,pendingWrites-1);writeFailed=true;setSaveStatus('기기 저장 실패 · 백업 권장');}}
+  async function openDB(){return new Promise((resolve,reject)=>{const rq=indexedDB.open('strawberry-studio-v4',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('kv');rq.onsuccess=()=>resolve(rq.result);rq.onerror=()=>reject(rq.error);rq.onblocked=()=>reject(new Error('blocked'));});}
+  function dbRead(key){return new Promise((resolve,reject)=>{const q=db.transaction('kv','readonly').objectStore('kv').get(key);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
+  function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
+  function safeApply(data,id){try{applyFormData(data,id);return true;}catch(err){console.error(err);try{applyFormData({specs:{},fields:{},skipped:{}},null);}catch(e2){console.error(e2);}showSaveFailure('초안 내용을 여는 중 문제가 생겨서 빈 초안으로 열었어. 보관함 데이터는 그대로야.');return false;}}
+  async function bootV4(){const status=document.createElement('div');status.id='v4-save-status';status.className='v4-save';status.setAttribute('role','status');$('.bottom-bar').prepend(status);setSaveStatus('작업실 여는 중…');document.body.inert=true;
+    try{let draft=loadJSON(KEY_DRAFT,null);
+    try{db=await withTimeout(openDB(),4000);const [lib,dr,co]=await withTimeout(Promise.all([dbRead(KEY_LIBRARY),dbRead(KEY_DRAFT),dbRead(KEY_COMMON)]),4000);if(Array.isArray(lib))library=lib.filter(validItem).map(migrateItem);else queueWrite(KEY_LIBRARY,library);if(dr!==undefined)draft=dr;if(co!==undefined)common=normalCommon(co);else queueWrite(KEY_COMMON,common);setSaveStatus('IndexedDB 준비 완료');}
+    catch{db=null;setSaveStatus('LocalStorage 대체 모드 · 백업 권장');}
+    try{renderStudio();}catch(err){console.error(err);}
+    if(draft&&typeof draft==='object'&&validItem(draft))safeApply(draft,typeof draft.id==='string'&&library.some(r=>r.id===draft.id)?draft.id:null);else{try{updateFieldStates();updateStatusBanner();renderV4();}catch(err){console.error(err);}}
+    try{updateCloudDot();}catch{}
+    }catch(err){console.error(err);showSaveFailure('작업실을 여는 중 오류가 났어. 백업을 받아 두는 걸 추천해.');}
+    finally{document.body.inert=false;}
+    try{showTab('home',false);}catch(err){console.error(err);}
+    announceTab();}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&draftTimer)flushDraft();});window.addEventListener('pagehide',()=>{if(draftTimer)flushDraft();});
+  $('#workTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab);});
+  $('#versionList').addEventListener('click',e=>{if(e.target.closest('[data-diff-back]'))renderHistory();});
+  $('#newDraftBtn').addEventListener('click',()=>showTab('plan'));$('#libNewBtn').addEventListener('click',()=>showTab('plan'));$('#libraryList').addEventListener('click',e=>{if(e.target.closest('[data-act="edit"]')&&!$('#libraryModal').classList.contains('open'))showTab('plan');});
+  document.addEventListener('input',e=>{const el=e.target;if(el.dataset.fieldState){e4().fieldStates[el.dataset.fieldState]=el.value;updateFieldStates();autoSaveDraft();return;}if(el.id==='homeSearch'){const q=el.value.toLowerCase();$$('[data-home-item]').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));return;}if(el.dataset.scalar){e4()[el.dataset.scalar]=el.value;autoSaveDraft();updateDerived();return;}const row=el.closest('[data-row]'),list=el.closest('[data-list]');if(row&&list&&el.dataset.vprop){const k=list.dataset.list,r=listFor(k)[Number(row.dataset.row)];if(!r)return;r[el.dataset.vprop]=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(row.querySelector('[data-row-count]'))row.querySelector('[data-row-count]').textContent=k==='platforms'&&Number(r.main)>0?`${countChars(r.text||'')} / ${r.main}자 · ${countChars(r.text||'')>Number(r.main)?'초과':'남은 '+(Number(r.main)-countChars(r.text||''))+'자'}`:countChars(r.text||'')+'자';if(k==='platforms'&&el.dataset.vprop==='name')$('#modulePlatform').innerHTML=platformOptions(e4().modulePlatform);if(el.dataset.vprop==='name')row.querySelector('strong').textContent=r.name||defs[k].label;if(k==='relations'){const rel=row.querySelector('.v4-relation');rel.children[0].textContent=r.from||'인물 A';rel.children[1].textContent=r.kind||'관계';rel.children[2].textContent=r.to||'인물 B';}touch(k);updateDerived();return;}if(el.id==='aiPreset'||el.id==='aiPlatform'||el.id==='modulePlatform'){e4()[el.id]=el.value;if(el.id==='aiPreset')applyPresetIncludes();autoSaveDraft();updateDerived();}if(el.dataset.include){e4().aiInclude[el.dataset.include]=el.checked;autoSaveDraft();updateDerived();}if(el.id==='useGuidelines'){e4().useGuidelines=el.checked;autoSaveDraft();updateDerived();}});
+  document.addEventListener('change',async e=>{const el=e.target;if(el.id==='fullRestore'){const file=el.files?.[0];if(!file)return;try{const r=JSON.parse(await file.text());if(r.format!=='STRAWBERRY_WORKSPACE_V4'||!Array.isArray(r.library)||!r.library.every(validItem)||!validItem(r.draft))throw Error('형식 오류');if(!confirm('현재 보관함, 공통 자료, 초안을 백업 내용으로 교체할까?'))return;const restored=r.library.map(migrateItem).map(x=>({...x,id:x.id||genId()}));if(!await commitLibrary(()=>restored,restored.map(x=>x.id)))return;common=normalCommon(r.common);saveJSON(KEY_COMMON,common);safeApply(r.draft,restored.some(x=>x.id===r.draft.id)?r.draft.id:null);showToast('작업실 복원 완료!');}catch{showToast('올바른 v4 전체 백업이 아니야.');}finally{el.value='';}return;}if(!el.hasAttribute('data-upload-image')&&!el.hasAttribute('data-upload-text'))return;if(el.hasAttribute('data-upload-image')&&!ENABLE_IMAGES){el.value='';return;}const k=el.closest('[data-list]').dataset.list,i=Number(el.closest('[data-row]').dataset.row),r=listFor(k)[i],f=el.files?.[0];if(!f||!r)return;try{if(el.hasAttribute('data-upload-image')){if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)||f.size>4*1024*1024)throw Error('PNG/JPG/WEBP/GIF 4MB 이하만 가능');const uri=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f);});if(listFor(k)[i]!==r)return;r.image=uri;r.filename=f.name;if(!r.name)r.name=f.name;}else{if(f.size>1024*1024)throw Error('TXT/MD 1MB 이하만 가능');const t=await f.text();if(listFor(k)[i]!==r)return;r.text=t;if(!r.name)r.name=f.name;}touch(k);redraw(k);}catch(err){showToast(err.message||'파일 읽기 실패');}});
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.add;if(k&&defs[k]){const r=newRow(k);if(['tests','reviews'].includes(k))r.version=studio.version;listFor(k).push(r);touch(k);redraw(k);return;}const row=b.closest('[data-row]'),list=b.closest('[data-list]');if(row&&list&&b.dataset.op){const k=list.dataset.list,items=listFor(k),i=Number(row.dataset.row),r=items[i];if(!r)return;switch(b.dataset.op){case 'delete':if(!confirm('이 기록을 삭제할까?'))return;items.splice(i,1);break;case 'up':if(i>0)[items[i-1],items[i]]=[items[i],items[i-1]];break;case 'down':if(i<items.length-1)[items[i+1],items[i]]=[items[i],items[i+1]];break;case 'copy':copyText(r.text||r.first||'', '복사 완료!');return;case 'remove-image':delete r.image;break;case 'lore':studio.lore.push({name:r.name,keywords:'',text:r.text,platform:$('#modulePlatform').value||'투킷',limit:0});r.enabled=false;renderLore();break;case 'template':common.templates.push({name:r.name,text:r.text});saveJSON(KEY_COMMON,common);showToast('공통 모듈로 저장했어!');return;case 'use':e4().modules.push({name:r.name,text:r.text,enabled:true});autoSaveDraft();showToast('현재 작품 모듈에 추가했어!');return;case 'idea':if(!confirm('현재 작품 자유 메모에 추가할까?'))return;$('#f_notes').value+=`\n${r.name}\n${r.text}`;updateFieldStates();autoSaveDraft();r.state='기획 전환';break;}touch(k);redraw(k);return;}if(b.dataset.project){const r=library.find(x=>x.id===b.dataset.project);if(r)confirmLeave().then(ok=>{if(!ok)return;const t=library.find(x=>x.id===r.id)||r;applyFormData(t,t.id);showTab('plan');});return;}const act=b.dataset.vact;if(!act)return;const x=e4();switch(act){case 'resume':showTab('plan');return;case 'new':confirmLeave().then(ok=>{if(ok){resetForm(false);showTab('plan');}});return;case 'library':$('#openLibraryBtn').click();return;case 'default-modules':moduleNames.forEach(name=>{if(!x.modules.some(r=>r.name===name))x.modules.push({name,text:'',enabled:name!=='선택형 특수 모드'});});redraw('modules');break;case 'copy-modules':copyText(assembled(),'조립본 복사 완료!');return;case 'apply-modules':{const p=$('#modulePlatform').value;if(!confirm(`${p}의 메인 프롬프트를 조립본으로 교체할까?`))return;if(studio.budgets[p]){studio.budgets[p].text=assembled();renderBudgets();}else{const r=x.platforms.find(r=>r.name===p);if(r)r.text=assembled();redraw('platforms');}break;}case 'check-lore':checkLore();return;case 'check-prompt':checkPrompt();return;case 'review-prompt':{const i=common.instructions.findIndex(r=>r.name==='프롬프트 검토');if(i<0){showToast('공통 자료에 [프롬프트 검토] 지시문이 없어.');return;}x.aiPreset=String(i);x.aiPlatform=$('#promptCheckPlatform')?.value||x.aiPlatform;applyPresetIncludes();autoSaveDraft();showTab('ai');return;}case 'copy-ai':copyText(aiText(),'AI 요청문 복사 완료!');return;case 'download-ai':downloadFile(aiText(),`AI요청_${safeFilename($('#f_title').value)}_${dateStamp()}.txt`);return;case 'open-common':showTab('common');return;case 'default-tests':defaultTests.forEach(name=>{if(!x.tests.some(r=>r.name===name))x.tests.push({...newRow('tests'),name,version:studio.version});});redraw('tests');break;case 'copy-tests':copyText(testText(x.tests.filter(r=>r.status!=='통과')),'미통과 목록 복사 완료!');return;case 'default-tasks':['메인 프롬프트 등록','로어북 등록','시작 상황 등록','소개문 등록','표지·이미지 업로드','최종 테스트','공개 설정 확인'].forEach(name=>{if(!x.tasks.some(r=>r.name===name))x.tasks.push({name,done:false,note:''});});redraw('tasks');break;case 'release-pack':downloadFile(releasePack(),`출시패키지_${safeFilename($('#f_title').value)}_${dateStamp()}.txt`);return;case 'full-backup':downloadFile(JSON.stringify({format:'STRAWBERRY_WORKSPACE_V4',library,common,draft:readFormData()},null,2),`ddiniStudio_Backup_${dateStamp()}.json`,'application/json');return;case 'reset-instructions':if(!confirm('현재 공통 지시문을 기본값으로 교체할까?'))return;common.instructions=defaultInstructions.map(([name,text])=>({name,text}));saveJSON(KEY_COMMON,common);renderV4();return;}autoSaveDraft();updateDerived();});
+
+  // ===== 프롬프트 검토 =====
+  function applyPresetIncludes(){const x=e4(),pr=common.instructions[Number(x.aiPreset||0)],inc=PRESET_INCLUDES[pr?.name];if(!inc)return;for(const k of ['planning','cast','prompt','lore','modules','images','reviews','tests','starts'])x.aiInclude[k]=inc.includes(k);if(common.guidelines.length)x.useGuidelines=true;$$('[data-include]').forEach(cb=>{cb.checked=Boolean(x.aiInclude[cb.dataset.include]);});const g=$('#useGuidelines');if(g)g.checked=x.useGuidelines;updateDerived();}
+  function checkPrompt(){
+    const out=$('#promptCheckOut');if(!out)return;
+    const p=$('#promptCheckPlatform')?.value||'투킷',d=readFormData(),t=platformText(p,d)||'';
+    if(!t.trim()){out.textContent=`${p} 메인 프롬프트가 비어 있어요.`;return;}
+    const lines=t.split('\n'),res=[];const add=(lv,msg)=>res.push(`${lv} ${msg}`);
+    const where=re=>lines.map((l,i)=>re.test(l)?i+1:0).filter(Boolean);
+    const lim=Number(d.studio.budgets[p]?.limit||d.studio.extra.platforms.find(r=>r.name===p)?.main)||0,n=countChars(t);
+    if(lim&&n>lim)add('🔴',`글자 수 ${n.toLocaleString()} / ${lim.toLocaleString()}자 · ${(n-lim).toLocaleString()}자 초과`);else add('🟢',`글자 수 ${n.toLocaleString()}${lim?' / '+lim.toLocaleString():''}자`);
+    for(const [label,re] of [['AI 제안 요청 표시',/미정 — AI 제안 요청/],['미사용 표시',/이번 작품 미사용/],['[기획 가이드] 문구',/\[기획 가이드\]/],['미정·TODO 메모',/(^|[\s(\[])(미정|TODO|todo|작성 예정|추후 작성)([\s)\]:.]|$)/],['물음표 자리표시',/\?\?/]]){const ln=where(re);if(ln.length)add('🔴',`${label}가 남아 있어요 (${ln.length}곳 · ${ln.slice(0,8).join(', ')}번째 줄)`);}
+    const tok=[...t.matchAll(/\{+\s*(user|char)\s*\}+/gi)].map(m=>m[0]).filter(v=>v!=='{{user}}'&&v!=='{{char}}');
+    if(tok.length)add('🔴',`치환자 오타: ${[...new Set(tok)].slice(0,6).join(' ')} → {{user}} / {{char}}로 써야 플랫폼에서 바뀌어요`);
+    if(!/\{\{user\}\}/.test(t))add('🟡','{{user}}가 한 번도 안 나와요. 유저 호칭을 고정 이름으로 쓴 건 아닌지 확인해요.');
+    const fences=(t.match(/^\s*```/gm)||[]).length;if(fences%2)add('🟠',`코드블록 \`\`\` 개수가 홀수(${fences}개)예요. 닫는 표시가 빠졌을 수 있어요.`);
+    const open=(t.match(/<(?!\/|!|br\b|hr\b|img\b|input\b|meta\b|path\b|circle\b|rect\b|line\b|polyline\b|polygon\b|ellipse\b|stop\b|use\b)[a-zA-Z][\w-]*(\s[^<>]*)?(?<!\/)>/g)||[]).length,close=(t.match(/<\/[a-zA-Z][\w-]*>/g)||[]).length;if(open!==close)add('🟠',`HTML 태그 여닫음 개수가 달라요 (열림 ${open} / 닫힘 ${close}). 상태창 HTML을 확인해요.`);
+    const seen=new Map();lines.forEach((l,i)=>{const k=l.trim().replace(/\s+/g,' ');if(countChars(k)>=15&&!/^[-=#*`|>]+$/.test(k)){if(!seen.has(k))seen.set(k,[]);seen.get(k).push(i+1);}});
+    const dup=[...seen.entries()].filter(([,v])=>v.length>1);if(dup.length)add('🟡',`똑같은 문장이 반복돼요 (${dup.length}종). 토큰 낭비일 수 있어요.\n   `+dup.slice(0,5).map(([k,v])=>`${v.join('·')}번째 줄: ${k.slice(0,40)}${countChars(k)>40?'…':''}`).join('\n   '));
+    if(!/(사칭|대신\s*(말|서술|행동|결정|묘사)|\{\{user\}\}\s*(의)?\s*(대사|행동|감정|생각|반응|선택)[^\n]{0,20}(쓰지|서술하지|묘사하지|결정하지|정하지|금지|하지 마)|유저[^\n]{0,15}(대사|행동|감정|선택)[^\n]{0,20}(쓰지|서술하지|묘사하지|결정하지|금지|하지 마))/.test(t))add('🟠','유저 사칭을 막는 규칙을 못 찾았어요. ({{user}}의 대사·행동을 대신 쓰지 않는다는 문장)');
+    const names=[...d.studio.cast.map(c=>c.name.trim()),...(d.studio.extra.charTags||[]).map(c=>String(c.name||'').trim())].filter(v=>v&&countChars(v)<=12);const miss=[...new Set(names)].filter(v=>!t.includes(v));if(miss.length)add('🟡',`프롬프트에 안 나오는 인물: ${miss.join(', ')} (로어북에만 넣었다면 괜찮아요)`);
+    const lore=d.studio.lore.filter(r=>r.platform===p);const loreDup=lore.filter(r=>countChars(r.text.trim())>=30&&t.includes(r.text.trim().slice(0,30)));if(loreDup.length)add('🟡',`로어북 내용이 메인 프롬프트에도 들어 있어요: ${loreDup.map(r=>r.name||'이름 없음').join(', ')}`);
+    const state=d.studio.extra.fieldStates||{},unfixed=Object.entries(state).filter(([,v])=>v!=='fixed').map(([k])=>(ALL_FIELDS.find(f=>f.key===k)||{}).label).filter(Boolean);if(unfixed.length)add('ℹ️',`아직 확정 안 된 기획 항목: ${unfixed.join(', ')}. 프롬프트에 확정처럼 들어갔는지 확인해요.`);
+    const bad=res.filter(r=>/^(🔴|🟠)/.test(r)).length;
+    out.textContent=`[${p}] ${bad?`확인할 것 ${bad}개`:'형식상 큰 문제는 못 찾았어요'}\n\n`+res.join('\n')+'\n\n※ 형식 위주 점검이라 설정 충돌·캐릭터 붕괴는 못 잡아요. [AI 검토 요청 만들기]로 확인해요.';
+  }
+
+  // ===== v4.0.1 안전장치 =====
+  const ENABLE_IMAGES = false; // 이미지 업로드 숨김. 다시 쓰려면 true
+  const TAB_ID = genId();
+  let channel = null; try { channel = new BroadcastChannel('strawberry-studio-v4'); } catch {}
+  let libraryQueue = Promise.resolve();
+  function dbPut(key, value) { return new Promise((resolve, reject) => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(clone(value), key); tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error || new Error('abort')); } catch (e) { reject(e); } }); }
+  async function readLatestLibrary() {
+    let raw;
+    try { raw = db ? await withTimeout(dbRead(KEY_LIBRARY), 4000) : loadJSON(KEY_LIBRARY, []); } catch { raw = library; }
+    return Array.isArray(raw) ? raw.filter(validItem).map(migrateItem) : [];
+  }
+  async function writeLibrary(list) {
+    if (db) await withTimeout(dbPut(KEY_LIBRARY, list), 8000);
+    else localStorage.setItem(KEY_LIBRARY, JSON.stringify(list));
+  }
+  // 저장 직전에 최신 보관함을 다시 읽고, mutate가 바꾼 결과만 기록한다. 실제로 기록된 뒤에만 true.
+  function commitLibrary(mutate, ids = []) {
+    const run = libraryQueue.then(async () => {
+      setSaveStatus('보관함 저장 중…');
+      const latest = await readLatestLibrary();
+      const next = await mutate(latest.slice());
+      if (!Array.isArray(next)) return false;
+      try { await writeLibrary(next); }
+      catch (err) {
+        console.error(err);
+        setSaveStatus('보관함 저장 실패 · 백업 권장');
+        showSaveFailure('보관함 저장에 실패했어. 화면의 내용은 아직 남아 있으니 [백업 받기]부터 눌러 줘.');
+        return false;
+      }
+      library = next;
+      hideSaveFailure();
+      setSaveStatus(draftStatusText());
+      try { channel?.postMessage({ type: 'library', from: TAB_ID, ids }); } catch {}
+      return true;
+    });
+    libraryQueue = run.catch(() => false);
+    return run.catch(err => { console.error(err); showSaveFailure('보관함 저장 중 오류가 났어. [백업 받기]로 지금 내용을 보관해 줘.'); return false; });
+  }
+  function hasContent(d) { return Object.values(d.fields).some(Boolean) || JSON.stringify(normalizeStudio(d.studio, false)) !== JSON.stringify(normalizeStudio({}, false)); }
+  function isDirty() {
+    const d = readFormData();
+    if (currentId) { const it = library.find(x => x.id === currentId); return !it || snapshotFingerprint(it) !== snapshotFingerprint(d); }
+    return hasContent(d);
+  }
+  function draftStatusText() { try { return isDirty() ? '초안 자동저장됨 · 보관함 저장은 💾' : (currentId ? '보관함에 저장된 상태' : '초안 자동저장됨'); } catch { return '초안 자동저장됨'; } }
+  // 프로젝트를 바꾸기 전에 저장 안 한 수정이 있으면 묻는다.
+  async function confirmLeave() {
+    if (!isDirty()) return true;
+    if (confirm('보관함에 저장하지 않은 수정이 있어.\n\n[확인] 저장하고 넘어가기\n[취소] 다른 선택 보기')) return await saveToLibrary(false);
+    return confirm('저장하지 않고 넘어갈까?\n이번 수정 내용은 사라져.');
+  }
+  function alertBar() {
+    let bar = $('#v4-alert');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'v4-alert'; bar.setAttribute('role', 'alert');
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#fff0f3;color:#8a1538;border-bottom:2px solid #f3a3b8;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)';
+      bar.innerHTML = '<span data-msg style="flex:1 1 220px;min-width:0"></span><button type="button" class="btn sm primary" data-alert-backup>백업 받기</button><button type="button" class="btn sm" data-alert-close aria-label="알림 닫기">닫기</button>';
+      bar.querySelector('[data-alert-backup]').addEventListener('click', () => downloadFile(JSON.stringify({ format: 'STRAWBERRY_WORKSPACE_V4', library, common, draft: readFormData() }, null, 2), `ddiniStudio_Backup_${dateStamp()}.json`, 'application/json'));
+      bar.querySelector('[data-alert-close]').addEventListener('click', () => { bar.style.display = 'none'; });
+      document.body.prepend(bar);
+    }
+    return bar;
+  }
+  function showSaveFailure(msg) { const bar = alertBar(); bar.dataset.kind = 'fail'; bar.querySelector('[data-msg]').textContent = '⚠️ ' + msg; bar.querySelector('[data-alert-backup]').hidden = false; bar.style.display = 'flex'; }
+  function showTabNotice(msg) { const bar = alertBar(); if (bar.style.display === 'flex' && bar.dataset.kind === 'fail') return; bar.dataset.kind = 'tab'; bar.querySelector('[data-msg]').textContent = '🍓 ' + msg; bar.querySelector('[data-alert-backup]').hidden = true; bar.style.display = 'flex'; }
+  function hideSaveFailure() { const bar = $('#v4-alert'); if (bar && bar.dataset.kind === 'fail') bar.style.display = 'none'; }
+  function announceTab() { try { channel?.postMessage({ type: 'hello', from: TAB_ID }); } catch {} }
+  if (channel) channel.onmessage = async ({ data: m }) => {
+    if (!m || m.from === TAB_ID) return;
+    if (m.type === 'hello') { channel.postMessage({ type: 'here', from: TAB_ID }); showTabNotice('다른 탭에서도 ddini studio가 열려 있어. 한 탭에서만 작업하는 게 안전해.'); return; }
+    if (m.type === 'here') { showTabNotice('다른 탭에서도 ddini studio가 열려 있어. 한 탭에서만 작업하는 게 안전해.'); return; }
+    if (m.type === 'library') {
+      library = await readLatestLibrary();
+      updateStatusBanner();
+      if ($('#libraryModal')?.classList.contains('open')) renderLibrary();
+      if (currentId && Array.isArray(m.ids) && m.ids.includes(currentId)) showTabNotice('지금 편집 중인 프로젝트가 다른 탭에서 저장됐어. 여기서 저장하면 그쪽 내용은 버전 기록의 "이전 저장본"으로 남아.');
+      setSaveStatus(draftStatusText());
+    }
+  };
+
+  bootV4();
+})();
+</script>
+</body>
+</html>
