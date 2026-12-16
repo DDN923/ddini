@@ -327,6 +327,7 @@
 // body를 쓰면 누를 때 소식 전문 팝업이 뜨고(작품 바로가기 버튼 포함), 안 쓰면 작품 상세가 바로 열림
 // 예) { date: "2026.11.20", work: "모두가 나를 싫어한다", text: "v3.0 업데이트", body: "상점 추가\n판정 블록 추가" }
 const NEWS = [
+  { date: "2026.12.17", work: "제7임시분견대 - 라일", text: "신작 「제7임시분견대 - 라일」 공개" },
   { date: "2026.12.15", work: "두 번째 첫사랑", text: "T Series 「두 번째 첫사랑」 공개" },
   { date: "2026.12.14", work: "적합도 99.1%, 신뢰도 0%", text: "신작 「적합도 99.1%, 신뢰도 0%」 공개" },
   { date: "2026.12.07", work: "모두가 나를 싫어한다", text: "「모두가 나를 싫어한다」 업데이트", body: "신규 캐릭터 추가\n퀘스트 SVG 추가\n상점 · 판정 시스템 추가\n세계관 보충" },
@@ -367,7 +368,7 @@ const ORIGINAL = [
     },
   }),
   W("과부하 황족들의 인간 진정제가 되었다", ["로맨스 판타지","HL","BL","GL"], { cover: "covers/overload.webp" }),
-  W("제7임시분견대 - 라일", ["판타지·SF","HL","BL"], { soon: true, plat: ["베이비챗"], cover: "covers/lyle.webp", links: { intro: "https://ddn923.github.io/arvion/" } }),
+  W("제7임시분견대 - 라일", ["판타지·SF","HL","BL"], { cover: "covers/lyle.webp", links: { intro: "https://ddn923.github.io/arvion/" } }),
   W("적합도 99.1%, 신뢰도 0%", ["현대 판타지","HL","BL"], { date: "2026.12.14", plat: ["투킷"], cover: "covers/jeokhapdo.webp", links: { intro: "https://ddn923.github.io/resonance-991/", 투킷: "https://tookit.ai/character/u/7709e3d6-5b29-4db7-9177-5ce0bd3ea95a/profile" } }),
   W("글레이즈드 앤 바이트", ["현대 판타지","미스터리·스릴러","로맨틱 코미디","HL","BL"], { date: "2026.12.01", updated: "2026.12.04", plat: ["투킷"], cover: "covers/glazed-and-bite-owen.webp", links: { intro: "https://ddn923.github.io/ddini/intro/glazed-and-bite/", 투킷: "https://tookit.ai/character/u/4f4ce213-61c4-4227-b55b-bc04601b29b7/profile", 베이비챗: "" } }),
   W("고양이인 줄 알았는데", ["로맨스 판타지","로맨틱 코미디","HL","BL"], { date: "2026.12.07", plat: ["투킷"], cover: "covers/not-a-cat.webp", links: { intro: "https://ddn923.github.io/not-a-cat/", 투킷: "https://tookit.ai/character/u/fc7cdeb7-6dd3-451d-9575-9e04eaad4947/profile", 베이비챗: "" } }),
@@ -413,6 +414,7 @@ const DATES = {
   "이제는 네 차례야": "2026.11.17",
   "하룻밤의 미련": "2026.12.03",
   "두 번째 첫사랑": "2026.12.15",
+  "제7임시분견대 - 라일": "2026.12.17",
 };
 for (const w of [...ORIGINAL, ...TSERIES]) if (DATES[w.title]) w.date = DATES[w.title];
 
@@ -435,6 +437,7 @@ const LINKS = {
   "이제는 네 차례야": ["https://tookit.ai/character/u/0fc26954-329e-41a5-8cea-a29b5c6cbdc5/profile", "https://babechat.ai/character/u/0fc26954-329e-41a5-8cea-a29b5c6cbdc5/profile"],
   "하룻밤의 미련": ["https://tookit.ai/character/u/bfa228c8-81ae-4f1a-aa73-8f45a14bffe2/profile", "https://babechat.ai/character/u/bfa228c8-81ae-4f1a-aa73-8f45a14bffe2/profile"],
   "두 번째 첫사랑": ["https://tookit.ai/character/u/84b9b4e0-66ad-4042-b0c4-787bd5331e70/profile", "https://babechat.ai/character/u/84b9b4e0-66ad-4042-b0c4-787bd5331e70/profile"],
+  "제7임시분견대 - 라일": ["https://tookit.ai/character/u/f407b5b0-f260-4e34-b11a-6c4daf3bfb08/profile", "https://babechat.ai/character/u/f407b5b0-f260-4e34-b11a-6c4daf3bfb08/profile"],
 };
 for (const w of [...ORIGINAL, ...TSERIES]) {
   const l = LINKS[w.title]; if (!l) continue;
