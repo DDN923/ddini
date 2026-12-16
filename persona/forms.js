@@ -223,3 +223,9 @@ PF("제7임시분견대 - 애런", {
   cover: "aaron.webp",
   external: "https://ddn923.github.io/arvion/#builder",
 });
+
+PF("제7임시분견대 - 라일", {
+  slug: "lyle",
+  cover: "lyle.webp",
+  external: "https://ddn923.github.io/arvion/#builder",
+});
