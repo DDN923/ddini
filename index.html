@@ -184,6 +184,15 @@
   .guide li{counter-increment:g;position:relative;padding-left:30px;font-size:14px;word-break:keep-all}
   .guide li::before{content:counter(g);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
     background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .rel{display:grid;gap:10px}
+  .rel-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border:1px solid var(--line);border-radius:14px;
+    background:var(--surface);color:inherit;transition:border-color .2s}
+  .rel-card:hover{border-color:var(--accent)}
+  .rel-card .cover{width:72px;flex:none;border-radius:10px}
+  .rel-card .rel-tx{flex:1;min-width:0}
+  .rel-card b{font-size:15px;display:block}
+  .rel-card .desc{margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rel-card .rel-go{flex:none;font-size:20px;color:var(--accent-ink);padding:0 4px}
   .empty-note{font-size:13px;color:var(--muted);padding:14px;text-align:center;border:1px dashed var(--line);border-radius:12px}
   .links{display:flex;flex-wrap:wrap;gap:8px}
   .links button{flex:1 1 120px}
@@ -902,6 +911,7 @@ const DETAIL = {
       "/요약 · /스킵 · /보고서 명령어로 진행 요약, 며칠 건너뛰기, 그가 본부에 올리는 감찰 보고서를 볼 수 있어요.",
       "추천 페르소나와 페르소나 빌더는 캐릭터 소개 페이지에 있어요.",
     ],
+    related: ["임시분견대 - 애런"],
   },
 
   "임시분견대 - 애런": {
@@ -923,6 +933,7 @@ const DETAIL = {
       "/요약 · /스킵 · /기록 · !영어 명령어로 기록 정리, 시간 건너뛰기, 숨겨둔 비공식 진료 차트·관찰 메모, 영어 대사 병기를 쓸 수 있어요.",
       "추천 페르소나와 페르소나 빌더는 캐릭터 소개 페이지에 있어요.",
     ],
+    related: ["임시분견대 - 라일"],
   },
 
 };
@@ -1069,6 +1080,11 @@ function openDetail(w){
   const btns = [["intro","캐릭터 소개 페이지"], ...w.plat.map(p => [p, p])]
     .map(([k, label], n) => `<button class="${n ? "main" : ""}${w.links[k] ? "" : " off"}" data-l="${esc(k)}" data-n="${esc(label)}">${esc(label)}</button>`).join("")
     + personaBtn(w);
+  // 관련 작품: DETAIL의 related에 적은 작품 (같은 세계관 등). 누르면 그 작품 상세로 넘어감
+  const rel = (w.related || []).map(t => [...ORIGINAL, ...TSERIES].find(x => x.title === t)).filter(Boolean);
+  const related = rel.length ? `<div class="p-sec"><h5>Related<span>관련 작품</span></h5><div class="rel">${rel.map(r =>
+      `<button class="rel-card" data-rel="${esc(r.title)}"><div class="cover">${coverHTML(r)}</div>`
+      + `<div class="rel-tx"><b>${esc(r.title)}</b><p class="desc">${esc(r.desc || "")}</p></div><span class="rel-go" aria-hidden="true">›</span></button>`).join("")}</div></div>` : "";
 
   $("panel").innerHTML = `
     <button class="p-x" id="pX" aria-label="닫기">✕</button><div class="p-cover">${coverHTML(w)}<div class="badges">${typeBadge(TSERIES.includes(w) ? "T" : "O")}${w.soon ? `<span class="badge">COMING SOON</span>` : w.updated ? `<span class="badge">UPDATE ${esc(w.updated)}</span>` : ""}</div></div>
@@ -1077,6 +1093,7 @@ function openDetail(w){
       <div class="p-sec"><div class="links">${btns}</div></div>
       <div class="p-sec"><h5>Characters<span>등장인물</span></h5>${chars}</div>
       <div class="p-sec"><h5>Play Guide<span>플레이 가이드</span></h5>${guide}</div>
+      ${related}
     </div>`;
   $("panel").scrollTop = 0;
   xAnchor = 0;
@@ -1144,6 +1161,8 @@ document.addEventListener("keydown", e => {
 });
 $("sheet").addEventListener("click", e => {
   if (e.target.id === "sheet" || e.target.id === "pX") return closeDetail();
+  const rl = e.target.closest("[data-rel]");
+  if (rl) { const r = [...ORIGINAL, ...TSERIES].find(x => x.title === rl.dataset.rel); if (r) return openDetail(r); }
   const pb = e.target.closest("[data-pb]");
   if (pb) { const u = pb.dataset.pb; return /^https?:/.test(u) ? window.open(u, "_blank", "noopener") : location.href = u; }
   const b = e.target.closest("[data-l]");
