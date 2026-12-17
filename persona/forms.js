@@ -226,6 +226,6 @@ PF("임시분견대 - 애런", {
 
 PF("임시분견대 - 라일", {
   slug: "lyle",
-  cover: "lyle.webp",
+  cover: "lyle-snow.webp",
   external: "https://ddn923.github.io/arvion/#builder",
 });
