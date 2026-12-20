@@ -101,7 +101,7 @@ if(e.guide.length)h+='<section class=sec><h3>Play Guide<span>플레이 가이드
 if(e.related.length)h+='<section class=sec><h3>Related<span>관련 작품</span></h3>'+e.related.map(r=>'<button class=item onclick="detail('+r+')"><span>'+esc(works[r][0])+'</span><b>↗</b></button>').join('')+'</section>';
 return h}
 
-function item(n){let x=NEWS[n],nw=/공개|오픈/.test(x.text),k=x.text.indexOf('「'),pre=k>0?x.text.slice(0,k).trim():'',t=k>0?x.text.slice(k):x.text;return '<button class=item onclick="post('+n+')"><span><small>'+x.date+'</small><em class="tag'+(nw?' new':'')+'">'+(nw?'NEW':'UPDATE')+'</em>'+(pre?'<span class=pre>'+esc(pre)+'</span>':'')+esc(t)+'</span><b>↗</b></button>'}
+function item(n){let x=NEWS[n],nw=/공개|오픈/.test(x.text),k=x.text.indexOf('「'),pre=k>0?x.text.slice(0,k).trim():'',t=k>0?x.text.slice(k):x.text;return '<button class=item onclick="post('+n+')"><span><small>'+x.date+'</small><em class="tag'+(nw?' new':'')+'">'+(nw?'NEW':'UPDATE')+'</em>'+(pre?'<span class=pre>'+esc(pre)+'</span>':'')+esc(t)+'</span></button>'}
 function post(n){let x=NEWS[n];if(!x.body){if(x.i>=0)detail(x.i);return}info(x.text,'<p class=date></p><p class=body></p>'+(x.i>=0?'<a href="#" class=go>작품 보러 가기 →</a>':''));pop.querySelector('.date').textContent=x.date;pop.querySelector('.body').textContent=x.body;let g=pop.querySelector('.go');if(g)g.onclick=e=>{e.preventDefault();detail(x.i)}}
 function allNews(){info('News',NEWS.map((_,n)=>item(n)).join(''))}
 document.querySelector('.news').insertAdjacentHTML('beforeend',NEWS.slice(0,3).map((_,n)=>item(n)).join(''))
