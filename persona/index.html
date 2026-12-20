@@ -97,6 +97,7 @@
   .pc .kw span{font-size:11px;background:var(--cover);border-radius:999px;padding:2px 8px;color:var(--muted)}
   .pc.on{border-color:var(--accent-ink);box-shadow:0 0 0 3px rgba(var(--tint),.35);animation:pop .3s ease}
   .pc.self .ini{background:var(--surface);border:1.5px dashed var(--accent);font-family:"Noto Sans KR";font-size:20px}
+  .pc.rnd .ini{background:var(--accent-ink);color:var(--surface);font-family:"Noto Sans KR";font-size:19px}
   @keyframes pop{50%{transform:scale(1.03)}}
 
   /* 입력 */
@@ -290,6 +291,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="forms.js"></script>
+<script src="random.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -319,6 +321,7 @@ const WIDE = ["look", "personality", "past", "secret", "likes"];
 const forms = PERSONA_FORMS;
 const drafts = {};          // 작품별 작성 내용 (이 페이지에서만 보존)
 let cur = null, values = {}, cmdValue = "", picked = null, modified = false, copied = false, missWarned = false;
+let touched = new Set(), cmdTouched = false; // 랜덤 생성 뒤 직접 고친 칸 (다시 뽑을 때 그대로 둡니다)
 let selectionVersion = 0, personaVersion = 0, commandVersion = 0, fieldsVersion = 0, coverHue = null;
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollToElement = (el, block = "start") => el?.scrollIntoView({behavior: reducedMotion() ? "instant" : "smooth", block});
@@ -331,7 +334,7 @@ function invalidatePersona(){
   document.querySelectorAll(".field.miss").forEach(f => {f.classList.remove("miss"); f.querySelector("[aria-invalid]")?.removeAttribute("aria-invalid");});
 }
 function saveDraft(){
-  if (cur) drafts[cur.slug] = {values: {...values}, picked, modified, cmdValue, copied, missWarned};
+  if (cur) drafts[cur.slug] = {values: {...values}, picked, modified, cmdValue, copied, missWarned, touched: [...touched], cmdTouched};
 }
 
 function spec(f){
@@ -383,8 +386,8 @@ function select(i){
   saveDraft();
   fieldsVersion++; // 이전 입력칸의 지연된 blur/change 이벤트를 무시합니다.
   // 추천 기반 기록(커스텀 포함)은 다른 작품으로 전달하지 않습니다.
-  // 직접 작성한 기본 정보는 처음 방문하는 작품에만 전달합니다.
-  const carry = {}; if (typeof picked !== "number") KEEP.forEach(k => { if (values[k]) carry[k] = values[k]; });
+  // 직접 작성한 기본 정보는 처음 방문하는 작품에만 전달합니다. (랜덤으로 뽑은 기록도 전달하지 않습니다.)
+  const carry = {}; if (picked === null || picked === "self") KEEP.forEach(k => { if (values[k]) carry[k] = values[k]; });
   cur = next;
   const draft = drafts[cur.slug];
   values = {...(draft ? draft.values : carry)};
@@ -392,6 +395,8 @@ function select(i){
   modified = draft ? draft.modified : false;
   copied = draft ? draft.copied : false;
   missWarned = draft ? draft.missWarned : false;
+  touched = new Set(draft ? draft.touched || [] : []);
+  cmdTouched = draft ? !!draft.cmdTouched : false;
   const cmds = cur.command || [];
   cmdValue = draft && cmds.some(c => c.value === draft.cmdValue) ? draft.cmdValue : (cmds[0]?.value || "");
   const version = ++selectionVersion;
@@ -427,6 +432,7 @@ function select(i){
 function renderPresets(){
   const ps = cur.presets || [];
   $("presets").innerHTML = ps.map((p, n) => `<button class="pc${picked === n ? " on" : ""}" data-p="${n}" aria-pressed="${picked === n}"><span class="ini">${esc([...p.label][0])}</span><b>${esc(p.label)}</b>${picked === n && modified ? `<span class="custom">커스텀</span>` : ""}${p.sub ? `<small>${esc(p.sub)}</small>` : ""}${(p.tags || []).length ? `<span class="kw">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</button>`).join("")
+    + `<button class="pc rnd${picked === "random" ? " on" : ""}" data-p="random" aria-pressed="${picked === "random"}"><span class="ini">?</span><b>${picked === "random" ? "다시 뽑기" : "랜덤 생성"}</b><small>${picked === "random" ? (touched.size ? "고친 칸은 그대로 둡니다" : "누를 때마다 새 인물") : "설정이 막막할 때"}</small></button>`
     + `<button class="pc self${picked === "self" ? " on" : ""}" data-p="self" aria-pressed="${picked === "self"}"><span class="ini">+</span><b>직접 만들기</b><small>${ps.length ? "빈 기록부터 시작" : "자유 설정"}</small></button>`;
 }
 
@@ -492,6 +498,7 @@ function handleFieldInput(e){
   if (!e.target.id.startsWith("f-") || (values[k] || "") === e.target.value) return;
   values[k] = e.target.value;
   invalidatePersona();
+  if (picked === "random" && !touched.has(k)){ touched.add(k); renderPresets(); }
   if (typeof picked === "number"){
     const original = cur.presets[picked].values;
     const nextModified = specs().some(s => (values[s.key] || "") !== (original[s.key] || ""));
@@ -509,19 +516,50 @@ $("presets").addEventListener("click", e => {
   const k = b.dataset.p;
   if (k === "self"){
     if (hasOwnInput() && !confirm("작성한 내용을 지우고 빈 기록부터 시작하시겠습니까?")) return;
-    fieldsVersion++; invalidatePersona(); values = {}; picked = "self"; modified = false; toast("빈 기록을 펼쳤습니다.");
+    fieldsVersion++; invalidatePersona(); values = {}; picked = "self"; modified = false; touched = new Set(); toast("빈 기록을 펼쳤습니다.");
     renderPresets(); renderFields(); preview(); $("f-name") && $("f-name").focus({ preventScroll: true });
     return;
   }
+  if (k === "random"){ rollRandom(); return; }
   const p = cur.presets[k];
   if (!p || picked === +k) return; // 이미 선택한 추천은 다시 눌러도 기록을 유지합니다.
   if (hasOwnInput() && !confirm(`작성한 내용을 「${p.label}」로 바꾸시겠습니까?`)) return;
-  fieldsVersion++; invalidatePersona(); values = { ...p.values }; picked = +k; modified = false; toast(`「${p.label}」를 불러왔습니다. 자유롭게 수정할 수 있습니다.`);
+  fieldsVersion++; invalidatePersona(); values = { ...p.values }; picked = +k; modified = false; touched = new Set(); toast(`「${p.label}」를 불러왔습니다. 자유롭게 수정할 수 있습니다.`);
   renderPresets(); renderFields(); preview();
 });
 $("cmd").addEventListener("change", e => {
   cmdValue = e.target.value; commandVersion++; hideFallback("cmd");
+  if (picked === "random") cmdTouched = true;
 });
+
+/* 랜덤 생성: 작품별 재료(random.js)로 칸을 채웁니다.
+   다시 누르면 새로 뽑되, 뽑은 뒤 직접 고친 칸은 그대로 둡니다. */
+function rollRandom(){
+  const again = picked === "random";
+  if (!again && hasOwnInput() && !confirm("작성한 내용을 랜덤으로 뽑은 인물로 바꾸시겠습니까?")) return;
+  if (!again){ touched = new Set(); cmdTouched = false; }
+  const gen = PERSONA_RANDOM[cur.slug] || { fn: BASIC };
+  const genders = gen.genders || ["여성", "남성"];
+  const keepG = touched.has("gender") && genders.includes(values.gender) ? values.gender : null;
+  const g = keepG || R.pick(genders);
+  const out = gen.fn(g);
+  const next = {};
+  specs().forEach(s => {
+    if (touched.has(s.key)) next[s.key] = values[s.key] || "";
+    else if (out[s.key]) next[s.key] = out[s.key];
+  });
+  if (touched.has("gender") && !keepG) next.gender = values.gender || ""; // '기타'처럼 직접 고른 성별은 유지
+  fieldsVersion++; invalidatePersona(); values = next; picked = "random"; modified = false;
+  const cmds = cur.command || [];
+  if (cmds.length && !cmdTouched){
+    cmdValue = R.pick(cmds).value; commandVersion++; hideFallback("cmd");
+    document.querySelectorAll('#cmd input').forEach(i => i.checked = i.value === cmdValue);
+  }
+  const kept = specs().filter(s => touched.has(s.key)).length;
+  toast(!again ? "새 인물을 뽑았습니다. 한 번 더 누르면 다시 뽑습니다."
+    : kept ? `직접 고친 칸 ${kept}개는 그대로 두고 나머지를 다시 뽑았습니다.` : "새 인물로 다시 뽑았습니다.");
+  renderPresets(); renderFields(); preview();
+}
 
 /* 복사 */
 function showManualCopy(t, kind){
