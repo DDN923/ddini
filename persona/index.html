@@ -158,6 +158,8 @@
   .btn.spark:after{content:"✦";position:absolute;top:-6px;right:-4px;color:var(--accent-ink);animation:spark .7s ease forwards}
   @keyframes spark{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.2) rotate(20deg)}100%{opacity:0;transform:translateY(-10px) scale(.8)}}
   .privacy{color:var(--muted);font-size:12px;text-align:center;padding:26px 0 6px;word-break:keep-all}
+  .privacy .clear{font:inherit;color:inherit;background:none;border:0;padding:0;margin-left:4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .privacy .clear:hover{color:var(--text)}
 
   /* 하단 바 */
   .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:5}
@@ -281,12 +283,12 @@
       </section>
     </aside>
   </div>
-  <p class="privacy">입력한 내용은 현재 페이지의 메모리에서만 보관하며 외부로 전송하지 않습니다. 페이지를 새로고침하거나 닫으면 사라집니다.</p>
+  <p class="privacy">입력한 내용은 이 기기의 브라우저에만 자동 저장되며 외부로 전송하지 않습니다. <button type="button" class="clear" id="clearDraft">이 작품 기록 지우기</button></p>
 </div>
 
 <div class="bar" id="bar">
   <div class="wrap">
-    <div class="count" id="count"><div><b>0</b> / 1,000자</div><span class="limit-note">임시 권장 기준 · 실제 제한 미확인</span><div class="gauge"><i></i></div></div>
+    <div class="count" id="count"><div><b>0</b> / 1,000자</div><span class="limit-note">투킷 페르소나 최대 1,000자</span><div class="gauge"><i></i></div></div>
     <button class="btn" id="previewGo" type="button" aria-controls="previewSection">미리보기 ↓</button>
     <a class="btn" id="play" target="_blank" rel="noopener">투킷 ↗</a>
     <button class="btn main" id="copy">페르소나 복사</button>
@@ -323,7 +325,18 @@ const KEEP = ["name", "gender", "age", "birthday", "look", "personality"]; // �
 const WIDE = ["look", "personality", "past", "secret", "likes"];
 
 const forms = PERSONA_FORMS;
-const drafts = {};          // 작품별 작성 내용 (이 페이지에서만 보존)
+const STORE = "ddini-persona-drafts"; // 작품별 작성 내용을 이 기기 브라우저(localStorage)에 자동 저장. 외부 전송 없음
+const drafts = (() => { try { const d = JSON.parse(localStorage.getItem(STORE) || "{}"); return d && typeof d === "object" ? d : {}; } catch (e) { return {}; } })();
+let storeTimer;
+function persist(){
+  clearTimeout(storeTimer);
+  storeTimer = setTimeout(() => {
+    saveDraft();
+    for (const k in drafts){ const d = drafts[k]; if (!d.picked && d.picked !== 0 && !Object.values(d.values || {}).some(v => String(v).trim())) delete drafts[k]; }
+    try { localStorage.setItem(STORE, JSON.stringify(drafts)); } catch (e) {}
+  }, 300);
+}
+addEventListener("pagehide", () => { clearTimeout(storeTimer); saveDraft(); try { localStorage.setItem(STORE, JSON.stringify(drafts)); } catch (e) {} });
 let cur = null, values = {}, cmdValue = "", picked = null, modified = false, copied = false, missWarned = false;
 let touched = new Set(), cmdTouched = false; // 랜덤 생성 뒤 직접 고친 칸 (다시 뽑을 때 그대로 둡니다)
 let autoKeys = new Set(); // 칸별 랜덤으로 채운 뒤 아직 손대지 않은 칸 (다른 작품으로 전달하지 않습니다)
@@ -493,9 +506,10 @@ function preview(){
   updateWritten();
   const c = $("count");
   c.className = "count" + (n > limit ? " over" : n > limit * .8 ? " warn" : "");
-  c.innerHTML = `<div><b>${n.toLocaleString()}</b> / ${limit.toLocaleString()}자${n > limit ? " · 권장 기준을 넘었습니다." : ""}</div><span class="limit-note">임시 권장 기준 · 실제 제한 미확인</span><div class="gauge"><i style="width:${Math.min(100, n / limit * 100)}%"></i></div>`;
+  c.innerHTML = `<div><b>${n.toLocaleString()}</b> / ${limit.toLocaleString()}자${n > limit ? " · 글자 수 제한을 넘었습니다." : ""}</div><span class="limit-note">투킷 페르소나 최대 ${limit.toLocaleString()}자</span><div class="gauge"><i style="width:${Math.min(100, n / limit * 100)}%"></i></div>`;
   $("copy").disabled = !t;
   steps();
+  persist();
 }
 function steps(){
   const s = !cur || cur.external ? 1 : copied ? 3 : 2;
@@ -543,6 +557,7 @@ $("presets").addEventListener("click", e => {
 $("cmd").addEventListener("change", e => {
   cmdValue = e.target.value; commandVersion++; hideFallback("cmd");
   if (picked === "random") cmdTouched = true;
+  persist();
 });
 
 /* 랜덤 생성: 작품별 재료(random.js)로 칸을 채웁니다.
@@ -674,6 +689,13 @@ let tt; function toast(s){ const t = $("toast"); t.textContent = s; t.hidden = f
 
 /* 테마: 홈과 같은 theme.js 공유 (라이트·다크·시스템) */
 DDNTheme.bind($("themeBtn"));
+$("clearDraft").addEventListener("click", () => {
+  if (!cur || cur.external) return;
+  const i = forms.indexOf(cur);
+  delete drafts[cur.slug];
+  cur = null; values = {}; picked = null; modified = false; touched = new Set(); autoKeys = new Set();
+  select(i); toast("이 작품의 기록을 지웠습니다.");
+});
 document.addEventListener("themechange", applyTint);
 
 const want = new URLSearchParams(location.search).get("w");
@@ -683,25 +705,28 @@ measureBar();
 const showWork = i => document.querySelector(`.work[data-i="${i}"]`)?.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
 showWork(start);
 
-/* 작품 순서: 홈 「업데이트순」과 같게 (홈 index.html의 작품 목록·공개일을 그대로 읽어서 정렬)
-   COMING SOON 맨 위 → 리뉴얼일(updated), 없으면 공개일(date) 최신순 → 날짜 없는 작품 맨 뒤. 같은 날이면 홈 목록 순서 */
+/* 작품 순서: 홈 「업데이트순」과 같게 (홈 index.html의 works 목록에서 공개일·업데이트일 중 최근 날짜를 읽어 최신순)
+   전용 빌더가 있는 작품(external)은 유진 요청대로 맨 뒤에 모음. 홈에 없는 작품·날짜 없는 작품은 그 그룹 끝. 같은 날이면 홈 목록 순서 */
 (async () => {
   const box = $("works");
   try {
     const html = await (await fetch("../index.html", { cache: "no-cache" })).text();
-    const a = html.indexOf("const W = "), b = html.indexOf("/* ===================== 여기까지");
-    const d1 = html.indexOf("const DATES = {"), d2 = html.indexOf("};", d1);
-    if (a < 0 || b < a || d1 < 0 || d2 < d1) return;
-    const home = new Function(html.slice(a, b) + html.slice(d1, d2 + 2) +
-      "for (const w of ORIGINAL) if (DATES[w.title]) w.date = DATES[w.title]; return ORIGINAL;")();
-    const info = new Map(home.map((w, n) => [w.title, { soon: !!w.soon, key: w.updated || w.date || "", n }]));
-    const get = f => info.get(f.title) || { soon: false, key: "", n: 1e3 };
-    const rank = x => x.soon ? 2 : x.key ? 1 : 0;
-    const order = forms.map((f, i) => ({ i, ...get(f) })).sort((A, B) =>
-      rank(B) - rank(A) || (A.key && B.key && A.key !== B.key ? B.key.localeCompare(A.key) : 0) || A.n - B.n);
+    const a = html.indexOf("works=[");
+    if (a < 0) return;
+    let k = a + 6, depth = 0, str = false;
+    for (; k < html.length; k++){
+      const c = html[k];
+      if (str){ if (c === "\\") k++; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true; else if (c === "[") depth++; else if (c === "]" && --depth === 0) break;
+    }
+    const home = JSON.parse(html.slice(a + 6, k + 1));
+    const info = new Map(home.map((w, n) => [w[0], { key: [w[5], w[6]].filter(Boolean).sort().pop() || "", n }]));
+    const get = f => info.get(f.title) || { key: "", n: 1e3 };
+    const order = forms.map((f, i) => ({ i, ext: !!f.external, ...get(f) })).sort((A, B) =>
+      A.ext - B.ext || !!B.key - !!A.key || (A.key !== B.key ? B.key.localeCompare(A.key) : 0) || A.n - B.n);
     for (const o of order) box.appendChild(box.querySelector(`.work[data-i="${o.i}"]`));
     box.scrollLeft = 0;
-    if (!want && !modified && cur === forms[start]) select(order[0].i);
+    if (!want && !modified && !drafts[cur.slug] && cur === forms[start]) select(order[0].i);
     showWork(forms.indexOf(cur));
   } catch (e) { /* 못 읽으면 forms.js 순서 그대로 */ }
 })();
