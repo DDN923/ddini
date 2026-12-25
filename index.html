@@ -49,6 +49,8 @@ nav a{text-decoration:none;color:inherit;border:1px solid #a2bfd8;border-radius:
 .querytools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}.querytools input{margin-left:0;width:175px;min-width:0}.filter .querytools select{width:auto;max-width:none;flex:none;white-space:nowrap}.querytools input[type=search]{cursor:text}
 @media(max-width:700px){#types .querytools{flex-basis:100%;margin:3px 0 0;gap:8px}.querytools input{flex:1;width:0}.filter .querytools select{width:105px;max-width:45%}}
 dialog .sec{clear:both;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}dialog .sec h3{font:600 20px Georgia,serif;margin-bottom:12px}dialog .sec h3 span{font:12px 'Malgun Gothic',sans-serif;opacity:.6;margin-left:8px}.role{font-size:12px;font-weight:bold;color:var(--blue);margin:12px 0 8px;letter-spacing:1px}.chars{display:grid;gap:10px}.char{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;align-items:flex-start}.char img{width:84px!important;aspect-ratio:1;object-fit:cover;flex:none;border-radius:8px!important}.char b{font-size:15px}.char p{font-size:13px!important;margin:3px 0 0!important}.guide{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.6}.guide li::marker{color:var(--blue);font-weight:bold}dialog .body{white-space:pre-line}dialog .date{font-size:12px;color:var(--blue);margin:8px 0 4px}
+/* 카드 NEW·UP 라벨이 같이 뜰 때 간격 */
+.card em+em{margin-left:3px}
 /* NEWS 라벨 배지·간격 */
 .tag{display:inline-block;font:bold 9px/1 Arial;letter-spacing:.6px;padding:3px 6px 2px;border-radius:4px;margin-right:8px;vertical-align:2px;background:#e4f2ff;color:#326695}.tag.new{background:#1c354f;color:#fff}.dark .tag{background:#503544;color:#ffd1d0}.dark .tag.new{background:#edb9b2;color:#281e25}.pre{margin-right:.3em}.item small{margin-right:12px;font:11px Arial;color:var(--blue)}.item b{margin-left:6px;font-weight:400}@media(max-width:700px){.tag{font-size:8px;padding:3px 5px 2px;margin-right:6px}.item small{display:block;margin:0 0 5px}.news .item small{display:none}}
 /* 작품 카드: 썸네일 → 제목(최대 2줄, 넘치면 …) → 장르 → 한 줄 소개 */
@@ -99,7 +101,8 @@ const now=()=>Math.floor((Date.now()+32400000)/86400000);
 let today=now(),pos=0,s=0,t=0,paused=motion.matches,timer;
 const order=works.map((_,i)=>i).sort((a,b)=>recent(b)-recent(a));
 function recent(i){return Math.max(day(works[i][5]),day(works[i][6]))}
-function badge(i){let a=today-day(works[i][5]),b=today-day(works[i][6]);return a>=0&&a<30?'<em class=new>NEW</em>':b>=0&&b<14?'<em>UP</em>':''}
+/* 라벨: 공개 30일 안이면 NEW, 업데이트 14일 안이면 UP. 신작이어도 공개 뒤 업데이트가 있으면 둘 다 */
+function badge(i){let a=today-day(works[i][5]),b=today-day(works[i][6]),n=a>=0&&a<30,u=b>=0&&b<14&&day(works[i][6])>day(works[i][5]);return (n?'<em class=new>NEW</em>':'')+(u?'<em>UP</em>':'')}
 const fixed=[null,null,null]; // 고정 슬롯에는 작품 제목 입력
 function weekly(d){
 let last=[],used=works.map(()=>0),start=day('2026.12.14'),week=Math.max(0,Math.floor((d-start)/7));
