@@ -16,7 +16,7 @@
     prev.querySelector("span").textContent = i ? tabs[i - 1].textContent : "";
     next.querySelector("span").textContent = i < slides.length - 1 ? tabs[i + 1].textContent : "";
     document.body.classList.toggle("dark-slide", slides[i].id === "mafia");
-    history.replaceState(null, "", i ? "#" + slides[i].id : location.pathname + location.search);
+    try { history.replaceState(null, "", i ? "#" + slides[i].id : location.pathname + location.search); } catch {}
   }
   function go(i, jump){
     i = Math.max(0, Math.min(slides.length - 1, i));
