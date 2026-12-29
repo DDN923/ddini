@@ -34,7 +34,7 @@
   let turn, sense, mafia, step;
   const now = () => mafia ? { d: "Dec_24_2023", c: "글레이즈_패밀리", m: "!마피아" } : { d: "Dec_25_2023", c: "1막_0/3" };
   const level = v => Math.min(4, Math.floor(v / 20));
-  const GLAZE = ["#f6cf92", "#f7ad86", "#ff8fa4", "#f65086", "#d92567"], FEEL = ["무감", "간지럼", "열감", "갈망", "각성"];
+  const GLAZE = ["#f6cf92", "#f7ad86", "#ff8fa4", "#f65086", "#d92567"], CHERRY = ["#43261c", "#5b2826", "#752b32", "#952e43", "#b43a55"], FEEL = ["무감", "간지럼", "열감", "갈망", "각성"];
 
   /* 상태창 */
   function status(o = {}) {
@@ -42,24 +42,25 @@
     const row = (name, v, word, color) => {
       const cells = [0, 1, 2, 3, 4].map(() => el("i"));
       const r = el("div", "ps-row", el("span", "", name), el("div", "ps-bar", cells), el("span", "ps-val"));
-      r.set = (value, label, c) => { cells.forEach((x, i) => x.style.background = value > i * 20 ? c : "#49313e"); r.lastChild.textContent = `${value} · ${label}`; };
+      r.set = (value, label, c) => { cells.forEach((x, i) => x.style.background = value > i * 20 ? c : "var(--cell,#49313e)"); r.lastChild.textContent = `${value} · ${label}`; };
       r.set(v, word, color);
       return r;
     };
     const glaze = el("div", "ps-glaze", el("div", "ps-dash", el("div", "ps-hole")));
     const feel = row("❤️‍🔥예민도", 0, "", "");
-    const paint = v => { feel.set(v, FEEL[level(v)], GLAZE[level(v)]); glaze.style.background = GLAZE[level(v)]; };
+    const glazes = mafia ? CHERRY : GLAZE;
+    const paint = v => { const c = glazes[level(v)]; feel.set(v, FEEL[level(v)], mafia ? CHERRY[4] : c); glaze.style.background = c; };
     paint(sense);
     const think = el("details", "", el("summary", "", "무표정 뒤의 속마음"), el("div", "", t.mind));
-    const card = el("div", "pw ps",
-      el("div", "ps-top", el("strong", "", "HOLY GLAZE"), el("b", "", mafia ? "24H · 2:10 AM" : "24H · 3:21 AM")),
+    const card = el("div", "pw ps" + (mafia ? " fam" : ""),
+      el("div", "ps-top", el("strong", "", mafia ? "GLAZE FAMILY" : "HOLY GLAZE"), el("b", "", mafia ? "2:10 AM" : "24H · 3:21 AM")),
       el("div", "ps-turn", `Turn #${turn}`),
       el("div", "ps-who", el("div", "ps-donut", glaze),
         el("div", "ps-name", el("div", "", el("strong", "", "오언 밀턴"), el("span", "", t.mood)), el("p", "", t.doing), el("small", "", mafia ? "붕대, 검은 정장" : "눈 묻은 코트"))),
       el("div", "ps-rows",
-        mafia ? row("🌙잠", 60, "나른", "#ff798f") : row("🩸내 갈증", 56, "허기", "#ff798f"), feel,
-        row("💤오언 피로", 50, "퀭함", "#a8baf7"),
-        mafia ? row("🎭노출", 10, "신임", "#f5c476") : row("🔎의심", 18, "모기", "#f5c476")),
+        mafia ? row("🌙잠", 60, "나른", "#7396c2") : row("🩸내 갈증", 56, "허기", "#ff798f"), feel,
+        row("💤오언 피로", 50, "퀭함", mafia ? "#acb3bd" : "#a8baf7"),
+        mafia ? row("🎭노출", 10, "신임", "#c9983f") : row("🔎의심", 18, "모기", "#f5c476")),
       el("div", "ps-box", el("strong", "", mafia ? "🍩 오늘의 도넛" : "🧩단서 0/3(1막)"), mafia ? el("span", "", "체리 위스키") : ""),
       think,
       el("div", "ps-foot", mafia ? "📍 Back Room, Glaze Family" : "📍 Holy Glaze"));
