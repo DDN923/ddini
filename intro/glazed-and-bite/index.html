@@ -122,6 +122,30 @@ a{color:var(--accent)}
 .feat h3{font-size:18px;margin-bottom:6px}
 .feat p{font-size:14.5px;color:var(--soft)}
 
+/* 위젯 미리보기 */
+.widgets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,26px);align-items:start}
+.wg figure{margin:0}
+.wg img{width:100%;height:auto;filter:drop-shadow(0 14px 26px light-dark(rgba(23,58,94,.2),rgba(0,0,0,.5)))}
+.wg figcaption{margin-top:18px}
+.wg h3{font-size:18px}
+.wg p{font-size:14.5px;color:var(--soft);margin-top:6px}
+
+/* !마피아: 테마와 상관없이 어두운 화면 */
+.mafia{color-scheme:dark;background:#120d10;color:#f1e6df;--ink:#f1e6df;--soft:#b8a5a0;--accent:#d9ab6a;--navy:#f6e3c8;--line:#3b2c2c;--card:#1c1518}
+.mafia h2{color:#f8ecdf;word-break:keep-all;text-wrap:balance}
+.mafia p,.mafia dd,.wg p{word-break:keep-all}
+.mafia-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.mafia-top>img{width:100%;height:auto;border-radius:6px}
+.mafia-top .lead{margin-top:20px;font-size:16.5px}
+.mafia-top .lead+.lead{margin-top:14px}
+.mafia .facts{margin:26px 0 28px}
+.mafia .btn{background:#d9ab6a;color:#1a1210;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:clamp(36px,5vw,60px)}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.shots h3{font-size:18px;margin-top:16px;color:#f8ecdf}
+.shots p{font-size:14.5px;color:var(--soft);margin-top:4px}
+
 /* 가이드 */
 .guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .guide h2{margin-bottom:28px}
@@ -140,8 +164,8 @@ a{color:var(--accent)}
 .end .cta{justify-content:center;margin-top:30px}
 footer{position:relative;z-index:1;padding:26px max(5vw,18px) 38px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
 
-@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.profile{grid-column:1/-1}.subs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:680px){.hero,.story,.guide,.stats{grid-template-columns:minmax(0,1fr)}.cover-wrap{order:-1;max-width:420px}.story .photo{max-width:420px;justify-self:center}.main .b{margin-top:0}.fl:nth-child(n+8){display:none}}
+@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.profile{grid-column:1/-1}.subs{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}.widgets{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}.mafia-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.hero,.story,.guide,.stats{grid-template-columns:minmax(0,1fr)}.cover-wrap{order:-1;max-width:420px}.story .photo{max-width:420px;justify-self:center}.main .b{margin-top:0}.widgets,.shots{grid-template-columns:minmax(0,1fr);gap:32px}.wg img{max-width:360px;margin:0 auto}.fl:nth-child(n+8){display:none}}
 </style>
 </head>
 <body>
@@ -259,6 +283,44 @@ footer{position:relative;z-index:1;padding:26px max(5vw,18px) 38px;font-size:13p
 </section>
 
 <section class="band alt">
+<div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Widgets</span><h2>눌러 보는 위젯</h2></div><p>채팅 안에서 직접 눌러 볼 수 있습니다. 화면 속 내용은 예시입니다.</p></div>
+<div class="widgets">
+<article class="wg"><figure><img src="img/widget-status.webp" alt="도넛과 막대로 오언의 상태를 보여 주는 상태창 위젯" width="720" height="920" loading="lazy"><figcaption><h3>상태창</h3><p>오언의 감각이 깨어날수록 도넛이 라즈베리색으로 물듭니다. 무표정 뒤의 속마음도 눌러 볼 수 있습니다.</p></figcaption></figure></article>
+<article class="wg"><figure><img src="img/widget-phone.webp" alt="시계와 앱 네 개가 있는 내 휴대폰 위젯" width="720" height="728" loading="lazy"><figcaption><h3>/내폰</h3><p>오언에게 문자와 전화를 하고 사진을 보냅니다. 매디, 엘리오와도 문자를 나눕니다.</p></figcaption></figure></article>
+<article class="wg"><figure><img src="img/widget-profile.webp" alt="오언의 프로필 위젯" width="720" height="820" loading="lazy"><figcaption><h3>/오언</h3><p>오언의 프로필을 열어 약속을 잡거나 도넛을 보냅니다.</p></figcaption></figure></article>
+<article class="wg"><figure><img src="img/widget-news.webp" alt="별자리 운세와 궁합이 나오는 신문 위젯" width="720" height="1040" loading="lazy"><figcaption><h3>/신문</h3><p>별자리 운세와 궁합, 한입 소식, 안내 광고, 날씨를 넘겨 봅니다.</p></figcaption></figure></article>
+</div>
+</div>
+</section>
+
+<section class="band mafia" id="mafia">
+<div class="wrap">
+<div class="mafia-top">
+<img src="img/mafia-guard.webp" alt="주차장에서 총을 겨누며 앞을 막아선 경호원 오언" width="1216" height="832" loading="lazy">
+<div>
+<span class="eyebrow">New Mode · !마피아</span>
+<h2>도넛 가게 뒤편,<br>글레이즈 패밀리</h2>
+<p class="lead">겨울 뉴욕 뒷골목. 당신은 도넛 가게를 간판으로 둔 조직의 젊은 보스입니다. 지독한 불면증에 시달리는데, 수상한 경호원 오언이 곁에 있을 때만 잠이 듭니다.</p>
+<p class="lead">다쳐도 표정 하나 바뀌지 않던 남자가, 당신이 붕대를 감아 준 순간 처음으로 아픔을 느낍니다.</p>
+<dl class="facts">
+<dt>시작</dt><dd>채팅에 !마피아를 입력합니다</dd>
+<dt>세계</dt><dd>본편과 이어지지 않는 별개의 이야기입니다. 뱀파이어도 흡혈 사건도 없습니다</dd>
+<dt>상태창</dt><dd>갈증 대신 잠, 의심 대신 노출이 표시됩니다</dd>
+<dt>복귀</dt><dd>!기본을 입력하면 본편의 날짜와 단서로 돌아갑니다</dd>
+</dl>
+<a class="btn" href="https://ddn923.github.io/ddini/persona/?w=glazed-and-bite&amp;m=mafia">보스 페르소나 만들기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+<div class="shots">
+<figure><img src="img/mafia-bandage.webp" alt="붕대를 내미는 오언" width="800" height="800" loading="lazy"><figcaption><h3>붕대를 내미는 손</h3><p>당신을 막아서다 다친 오언이 붕대를 내밀면서 시작합니다.</p></figcaption></figure>
+<figure><img src="img/mafia-sleep.webp" alt="달 밝은 밤 침대 곁을 지키는 오언" width="800" height="800" loading="lazy"><figcaption><h3>잠이 오는 자리</h3><p>아무도 재우지 못한 당신이, 이 사람 곁에서만 잠듭니다.</p></figcaption></figure>
+<figure><img src="img/mafia-alley.webp" alt="비 오는 골목에서 전화를 받는 오언" width="800" height="800" loading="lazy"><figcaption><h3>비 오는 골목의 통화</h3><p>그는 누구와 이야기하고 있었을까요?</p></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band alt">
 <div class="wrap guide">
 <div>
 <span class="eyebrow">Play Guide</span>
@@ -267,7 +329,7 @@ footer{position:relative;z-index:1;padding:26px max(5vw,18px) 38px;font-size:13p
 <li>시작 설정은 두 가지입니다. 「흡혈마 출현」은 크리스마스이브 밤, 오언이 탐문하러 가게를 찾아오면서 시작합니다. 「사건 종결 후」는 사건이 끝나고 연인이 된 오언과 새해 첫 새벽을 맞으며 시작합니다.</li>
 <li>당신은 뱀파이어이고, 홀리 글레이즈 야간 근무자이며, 오언의 피만 달게 느낍니다. 체향은 라즈베리입니다. 나머지는 페르소나에 자유롭게 적어 주세요.</li>
 <li>성별은 자유입니다. 페르소나 성별에 맞춰 HL·BL 이미지가 나옵니다.</li>
-<li>페르소나는 <a href="https://ddn923.github.io/ddini/persona/?w=glazed-and-bite">페르소나 빌더</a>에서 만들 수 있습니다. 추천 양식은 작품 댓글에도 있습니다.</li>
+<li>페르소나는 <a href="https://ddn923.github.io/ddini/persona/?w=glazed-and-bite">페르소나 빌더</a>에서 만들 수 있습니다. 본편과 !알오·!포식자·!마피아 양식이 따로 있습니다. 추천 양식은 작품 댓글에도 있습니다.</li>
 <li>로어북은 8~10개 적용을 권장합니다.</li>
 <li>상태창 위젯은 2026년 12월 30일 업데이트 이후 새로 시작한 채팅방부터 표시됩니다. 앱에서 보이지 않으면 웹으로 플레이해 주세요.</li>
 </ol>
