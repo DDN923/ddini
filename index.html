@@ -19,6 +19,7 @@ body.dark{background:#15141c;color:#f6e9e8;--ink:#e7b3ab;--line:#574451;--blue:#
 body{background:linear-gradient(180deg,#f2f8ff,white 590px) fixed}
 .sky:before,.sky:after{display:none}
 .sky .spark{opacity:.48}
+.buddy{position:fixed;left:0;top:0;width:28px;z-index:21;pointer-events:none;color:#a9d3ff;opacity:0;transition:opacity .35s;filter:drop-shadow(0 2px 3px #46699433)}.buddy.on{opacity:1}.dark .buddy{color:#ffd9a0}.buddy svg{display:block;overflow:visible;animation:bob 1.6s ease-in-out infinite alternate}.buddy .eyes{transform-origin:32px 33px;animation:wink 5s infinite}
 .joy{position:absolute;width:44px;top:8%;left:16%;color:#bbdcff;animation:stroll 21s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #46699419)}
 .joy.alt{width:35px;top:12%;left:78%;color:#ffe5a4;animation:floaty 18s ease-in-out infinite alternate}
 .joy svg{display:block;animation:bob 3.2s ease-in-out infinite alternate;overflow:visible}
@@ -179,8 +180,16 @@ const sky=document.querySelector('.sky');
 function star(x,y,size,host){let e=document.createElement('span');e.className='spark';e.style.cssText='left:'+x+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px';host.append(e);return e}
 for(let i=0;i<27;i++){let e=star(0,0,4+i%9,sky);e.style.left=(i*47+3)%100+'%';e.style.top=(i*29+10)%99+'%';e.style.animationDelay=-i*.67+'s'}
 let last=0;
-function glitter(x,y,burst){let size=(burst?6:3)+Math.random()*7,e=star(x-size/2,y-size/2,size,pop.open?pop:document.body),a=Math.random()*6.28,r=burst?20+Math.random()*42:6+Math.random()*14;if(burst&&Math.random()<.38){e.style.clipPath='circle(23%)'}else if(Math.random()<.4)e.style.background='white';e.animate([{opacity:.95,transform:'scale(1)'},{opacity:0,transform:'translate('+Math.cos(a)*r+'px,'+(burst?Math.sin(a)*r:16)+'px) rotate(60deg) scale(.15)'}],{duration:420+Math.random()*330,easing:'ease-out'}).onfinish=()=>e.remove()}
-document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||motion.matches)return;if(performance.now()-last>48){glitter(e.clientX,e.clientY,false);last=performance.now()}});
+function glitter(x,y,burst){let size=(burst?6:3)+Math.random()*7,e=star(x-size/2,y-size/2,size,pop.open?pop:document.body),a=Math.random()*6.28,r=burst?20+Math.random()*42:6+Math.random()*14;if(burst&&Math.random()<.38){e.style.clipPath='circle(23%)'}else{let c=Math.random();if(c<.3)e.style.background='white';else if(c<.5)e.style.background='#ffd98a';else if(c<.65)e.style.background='#ffb9cb';if(!burst&&Math.random()<.22)e.style.clipPath='circle(26%)'}e.animate([{opacity:.95,transform:'scale(1)'},{opacity:0,transform:'translate('+Math.cos(a)*r+'px,'+(burst?Math.sin(a)*r:16)+'px) rotate(60deg) scale(.15)'}],{duration:420+Math.random()*330,easing:'ease-out'}).onfinish=()=>e.remove()}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||motion.matches)return;if(performance.now()-last>34){glitter(e.clientX,e.clientY,false);if(Math.random()<.3)glitter(e.clientX+Math.random()*24-12,e.clientY+Math.random()*24-12,false);last=performance.now()}});
 document.addEventListener('click',e=>{if(!motion.matches&&e.detail)for(let i=0;i<11;i++)glitter(e.clientX,e.clientY,true)});
+/* 마우스 옆에 늘 붙어 다니는 별 친구. 멈춰 있어도 옆에서 둥실거림. 터치·동작 줄이기 설정에서는 안 나옴 */
+{const b=document.createElement('span');b.className='buddy';b.setAttribute('aria-hidden','true');b.innerHTML=document.querySelector('.joy svg').outerHTML;
+const home=()=>{const h=pop.open?pop:document.body;if(b.parentNode!==h)h.append(b)};home();new MutationObserver(home).observe(pop,{attributes:true,attributeFilter:['open'],childList:true});
+let mx=0,my=0,x=0,y=0,raf=0,prev=0;const hide=()=>b.classList.remove('on');
+const step=t=>{const k=1-Math.exp(-Math.min(t-prev,50)/110);prev=t;const tx=mx+(mx>innerWidth-56?-44:17),ty=my+(my>innerHeight-56?-42:17),dx=tx-x,dy=ty-y;x+=dx*k;y+=dy*k;
+b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+Math.max(-24,Math.min(24,dx*.22)).toFixed(1)+'deg)';raf=Math.abs(dx)+Math.abs(dy)>.3?requestAnimationFrame(step):0};
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||motion.matches)return hide();mx=e.clientX;my=e.clientY;if(!b.classList.contains('on')){x=mx+17;y=my+17;b.classList.add('on')}if(!raf){prev=performance.now();raf=requestAnimationFrame(step)}});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hide()});document.documentElement.addEventListener('mouseleave',hide);motion.addEventListener('change',hide)}
 </script></html>
 
