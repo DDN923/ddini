@@ -85,6 +85,32 @@ dialog:has(.cal){width:min(720px,94%)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal>b{font-size:12px;text-align:center;padding:4px 0;opacity:.65}.cal .d{min-height:76px;border:1px solid var(--line);border-radius:9px;padding:5px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.cal .d>i{font-style:normal;align-self:flex-start;opacity:.75;color:inherit}.cal .x{border-color:transparent}.cal .red,.cal .d>i.red{color:#c62839;opacity:1}.dark .cal .red,.dark .cal .d>i.red,.dark .hols{color:#ff9a93}.hols{color:#c62839;font-size:13px;margin-top:10px}.cal .has{background:var(--mist)}.cal .now{outline:2px solid var(--blue);outline-offset:-1px}.cal .has span:not(.bface){font-size:11px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .blist{display:grid;gap:4px;margin-top:14px}.blist .m{font:bold 17px 'Malgun Gothic',sans-serif;letter-spacing:-.4px;margin:14px 0 2px}.blist button{display:flex;align-items:center;gap:11px;text-align:left;padding:7px 8px;border-radius:10px;width:100%}.blist button:hover{background:var(--mist)}.blist .dt{width:44px;flex:none;font:bold 13px Arial;color:var(--blue)}.blist .t{min-width:0;flex:1}.blist .t b{font-size:14px}.blist .t small{display:block;opacity:.7;font-size:12px;margin-top:1px}
 @media(max-width:700px){.bday{padding:10px 12px;gap:9px;margin-top:12px}.bday h2{font-size:18px}.bday small{display:none}.bday .all{font-size:12px}.bday .bface{width:28px;height:28px}.cal{gap:3px}.cal .d{min-height:54px;padding:3px}.cal .has span:not(.bface){display:none}.cal .bface{width:26px;height:26px;font-size:12px}}
+/* 작품 목록 · 플랫폼 */
+#pl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#pl button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;font:600 13px/1 sans-serif;border-radius:20px;white-space:nowrap}
+#pl button[aria-pressed=true]{background:var(--ink);color:white}
+.dark #pl button[aria-pressed=true]{color:#211928}
+#pl button:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+#pl button:enabled:hover{box-shadow:0 0 0 1px var(--line)}
+#pl img,#grid .tags img{display:block;width:19px;height:19px;margin:0;object-fit:contain;border-radius:4px;transform:none;box-shadow:none}
+#grid .card{align-self:stretch;min-width:0}
+#grid .cover{width:100%}
+#grid .card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55;min-height:3.1em;word-break:normal;overflow-wrap:anywhere;margin:0}
+#grid .tags{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px}
+#grid .tags img{width:18px;height:18px}
+#grid .tags:empty{display:none}
+@supports(grid-template-rows:subgrid){
+ #grid{row-gap:0}
+ #grid .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;margin-bottom:28px;align-items:start}
+ #grid .tags{grid-row:5;margin:0}
+}
+@media(max-width:370px){#pl button{font-size:12px;padding:0 8px}}
+.destrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);margin:8px 0;color:var(--ink);text-decoration:none;font:14px/1.5 sans-serif}
+.destrow.active,.destrow:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.destrow small{display:block;font-size:11px;font-weight:400;margin-top:2px;opacity:.85}
+.destrow strong{font-size:12px;background:var(--ink);color:white;padding:7px 12px;border-radius:22px}
+.dark .destrow strong{color:#231920}
+.picklabel{margin:18px 0 9px;font:bold 14px sans-serif}
 </style>
 <body><script>document.body.classList.toggle('dark',DDNTheme.theme==='dark')</script>
 <div class=sky aria-hidden=true><span class="joy "><svg viewBox="0 0 64 64"><path fill="currentColor" stroke="#fff" stroke-width="2.4" d="M27 8Q32 -1 37 8L43 19L56 22Q66 24 59 33L50 42L51 54Q51 63 42 59L32 53L21 59Q12 63 13 54L14 42L5 33Q-2 24 8 22L21 19Z"/><path d="M27 15L24 21" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><g class="eyes" fill="#294367"><ellipse cx="24" cy="32" rx="2.35" ry="3.5"/><ellipse cx="40" cy="32" rx="2.35" ry="3.5"/></g><path d="M29 36Q32 40 35 36" fill="none" stroke="#294367" stroke-linecap="round" stroke-width="2"/><g fill="#fa93a3" opacity=".8"><ellipse cx="19" cy="37" rx="4" ry="2"/><ellipse cx="45" cy="37" rx="4" ry="2"/></g></svg></span><span class="joy alt"><svg viewBox="0 0 64 64"><path fill="currentColor" stroke="#fff" stroke-width="2.4" d="M27 8Q32 -1 37 8L43 19L56 22Q66 24 59 33L50 42L51 54Q51 63 42 59L32 53L21 59Q12 63 13 54L14 42L5 33Q-2 24 8 22L21 19Z"/><path d="M27 15L24 21" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><g class="eyes" fill="#294367"><ellipse cx="24" cy="32" rx="2.35" ry="3.5"/><ellipse cx="40" cy="32" rx="2.35" ry="3.5"/></g><path d="M29 36Q32 40 35 36" fill="none" stroke="#294367" stroke-linecap="round" stroke-width="2"/><g fill="#fa93a3" opacity=".8"><ellipse cx="19" cy="37" rx="4" ry="2"/><ellipse cx="45" cy="37" rx="4" ry="2"/></g></svg></span></div><main><header><div class=brand><svg viewBox="0 0 40 40"><path d="M17 1Q18 19 34 21Q18 22 17 40Q15 22 0 21Q15 19 17 1M32 0Q33 7 40 8Q33 9 32 16Q31 9 24 8Q31 7 32 0"/></svg>DDINI</div><nav><button id=theme aria-label="테마 전환">◐</button><a class="social" href="https://x.com/ddini923" target="_blank" rel="noopener noreferrer">X</a><a class="social" href="https://tookit.ai/creator/E6A61BFB" target="_blank" rel="noopener noreferrer">투킷</a><a class="social" href="https://babechat.ai/creator/E6A61BFB" target="_blank" rel="noopener noreferrer">베이비챗</a><a href="https://ddn923.github.io/ddini/persona/" target="_blank" rel="noopener noreferrer">✎ 페르소나 만들기</a></nav></header>
@@ -93,6 +119,7 @@ dialog:has(.cal){width:min(720px,94%)}
 <div class=news><div class=row><h2>News</h2><button onclick="allNews()">전체 보기 ＋</button></div></div></section>
 <button class=bday id=bday onclick="bdayPop()"></button>
 <section class=tools><h2>Collection<sup id=total></sup></h2><div class=filter id=series></div></section>
+<div id=pl role="group" aria-label="플랫폼"></div>
 <div class=filter id=types></div><div class=grid id=grid></div></main>
 <dialog id=pop></dialog>
 <script>
@@ -133,7 +160,7 @@ $('pause').onclick=()=>{paused=!paused;schedule()};pop.onclose=schedule;{let out
 setInterval(()=>{if(today!==now()){today=now();picks=weekly(today);slide(0);render();bband();if($('bbox')){by=kst().getUTCFullYear();bm=kst().getUTCMonth()+1;bdraw()}}},30000);
 function info(name,body){clearTimeout(timer);pop.innerHTML='<button class=modal-close onclick="pop.close()">닫기 ×</button><div class=eyebrow>DDINI ✦</div><h2 tabindex="-1" autofocus>'+name+'</h2>'+body;if(!pop.open)pop.showModal();pop.querySelector("h2").focus({preventScroll:true})}
 function dest(url,label){return url?'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>':''}
-function detail(i){let [a,b,c,d,story]=links[i];info(works[i][0],'<div class="intro">'+(soon(i)?'<span class=cover><img alt="" src="'+pics[i]+'">'+veil(i)+'</span>':'<img src="'+pics[i]+'">')+'<p></p></div>'+(soon(i)?'':'<div class="actions play">'+dest(a,'투킷에서 플레이')+dest(b,'베이비챗에서 플레이')+'</div>')+(works[i][7]===2&&!soon(i)?'<p class=expire>⏳ T 시리즈는 공개 후 1년이 지나면 볼 수 없어요. 남은 기간은 투킷의 D-day에서 확인해 주세요.</p>':'')+(soon(i)?'':'<div class="actions more">'+dest(c,'캐릭터 소개 페이지')+dest(d,'✎ 페르소나 만들기')+'</div><section class="story"></section>'));pop.querySelector('.intro p').textContent=works[i][1];if(!soon(i)){pop.querySelector('.story').textContent=story;pop.insertAdjacentHTML('beforeend',more(i))}pop.scrollTop=0}
+function detail(i){let [,,c,d,story]=links[i];info(works[i][0],'<div class="intro">'+(soon(i)?'<span class=cover><img alt="" src="'+pics[i]+'">'+veil(i)+'</span>':'<img src="'+pics[i]+'">')+'<p></p></div>'+(soon(i)?'':playOptions(i))+(works[i][7]===2&&!soon(i)?'<p class=expire>⏳ T 시리즈는 공개 후 1년이 지나면 볼 수 없어요. 남은 기간은 투킷의 D-day에서 확인해 주세요.</p>':'')+(soon(i)?'':'<div class="actions more">'+dest(c,'캐릭터 소개 페이지')+dest(d,'✎ 페르소나 만들기')+'</div><section class="story"></section>'));pop.querySelector('.intro p').textContent=works[i][1];if(!soon(i)){pop.querySelector('.story').textContent=story;pop.insertAdjacentHTML('beforeend',more(i))}pop.scrollTop=0}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function people(l){return '<div class=chars>'+l.map(c=>'<div class=char>'+(c.img?'<img alt="" loading=lazy src="'+esc(c.img)+'">':'')+'<div><b>'+esc(c.name)+'</b><p>'+esc(c.info||'')+'</p></div></div>').join('')+'</div>'}
 function more(i){let e=extra[i],m=e.chars.filter(c=>!c.sub),s=e.chars.filter(c=>c.sub),h='';
@@ -150,7 +177,37 @@ function buttons(list,k){return list.map((v,i)=>'<button onclick="'+k+'='+i+';re
 const rel=['전체','HL','BL','GL'];
 $('types').innerHTML='<select aria-label="장르" id=genre onchange="render()">'+['전체 장르','동양풍·사극','복수극','현대 로맨스','로맨스 판타지','판타지·SF','현대 판타지','로맨틱 코미디','미스터리·스릴러'].map(x=>'<option>'+x+'</option>').join('')+'</select><span></span><div id=rel class=filter></div><div class="querytools"><input id=q type="search" aria-label="작품 검색" placeholder="작품 검색" oninput="render()"><select id="sort" aria-label="정렬" onchange="render()"><option value="upd" selected>업데이트순</option><option value="new">최신순</option><option value="old">오래된순</option></select></div>';
 function sortedWorks(){const mode=$('sort').value;if(mode==='upd')return order.slice();return order.slice().sort((a,b)=>{const da=day(works[a][5]),db=day(works[b][5]);if(!Number.isFinite(da)||!Number.isFinite(db))return Number.isFinite(db)-Number.isFinite(da)||a-b;return (mode==='old'?da-db:db-da)||a-b})}
-function render(){$('series').innerHTML=buttons(['전체','Original','T Series'],'s');$('rel').innerHTML=buttons(rel,'t');let ids=sortedWorks().filter(i=>{let w=works[i];return (!s||(w[7])===s)&&(!t||w[3].split(' ').includes(rel[t]))&&(!$('genre').selectedIndex||[w[2],w[4]].join(' ').includes($('genre').value))&&w[0].includes($('q').value.trim())});$('total').textContent=ids.length;$('grid').innerHTML=ids.map(i=>'<button class=card onclick="detail('+i+')"><span class=cover><img alt="" onload="if(this.naturalHeight!==this.naturalWidth){let bg=this.cloneNode();bg.removeAttribute(&quot;onload&quot;);bg.className=&quot;back&quot;;this.before(bg)}" src="'+pics[i]+'">'+veil(i)+'</span><h3><span class="type t'+works[i][7]+'" aria-label="'+(works[i][7]===1?'Original':'T Series')+'">'+'<svg aria-hidden="true" viewBox="0 0 16 16">'+(works[i][7]===1?'<circle cx="8" cy="8" r="3.65" fill="none" stroke="white" stroke-width="1.9"/>':'<path fill="white" d="M4 3.5H12V5.5H9V12.5H7V5.5H4Z"/>')+'</svg>'+'</span><span>'+works[i][0].replace(/(\S{1,6})$/,x=>'<span style="white-space:nowrap">'+x+badge(i)+'</span>')+'</span></h3><div class=meta>'+works[i][2]+(works[i][3]?'　·　':'')+works[i][3].replaceAll(' ',' / ')+'</div><p>'+works[i][1].replace('<br>',' ')+'</p></button>').join('')||'조건에 맞는 작품이 없습니다.'}
+// links의 첫 두 칸은 투킷, 베이비챗. T Series는 투킷에서만 표시.
+let pf=0;
+const platforms=[0,1,2],platformNames=['전체','투킷','베이비챗'];
+const platformIcons=["", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAACKUExURQAAAEmk/0aj/0aj/0ej/0ai/0Wi/0iR/0ej/0aj/0ai/0aj/1Wq/0ei/0ej/0aj/0ej/0eg/0ej/0ai/0ej/0ei/0aj/0ai/0ai/0ij/0ai/0aj/zOZ/0ej/////8Lg/9bq//7+/8Xi/4TC//7//5PJ/5TK/5nM/5/P/6HQ/6vV/67X/1Wq/2+3/6SyCRQAAAAddFJOUwAtkdT0kCwHlv38lAa+vZeTK47V0/Py8Y0qvLsF57iLZQAAAAFiS0dEHnIKICsAAAAHdElNRQfqDB8AGjAgdfL7AAAAzklEQVRIx+2Wyw6CMBAA1wI+CiogICgrKviW//89KU8TNe0ePGiYUw8zyaZp0gUoGDBNRwm6ZgyhYjSeyOwKblqlP1XTBTNRzNV9RLuYX3GeeioHGMVHdGFBCzzwaUEAzWkjofH64NeDpGVbGbt98sxL0JGWfnZ4/5g+BdkRacEJacEZacEFacEVacENacEdiQF+Pci795Ar3lJL2gf/EwRIYkn/sgxaEMKQU3weAZiUgBWbgLVS99exWDYsW3EqzuJ6n3FcT/pd+14YCfcBLswBCvpLMOwAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMzFUMDA6MjY6NDgrMDA6MDBwm0LLAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTMxVDAwOjI2OjQ4KzAwOjAwAcb6dwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0zMVQwMDoyNjo0OCswMDowMFbT26gAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAZlBMVEX2N1r////2NFj2MVb2LVP//P32KVH8y9T+5On/9vj5eY/5gpb3UW7/+vz/8PP3RWX4aIH8wsz4bYX7n6/3Xnj7s7/91t32PmD8u8b90dn7p7X7rLn+3OP6k6X4Y336mKn6i531GEd+E1F0AAACk0lEQVRYhe1W23ajMAw0ljE2OHa4GGi4pf//k5UMSXraDabbpz2beSNBM9JYEmbshRf+E3DC34cDOGNMB/AzUYBVkwvjR6VU6xtxnIKDm8+GYwB0/pSsSLPmKINwtbJa9UaAK5MHVCWPxed2DdAFeyPp8VIPLSVyqo7kALO6SdosRZqrE0K4gn4d3YHTkKSqLsu4keSSgrh0GT7V8SLAkJIR0mSB4Cruf2BlKp4CTFh1gULCUNkZ3CNkjS7kURegRx1DUdKjAfMjAM46SS7ieegGzLztiADd1PUjAcYd+tjHMuAOzcs2SeYkCfIVggjKWAafCdD6ypdlma0o/ZESuCGZ7QEuyRektYgcQyh0I4BGfyVITgPbZwgZbE4Jv7X0OLbt260//X4vfSKAOcyEXWbXIUKDUmvst0Ig8OEVOVB82UigE+gp3iw4HOVuDbxB2QGCG+hAOtBWQDfabSxwvO3uXlgJ6KzEQp1MLcVlTgakBTBxpXbeO0q4EQDVolzYSkO66lM7E9EhAkkJ1IKGKmwldQ61xAnIemw3zjAB6ziHdT95F6KoBF1FCVCYpjoZJKavw1He2idqYiBYRBgJ27w3YauMleSPArOd8DuBDAnAldI/9W6T5JRAsmsBE5UmAoHnrs2F3E8ntsZzIWm41P4wBIKrLPDNlpo3yZp3icDFzM6kr3e7AEsIBEClh0+SnYoJUde1fwvHUUdWUsigqL6N8Qa9yMg+EDkRlE/ixxxiaz0QDLdFciJogrVW9QWL72SRY+nrtzEdpzOiIeANwTiIygeCdFNXE5PwwNFLiihWAu272PrcJbDFkXSfE4zm2FXiTwRkoprjbj9FN9ix+UU8451xP7vRfaf4xaXyhRf+YXwA+SQf62VnODIAAAAASUVORK5CYII="];
+function available(i){
+ return (works[i][7]===2?[1]:[1,2]).filter(n=>links[i][n-1]);
+}
+function platformIcon(n,alone){
+ return n?'<img src="'+platformIcons[n]+'" alt="'+(alone?platformNames[n]:'')+'" title="'+platformNames[n]+'">':'';
+}
+function marks(i){
+ return '<div class=tags>'+available(i).map(n=>platformIcon(n,true)).join('')+'</div>';
+}
+function playOptions(i){
+ const selected=works[i][7]===2?1:pf;
+ const date=works[i][6]?'업데이트 '+works[i][6]:'공개 '+works[i][5];
+ return '<div class=picklabel>플레이할 플랫폼</div>'+available(i)
+ .sort((a,b)=>(b===selected)-(a===selected))
+ .map(n=>'<a class="destrow'+(n===selected?' active':'')+'" href="'+esc(links[i][n-1])+'" target="_blank" rel="noopener noreferrer"><b>'+platformNames[n]+'<small>'+esc(date)+'</small></b><strong>플레이</strong></a>').join('');
+}
+function renderPlatforms(){
+ const locked=s===2;
+ const key=locked?'locked':'open';
+ const el=$('pl');
+ if(el.dataset.mode!==key){
+  el.dataset.mode=key;
+  el.innerHTML=(locked?[1]:platforms).map(n=>'<button type="button" data-platform="'+n+'" '+(locked?'disabled':'onclick="pf='+n+';render()"')+'>'+platformIcon(n,false)+platformNames[n]+'</button>').join('');
+ }
+ el.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.platform===(locked?1:pf))));
+}
+function render(){renderPlatforms();$('series').innerHTML=buttons(['전체','Original','T Series'],'s');$('rel').innerHTML=buttons(rel,'t');let ids=sortedWorks().filter(i=>{let w=works[i];return (s===2||!pf||available(i).includes(pf))&&(!s||(w[7])===s)&&(!t||w[3].split(' ').includes(rel[t]))&&(!$('genre').selectedIndex||[w[2],w[4]].join(' ').includes($('genre').value))&&w[0].includes($('q').value.trim())});$('total').textContent=ids.length;$('grid').innerHTML=ids.map(i=>'<button class=card onclick="detail('+i+')"><span class=cover><img alt="" onload="if(this.naturalHeight!==this.naturalWidth){let bg=this.cloneNode();bg.removeAttribute(&quot;onload&quot;);bg.className=&quot;back&quot;;this.before(bg)}" src="'+pics[i]+'">'+veil(i)+'</span><h3><span class="type t'+works[i][7]+'" aria-label="'+(works[i][7]===1?'Original':'T Series')+'">'+'<svg aria-hidden="true" viewBox="0 0 16 16">'+(works[i][7]===1?'<circle cx="8" cy="8" r="3.65" fill="none" stroke="white" stroke-width="1.9"/>':'<path fill="white" d="M4 3.5H12V5.5H9V12.5H7V5.5H4Z"/>')+'</svg>'+'</span><span>'+works[i][0].replace(/(\S{1,6})$/,x=>'<span style="white-space:nowrap">'+x+badge(i)+'</span>')+'</span></h3><div class=meta>'+works[i][2]+(works[i][3]?'　·　':'')+works[i][3].replaceAll(' ',' / ')+'</div><p>'+works[i][1].replace('<br>',' ')+'</p>'+marks(i)+'</button>').join('')||'조건에 맞는 작품이 없습니다.'}
 render();slide(0);
 /* 생일: [월,일,이름,작품 번호,얼굴 파일(faces/),비밀]. 얼굴 파일이 없으면 빈 동그라미가 나옴 */
 const BDAY=[[1, 9, "오언 밀턴", 8, "owen", 0], [1, 18, "카이안", 1, "kaian", 0], [1, 20, "세베린 벨로프", 5, "severin", 1], [2, 1, "레녹스", 1, "lennox", 0], [2, 19, "애런 그레이", 3, "aaron", 0], [3, 21, "라일 크레인", 4, "lyle", 0], [3, 27, "강도현", 2, "dohyun", 0], [4, 1, "라엘", 6, "lael", 0], [4, 5, "청운", 11, "cheongun", 0], [4, 15, "테오도르", 1, "theodore", 0], [4, 23, "에단", 1, "ethan", 0], [5, 1, "리안 아스텔", 9, "lian", 0], [5, 5, "백하준", 6, "hajun", 0], [5, 16, "루시엔 아스테르", 12, "lucien", 0], [5, 23, "휴", 1, "hugh", 0], [6, 9, "이안", 1, "ian", 0], [7, 1, "단", 6, "dan", 0], [7, 23, "주하", 11, "juha", 0], [7, 28, "아이리스 아스테르", 12, "", 0], [8, 1, "로건", 1, "logan", 0], [8, 23, "황윤", 11, "hwangyun", 0], [8, 29, "노아", 1, "noah", 0], [9, 8, "서한", 11, "seohan", 0], [9, 9, "카르덴", 0, "karden", 0], [9, 12, "아스터", 1, "aster", 0], [9, 24, "가르", 10, "gar", 0], [10, 2, "에르네스트", 9, "ernest", 0], [10, 10, "데온 카일", 9, "deon", 0], [11, 2, "세라", 6, "sera", 0], [11, 11, "렌", 1, "ren", 0], [11, 12, "카시안 아스테르", 12, "", 0], [11, 29, "카슈안 폰 아르디온", 9, "kashuan", 0], [12, 7, "현묵", 11, "hyeonmuk", 0], [12, 25, "노엘", 0, "noel", 0], [12, 28, "서이헌", 13, "iheon", 0]];
