@@ -138,8 +138,8 @@ const soon=i=>!links[i][0]&&!links[i][1],when=i=>{let d=works[i][5].split('.');r
 const veil=i=>soon(i)?'<span class=soon><b>Coming Soon</b><small>'+when(i)+'</small></span>':'';
 const order=works.map((_,i)=>i).sort((a,b)=>recent(b)-recent(a));
 function recent(i){return Math.max(day(works[i][5]),day(works[i][6]))}
-/* 라벨: 공개 30일 안이면 NEW, 업데이트 14일 안이면 UP. 신작이어도 공개 뒤 업데이트가 있으면 둘 다 */
-function badge(i){let a=today-day(works[i][5]),b=today-day(works[i][6]),n=a>=0&&a<30,u=b>=0&&b<14&&day(works[i][6])>day(works[i][5]);return (n?'<em class=new>NEW</em>':'')+(u?'<em>UP</em>':'')}
+/* 라벨: 공개 14일 안이면 NEW, 업데이트 14일 안이면 UP. 신작이어도 공개 뒤 업데이트가 있으면 둘 다 */
+function badge(i){let a=today-day(works[i][5]),b=today-day(works[i][6]),n=a>=0&&a<14,u=b>=0&&b<14&&day(works[i][6])>day(works[i][5]);return (n?'<em class=new>NEW</em>':'')+(u?'<em>UP</em>':'')}
 const fixed=[null,null,null]; // 고정 슬롯에는 작품 제목 입력
 function weekly(d){
 let last=[],used=works.map(()=>0),start=day('2026.12.14'),week=Math.max(0,Math.floor((d-start)/7));
