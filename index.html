@@ -185,7 +185,7 @@ function available(i){
  return (works[i][7]===2?[1]:[1,2]).filter(n=>links[i][n-1]);
 }
 function platformIcon(n,alone){
- return n?'<img src="'+platformIcons[n]+'" alt="'+(alone?platformNames[n]:'')+'" title="'+platformNames[n]+'">':'';
+ return n?'<img '+(alone?'':'aria-hidden="true" ')+'src="'+platformIcons[n]+'" alt="'+(alone?platformNames[n]:'')+'" title="'+platformNames[n]+'">':'';
 }
 function marks(i){
  return '<div class=tags>'+available(i).map(n=>platformIcon(n,true)).join('')+'</div>';
